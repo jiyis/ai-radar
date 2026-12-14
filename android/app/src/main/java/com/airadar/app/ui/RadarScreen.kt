@@ -416,11 +416,11 @@ private fun RadarItemCard(
                 )
             }
 
-            // 中文核心摘要（这是啥）
+            // 中文核心摘要（这是做啥的）
             if (item.summaryZh.isNotBlank()) {
                 Spacer(modifier = Modifier.height(10.dp))
                 Text(
-                    text = "这是啥",
+                    text = "这是做啥的",
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary
@@ -434,7 +434,7 @@ private fun RadarItemCard(
                 )
             }
 
-            // 解决场景卡片（解决啥 / 值得看）
+            // 使用场景
             if (item.useCaseZh.isNotBlank()) {
                 Spacer(modifier = Modifier.height(10.dp))
                 Column(
@@ -445,7 +445,7 @@ private fun RadarItemCard(
                         .padding(horizontal = 12.dp, vertical = 9.dp)
                 ) {
                     Text(
-                        text = "解决啥问题 / 为什么值得看",
+                        text = "使用场景",
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.secondary
@@ -456,6 +456,32 @@ private fun RadarItemCard(
                         style = MaterialTheme.typography.bodySmall,
                         lineHeight = 19.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+
+            // 启发与思考
+            if (item.insightZh.isNotBlank()) {
+                Spacer(modifier = Modifier.height(8.dp))
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f))
+                        .padding(horizontal = 12.dp, vertical = 9.dp)
+                ) {
+                    Text(
+                        text = "启发与思考",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Spacer(modifier = Modifier.height(3.dp))
+                    Text(
+                        text = item.insightZh,
+                        style = MaterialTheme.typography.bodySmall,
+                        lineHeight = 19.sp,
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.88f)
                     )
                 }
             }
@@ -621,8 +647,9 @@ private fun openExternalUrl(context: Context, url: String) {
 private fun shareItem(context: Context, item: RadarItem) {
     val shareText = buildString {
         appendLine("【AI 前沿雷达】${item.titleZh.ifBlank { item.originalTitle }}")
-        if (item.summaryZh.isNotBlank()) appendLine(item.summaryZh)
-        if (item.useCaseZh.isNotBlank()) appendLine("适用场景：${item.useCaseZh}")
+        if (item.summaryZh.isNotBlank()) appendLine("这是做啥的：${item.summaryZh}")
+        if (item.useCaseZh.isNotBlank()) appendLine("使用场景：${item.useCaseZh}")
+        if (item.insightZh.isNotBlank()) appendLine("启发与思考：${item.insightZh}")
         append(item.url)
     }
     val intent = Intent(Intent.ACTION_SEND).apply {

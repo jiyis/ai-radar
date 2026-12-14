@@ -1,18 +1,15 @@
 #!/usr/bin/env python3
 """
-AI Radar Daily Pipeline
+AI Radar Daily Pipeline (v2)
 每日自动抓取高信噪比的前沿 AI 工具、社区讨论、深度博客与论文风向，
-并调用兼容 OpenAI 格式的大模型 API（默认适配腾讯云 TokenPlan）：
-1. 自动过滤低价值噪音，按重要程度（1-5分）排序
-2. 翻译为自然易懂的中文，结构化提炼「这是啥」+「解决啥问题 / 为什么值得看」
+先补充抓取 GitHub README / 原文页面摘要作为真实上下文（拒绝看标题瞎猜），
+再分批调用兼容 OpenAI 格式的大模型 API（默认适配腾讯云 TokenPlan deepseek/deepseek-v4-pro）：
+1. 自动过滤低价值水帖，按重要程度（1-5分）排序
+2. 为每条资讯生成准确、有深度的 3 段式中文解读：
+   - 「这是做啥的」(summaryZh)
+   - 「使用场景」(useCaseZh)
+   - 「启发与思考」(insightZh)
 3. 生成静态 JSON 供 Android App 消费
-
-覆盖信息源：
-1. GitHub Trending（每日 + 每周双榜，聚焦 AI / Agent / 开源神器）
-2. Hacker News（Show HN 硬核开源首发 + AI 高赞讨论，附直达评论区链接）
-3. 深度博客：Simon Willison's Weblog、Latent Space、Ahead of AI (Sebastian Raschka)
-4. 前沿模型与论文：Hugging Face Daily Papers（高赞热门）
-5. 一线实测社区：Reddit r/LocalLLaMA、r/AI_Agents、r/ClaudeAI
 """
 
 from __future__ import annotations
@@ -65,16 +62,66 @@ def make_id(source: str, url: str) -> str:
     return hashlib.sha1(f"{source}:{url}".encode("utf-8")).hexdigest()[:12]
 
 
-def clean_html(raw: str, max_len: int = 420) -> str:
+def clean_html(raw: str, max_len: int = 600) -> str:
     if not raw:
         return ""
-    text = BeautifulSoup(raw, "html.parser").get_text(" ", strip=True)
+    soup = BeautifulSoup(raw, "html.parser")
+    for tag in soup(["script", "style", "nav", "footer", "header"]):
+        tag.decompose()
+    text = soup.get_text(" ", strip=True)
     text = re.sub(r"\s+", " ", text).strip()
     return text[:max_len]
 
 
-def fetch_github_trending(since: str = "daily", limit: int = 6) -> list[dict[str, Any]]:
-    """抓取 GitHub Trending（支持 daily / weekly）并优先筛选 AI/Agent 相关开源工具"""
+def fetch_github_readme_snippet(repo_path: str, max_len: int = 900) -> str:
+    """快速拉取 GitHub README 前 900 字，让大模型真正读懂项目是干啥的"""
+    for branch in ("HEAD", "main", "master"):
+        for filename in ("README.md", "readme.md"):
+            raw_url = f"https://raw.githubusercontent.com/{repo_path}/{branch}/{filename}"
+            try:
+                r = requests.get(raw_url, headers=HEADERS, timeout=6)
+                if r.status_code == 200 and r.text.strip():
+                    # 去掉图片/徽章 Markdown 语法，保留纯文字说明
+                    text = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", r.text)
+                    text = re.sub(r"<[^>]+>", " ", text)
+                    text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text)
+                    text = re.sub(r"\s+", " ", text).strip()
+                    return text[:max_len]
+            except Exception:
+                continue
+    return ""
+
+
+def fetch_webpage_snippet(url: str, max_len: int = 700) -> str:
+    """快速抓取文章/项目主页的 meta description 与正文开头，避免看标题瞎猜"""
+    if not url or "news.ycombinator.com" in url or "reddit.com" in url:
+        return ""
+    if "github.com/" in url:
+        m = re.match(r"https?://github\.com/([^/]+/[^/?#]+)", url)
+        if m:
+            snippet = fetch_github_readme_snippet(m.group(1), max_len=max_len)
+            if snippet:
+                return snippet
+    try:
+        r = requests.get(url, headers=HEADERS, timeout=6)
+        if r.status_code != 200 or "text/html" not in r.headers.get("Content-Type", ""):
+            return ""
+        soup = BeautifulSoup(r.text[:40000], "html.parser")
+        meta = soup.find("meta", attrs={"name": "description"}) or soup.find(
+            "meta", attrs={"property": "og:description"}
+        )
+        meta_desc = (meta.get("content") or "").strip() if meta else ""
+        paragraphs = [p.get_text(" ", strip=True) for p in soup.find_all("p")[:8]]
+        body_text = " ".join(p for p in paragraphs if len(p) > 30)
+        combined = f"{meta_desc} {body_text}".strip()
+        combined = re.sub(r"\s+", " ", combined)
+        return combined[:max_len]
+    except Exception:
+        return ""
+
+
+def fetch_github_trending(since: str = "daily", limit: int = 5) -> list[dict[str, Any]]:
+    """抓取 GitHub Trending（daily / weekly）并补充 README 上下文"""
     items: list[dict[str, Any]] = []
     label_tag = "今日上榜" if since == "daily" else "本周热榜"
     try:
@@ -124,6 +171,7 @@ def fetch_github_trending(since: str = "daily", limit: int = 6) -> list[dict[str
                 "originalSummary": desc or f"GitHub 热门开源仓库 ({lang or '多语言'})",
                 "url": url,
                 "metrics": " · ".join(score_parts),
+                "_repoPath": repo_path,
             }
             if is_ai_related(f"{repo_path} {desc}"):
                 ai_candidates.append(item)
@@ -131,13 +179,19 @@ def fetch_github_trending(since: str = "daily", limit: int = 6) -> list[dict[str
                 fallback_candidates.append(item)
 
         items = (ai_candidates + fallback_candidates)[:limit]
+        for it in items:
+            readme = fetch_github_readme_snippet(it.pop("_repoPath", ""))
+            if readme:
+                it["_context"] = f"Repo description: {it['originalSummary']}\nREADME excerpt: {readme}"
+            else:
+                it["_context"] = it["originalSummary"]
     except Exception as e:
         print(f"[WARN] GitHub Trending ({since}) fetch failed: {e}", file=sys.stderr)
     return items
 
 
-def fetch_hacker_news(limit: int = 8) -> list[dict[str, Any]]:
-    """通过 HN Algolia API 抓取过去 48 小时高赞 Show HN 与 AI 讨论"""
+def fetch_hacker_news(limit: int = 6) -> list[dict[str, Any]]:
+    """抓取过去 48 小时高赞 Show HN 与 AI 讨论，并抓原文页面摘要"""
     items: list[dict[str, Any]] = []
     seen_urls: set[str] = set()
     since_ts = int((dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=48)).timestamp())
@@ -164,13 +218,16 @@ def fetch_hacker_news(limit: int = 8) -> list[dict[str, Any]]:
                 seen_urls.add(target_url)
                 points = hit.get("points") or 0
                 comments = hit.get("num_comments") or 0
+                story_text = clean_html(hit.get("story_text") or "", max_len=600)
+                page_snippet = story_text or fetch_webpage_snippet(target_url, max_len=700)
                 items.append(
                     {
                         "id": make_id("hn", target_url),
                         "source": "hackernews",
                         "sourceName": "Hacker News",
                         "originalTitle": title,
-                        "originalSummary": f"Hacker News 热门讨论（{points} 赞 / {comments} 条评论）。",
+                        "originalSummary": page_snippet[:240] or f"Hacker News 热门讨论（{points} 赞 / {comments} 评论）",
+                        "_context": page_snippet or f"HN title: {title} ({points} points, {comments} comments)",
                         "url": target_url,
                         "discussionUrl": hn_url,
                         "metrics": f"▲ {points} · 💬 {comments}",
@@ -183,8 +240,8 @@ def fetch_hacker_news(limit: int = 8) -> list[dict[str, Any]]:
     return items[:limit]
 
 
-def fetch_hf_daily_papers(limit: int = 4) -> list[dict[str, Any]]:
-    """抓取 Hugging Face Daily Papers 高赞前沿论文/新模型"""
+def fetch_hf_daily_papers(limit: int = 3) -> list[dict[str, Any]]:
+    """抓取 Hugging Face Daily Papers 高赞前沿论文"""
     items: list[dict[str, Any]] = []
     try:
         resp = requests.get(
@@ -205,7 +262,7 @@ def fetch_hf_daily_papers(limit: int = 4) -> list[dict[str, Any]]:
             paper = entry.get("paper") or {}
             paper_id = paper.get("id", "")
             title = (paper.get("title") or entry.get("title") or "").strip()
-            summary = (paper.get("summary") or "").strip().replace("\n", " ")[:420]
+            summary = (paper.get("summary") or "").strip().replace("\n", " ")[:700]
             upvotes = paper.get("upvotes") or 0
             if not title or not paper_id:
                 continue
@@ -216,7 +273,8 @@ def fetch_hf_daily_papers(limit: int = 4) -> list[dict[str, Any]]:
                     "source": "paper",
                     "sourceName": "HF Daily Papers",
                     "originalTitle": title,
-                    "originalSummary": summary or title,
+                    "originalSummary": summary[:260] or title,
+                    "_context": summary or title,
                     "url": url,
                     "metrics": f"🔥 {upvotes} upvotes",
                 }
@@ -233,7 +291,7 @@ def fetch_rss_source(
     limit: int = 3,
     require_ai_filter: bool = False,
 ) -> list[dict[str, Any]]:
-    """通用 RSS 抓取器（适用于 Simon Willison / Latent Space / Ahead of AI / Reddit）"""
+    """通用 RSS 抓取器（Simon Willison / Latent Space / Ahead of AI / Reddit）"""
     items: list[dict[str, Any]] = []
     try:
         resp = requests.get(feed_url, headers=HEADERS, timeout=20)
@@ -245,7 +303,7 @@ def fetch_rss_source(
             if not title or not link:
                 continue
             summary_raw = entry.get("summary") or entry.get("description") or ""
-            summary = clean_html(summary_raw, max_len=380)
+            summary = clean_html(summary_raw, max_len=700)
             if require_ai_filter and not is_ai_related(f"{title} {summary}"):
                 continue
             published = entry.get("published") or entry.get("updated") or ""
@@ -255,7 +313,8 @@ def fetch_rss_source(
                     "source": source_key,
                     "sourceName": source_name,
                     "originalTitle": title,
-                    "originalSummary": summary or title,
+                    "originalSummary": summary[:260] or title,
+                    "_context": summary or title,
                     "url": link,
                     "metrics": published[:16] if published else "最新更新",
                 }
@@ -267,131 +326,178 @@ def fetch_rss_source(
     return items
 
 
-def call_llm_translate_and_summarize(items: list[dict[str, Any]]) -> tuple[str, list[dict[str, Any]]]:
-    """
-    调用兼容 OpenAI 格式的大模型 API（默认适配腾讯云 TokenPlan），批量完成：
-    1. 今日 3 条核心前沿趋势总览（dailyBrief）
-    2. 过滤低价值水帖，按重要程度 importance (1-5) 打分排序
-    3. 输出自然易懂的大白话中文：标题 + 「这是啥」(summaryZh) + 「解决啥问题 / 为什么值得看」(useCaseZh) + 标签
-    """
-    api_key = (os.getenv("LLM_API_KEY") or "").strip()
-    base_url = (os.getenv("LLM_BASE_URL") or "https://tokenhub.tencentmaas.com/plan/v3").strip().rstrip("/")
-    model = (os.getenv("LLM_MODEL") or "deepseek/deepseek-v4-pro").strip()
-
-    if not api_key or not items:
-        fallback_brief = (
-            f"今日共收录 {len(items)} 条来自 GitHub、Hacker News、技术博客、前沿论文与社区的 AI 动态。"
-            "（配置 LLM_API_KEY 后将自动翻译为大白话中文并提炼核心场景。）"
-        )
-        for item in items:
-            item["titleZh"] = item["originalTitle"]
-            item["summaryZh"] = item["originalSummary"]
-            item["useCaseZh"] = ""
-            item["importance"] = 3
-            item["tags"] = [item["sourceName"]]
-        return fallback_brief, items
-
-    compact_input = [
-        {
-            "id": it["id"],
-            "source": it["sourceName"],
-            "title": it["originalTitle"],
-            "summary": it["originalSummary"][:340],
-        }
-        for it in items
-    ]
-
-    system_prompt = (
-        "你是一位眼光毒辣、擅长把复杂技术讲成大白话的资深 AI 技术主编。\n"
-        "请阅读输入的海外前沿 AI 工具、新闻、博客和论文列表，筛选真正有价值、符合 AI 演进方向（Agent 编排、MCP/Skill、推理与开源模型、编程工作流、工程最佳实践）的内容，整理为极易阅读的中文日报。\n\n"
-        "严格输出合法的 JSON 对象，不要输出任何 Markdown 代码块或额外解释，结构如下：\n"
-        "{\n"
-        '  "dailyBrief": "用 2-3 句凝练的大白话，概括今天 AI 圈最值得关注的 2-3 个风向或重磅工具",\n'
-        '  "items": [\n'
-        "    {\n"
-        '      "id": "与输入一致的 id",\n'
-        '      "keep": true,\n'
-        '      "importance": 4,\n'
-        '      "titleZh": "直白好懂的中文标题（保留知名项目名/英文原名，如 stablyai/orca、MCP）",\n'
-        '      "summaryZh": "【这是啥】用 1-2 句通俗大白话讲清楚它是什么工具/项目/新进展，拒绝生硬翻译腔，让读者 5 秒看懂",\n'
-        '      "useCaseZh": "【解决啥 / 值得看】一句话点明它解决什么痛点、适合谁用，或代表什么 AI 趋势",\n'
-        '      "tags": ["标签1", "标签2"]\n'
-        "    }\n"
-        "  ]\n"
-        "}\n\n"
-        "规则：\n"
-        "1. importance 取值 1~5（5=必看重磅/教科书级工具，4=高价值值得关注，3=常规有价值更新，1-2=水帖或无关内容可将 keep 设为 false 过滤掉）。\n"
-        "2. 保留至少 60% 的高质量条目，宁缺毋滥，不要把无关八卦或纯营销文放进来。\n"
-        "3. 标签保持 2-4 字短标签，例如：开源神器、Agent编排、MCP/Skill、模型前沿、编程助手、推理优化、工程实践、深度长文。"
-    )
-
-    payload = {
+def _call_llm_json(
+    base_url: str,
+    api_key: str,
+    model: str,
+    system_prompt: str,
+    user_content: str,
+    timeout: int = 90,
+) -> dict[str, Any]:
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+    }
+    payload: dict[str, Any] = {
         "model": model,
         "temperature": 0.3,
         "response_format": {"type": "json_object"},
         "messages": [
             {"role": "system", "content": system_prompt},
-            {"role": "user", "content": json.dumps(compact_input, ensure_ascii=False)},
+            {"role": "user", "content": user_content},
         ],
     }
-
-    try:
-        headers = {
-            "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json",
-        }
+    resp = requests.post(
+        f"{base_url}/chat/completions",
+        headers=headers,
+        json=payload,
+        timeout=timeout,
+    )
+    if resp.status_code == 400 and "response_format" in payload:
+        payload.pop("response_format", None)
         resp = requests.post(
             f"{base_url}/chat/completions",
             headers=headers,
             json=payload,
-            timeout=150,
+            timeout=timeout,
         )
-        # 部分 OpenAI 兼容网关不支持 response_format，遇 400 自动降级重试一次
-        if resp.status_code == 400 and "response_format" in payload:
-            fallback_payload = {k: v for k, v in payload.items() if k != "response_format"}
-            resp = requests.post(
-                f"{base_url}/chat/completions",
-                headers=headers,
-                json=fallback_payload,
-                timeout=150,
-            )
-        resp.raise_for_status()
-        content = resp.json()["choices"][0]["message"]["content"].strip()
-        if content.startswith("```"):
-            content = re.sub(r"^```(?:json)?\s*", "", content)
-            content = re.sub(r"\s*```$", "", content)
-        parsed = json.loads(content)
-        daily_brief = parsed.get("dailyBrief") or f"今日共精选 {len(items)} 条前沿 AI 动态。"
-        translated_map = {it["id"]: it for it in parsed.get("items", []) if "id" in it}
+    if resp.status_code >= 400:
+        raise RuntimeError(f"HTTP {resp.status_code}: {resp.text[:300]}")
+    content = resp.json()["choices"][0]["message"]["content"].strip()
+    if content.startswith("```"):
+        content = re.sub(r"^```(?:json)?\s*", "", content)
+        content = re.sub(r"\s*```$", "", content)
+    return json.loads(content)
 
-        enriched: list[dict[str, Any]] = []
-        for item in items:
-            tr = translated_map.get(item["id"])
-            if tr is not None and tr.get("keep") is False:
-                continue
-            tr = tr or {}
-            item["titleZh"] = tr.get("titleZh") or item["originalTitle"]
-            item["summaryZh"] = tr.get("summaryZh") or item["originalSummary"]
-            item["useCaseZh"] = tr.get("useCaseZh") or ""
-            imp = tr.get("importance", 3)
-            item["importance"] = imp if isinstance(imp, int) and 1 <= imp <= 5 else 3
-            tags = tr.get("tags")
-            item["tags"] = tags[:3] if isinstance(tags, list) and tags else [item["sourceName"]]
-            enriched.append(item)
 
-        # 按重要程度从高到低排序，高价值重点内容置顶
-        enriched.sort(key=lambda x: x.get("importance", 3), reverse=True)
-        return daily_brief, enriched
-    except Exception as e:
-        print(f"[WARN] LLM translation failed, falling back to raw text: {e}", file=sys.stderr)
-        fallback_brief = f"今日共收录 {len(items)} 条前沿 AI 资讯（AI 翻译本次调用异常，已自动保留原文）。"
+def call_llm_translate_and_summarize(items: list[dict[str, Any]]) -> tuple[str, list[dict[str, Any]]]:
+    """
+    分批调用大模型（每批 6 条，防超时与截断），为每条真实内容生成：
+    - titleZh    : 直白中文标题（保留项目名/专有名词）
+    - summaryZh  : 「这是做啥的」准确、通俗的功能/内容介绍
+    - useCaseZh  : 「使用场景」具体适用场景与解决的痛点
+    - insightZh  : 「启发与思考」技术亮点、对比传统做法的突破或 AI 趋势判断
+    """
+    api_key = (os.getenv("LLM_API_KEY") or "").strip()
+    base_url = (os.getenv("LLM_BASE_URL") or "https://tokenhub.tencentmaas.com/plan/v3").strip().rstrip("/")
+    model = (os.getenv("LLM_MODEL") or "deepseek/deepseek-v4-pro").strip()
+
+    print(f"[INFO] LLM config -> base_url={base_url}, model={model}, api_key_set={bool(api_key)}")
+
+    if not api_key or not items:
+        fallback_brief = f"今日共收录 {len(items)} 条前沿 AI 动态（未检测到 LLM_API_KEY，保留原文）。"
         for item in items:
+            item.pop("_context", None)
             item["titleZh"] = item["originalTitle"]
             item["summaryZh"] = item["originalSummary"]
             item["useCaseZh"] = ""
+            item["insightZh"] = ""
             item["importance"] = 3
             item["tags"] = [item["sourceName"]]
         return fallback_brief, items
+
+    batch_prompt = (
+        "你是一位眼光毒辣、擅长把前沿技术讲透的资深 AI 技术主编。\n"
+        "请仔细阅读每条资讯提供的原文摘要/README 内容（切忌只看标题瞎猜！），将其整理为通俗、准确、有思考深度的中文情报卡片。\n\n"
+        "严格输出合法 JSON，不要包含 Markdown 代码块或多余文字：\n"
+        "{\n"
+        '  "items": [\n'
+        "    {\n"
+        '      "id": "原样返回输入 id",\n'
+        '      "keep": true,\n'
+        '      "importance": 4,\n'
+        '      "titleZh": "清晰直白的中文标题（保留知名开源项目名/专有名词）",\n'
+        '      "summaryZh": "【这是做啥的】基于真实内容，用 2 句大白话准确说明它是什么工具/论文/观点、核心能力或原理是什么，拒绝生硬机翻",\n'
+        '      "useCaseZh": "【使用场景】具体说明在什么工作/开发场景下能用上它、解决什么实际痛点、适合哪类人",\n'
+        '      "insightZh": "【启发与思考】用 1-2 句有含金量的话点评：它比传统做法强在哪？反映了什么 AI 发展方向？或有哪些值得借鉴的工程思路/局限性？",\n'
+        '      "tags": ["标签1", "标签2"]\n'
+        "    }\n"
+        "  ]\n"
+        "}\n\n"
+        "要求：\n"
+        "1. importance 为 1~5 整数（5=必看教科书级工具/重磅发布，4=高价值值得关注，3=常规有价值动态，1-2=水帖/无关内容设 keep=false 过滤）。\n"
+        "2. 严格忠于输入的 context 内容，如果原文信息有限，如实说明，不要编造不存在的功能。\n"
+        "3. 标签 2-4 字短标签，如：开源神器、Agent编排、MCP/Skill、模型前沿、编程助手、推理优化、工程实践、深度长文。"
+    )
+
+    batch_size = 6
+    enriched: list[dict[str, Any]] = []
+    success_batches = 0
+
+    for start in range(0, len(items), batch_size):
+        batch = items[start : start + batch_size]
+        compact_input = [
+            {
+                "id": it["id"],
+                "source": it["sourceName"],
+                "title": it["originalTitle"],
+                "context": (it.get("_context") or it["originalSummary"])[:800],
+            }
+            for it in batch
+        ]
+        try:
+            parsed = _call_llm_json(
+                base_url=base_url,
+                api_key=api_key,
+                model=model,
+                system_prompt=batch_prompt,
+                user_content=json.dumps(compact_input, ensure_ascii=False),
+                timeout=90,
+            )
+            translated_map = {it["id"]: it for it in parsed.get("items", []) if "id" in it}
+            success_batches += 1
+            for item in batch:
+                item.pop("_context", None)
+                tr = translated_map.get(item["id"])
+                if tr is not None and tr.get("keep") is False:
+                    continue
+                tr = tr or {}
+                item["titleZh"] = tr.get("titleZh") or item["originalTitle"]
+                item["summaryZh"] = tr.get("summaryZh") or item["originalSummary"]
+                item["useCaseZh"] = tr.get("useCaseZh") or ""
+                item["insightZh"] = tr.get("insightZh") or ""
+                imp = tr.get("importance", 3)
+                item["importance"] = imp if isinstance(imp, int) and 1 <= imp <= 5 else 3
+                tags = tr.get("tags")
+                item["tags"] = tags[:3] if isinstance(tags, list) and tags else [item["sourceName"]]
+                enriched.append(item)
+            print(f"[INFO] Batch {start // batch_size + 1} translated successfully ({len(batch)} items).")
+        except Exception as e:
+            print(f"[WARN] Batch {start // batch_size + 1} failed: {e}", file=sys.stderr)
+            for item in batch:
+                item.pop("_context", None)
+                item["titleZh"] = item["originalTitle"]
+                item["summaryZh"] = item["originalSummary"]
+                item["useCaseZh"] = ""
+                item["insightZh"] = ""
+                item["importance"] = 3
+                item["tags"] = [item["sourceName"]]
+                enriched.append(item)
+
+    enriched.sort(key=lambda x: x.get("importance", 3), reverse=True)
+
+    # 单独生成今日趋势总览（短输入、极快）
+    daily_brief = f"今日共精选 {len(enriched)} 条前沿 AI 工具、开源项目与深度思考。"
+    if success_batches > 0 and enriched:
+        try:
+            top_titles = [
+                f"- [{it['sourceName']}] {it['titleZh']}：{it['summaryZh'][:80]}"
+                for it in enriched[:10]
+            ]
+            brief_res = _call_llm_json(
+                base_url=base_url,
+                api_key=api_key,
+                model=model,
+                system_prompt='请根据以下今日精选 AI 资讯，输出 JSON：{"dailyBrief": "用 2-3 句凝练的大白话概括今日最核心的 2-3 个 AI 趋势与必看亮点"}',
+                user_content="\n".join(top_titles),
+                timeout=45,
+            )
+            if brief_res.get("dailyBrief"):
+                daily_brief = brief_res["dailyBrief"].strip()
+        except Exception as e:
+            print(f"[WARN] Daily brief generation failed: {e}", file=sys.stderr)
+
+    return daily_brief, enriched
 
 
 def main() -> None:
@@ -403,57 +509,27 @@ def main() -> None:
     today_str = now_bj.strftime("%Y-%m-%d")
     updated_at = now_bj.strftime("%Y-%m-%d %H:%M CST")
 
-    print(f"[INFO] Starting AI Radar fetch for {today_str}...")
+    print(f"[INFO] Starting AI Radar v2 fetch for {today_str}...")
 
     all_items: list[dict[str, Any]] = []
-    # 1. GitHub Trending（日榜 + 周榜，防止漏掉慢热教科书级项目）
-    all_items.extend(fetch_github_trending(since="daily", limit=6))
-    all_items.extend(fetch_github_trending(since="weekly", limit=4))
-    # 2. Hacker News（Show HN + AI 热议）
-    all_items.extend(fetch_hacker_news(limit=7))
-    # 3. 深度博客（Simon Willison / Latent Space / Ahead of AI）
+    all_items.extend(fetch_github_trending(since="daily", limit=5))
+    all_items.extend(fetch_github_trending(since="weekly", limit=3))
+    all_items.extend(fetch_hacker_news(limit=6))
     all_items.extend(
-        fetch_rss_source(
-            "https://simonwillison.net/atom/everything/",
-            "blog",
-            "Simon Willison",
-            limit=3,
-        )
+        fetch_rss_source("https://simonwillison.net/atom/everything/", "blog", "Simon Willison", limit=3)
     )
     all_items.extend(
-        fetch_rss_source(
-            "https://www.latent.space/feed",
-            "blog",
-            "Latent Space",
-            limit=2,
-        )
+        fetch_rss_source("https://www.latent.space/feed", "blog", "Latent Space", limit=2)
     )
     all_items.extend(
-        fetch_rss_source(
-            "https://magazine.sebastianraschka.com/feed",
-            "blog",
-            "Ahead of AI",
-            limit=2,
-        )
+        fetch_rss_source("https://magazine.sebastianraschka.com/feed", "blog", "Ahead of AI", limit=2)
     )
-    # 4. 前沿模型与论文（Hugging Face Daily Papers）
     all_items.extend(fetch_hf_daily_papers(limit=3))
-    # 5. 一线实测社区（Reddit）
     all_items.extend(
-        fetch_rss_source(
-            "https://www.reddit.com/r/LocalLLaMA/hot/.rss",
-            "reddit",
-            "Reddit r/LocalLLaMA",
-            limit=3,
-        )
+        fetch_rss_source("https://www.reddit.com/r/LocalLLaMA/hot/.rss", "reddit", "Reddit r/LocalLLaMA", limit=2)
     )
     all_items.extend(
-        fetch_rss_source(
-            "https://www.reddit.com/r/AI_Agents/hot/.rss",
-            "reddit",
-            "Reddit r/AI_Agents",
-            limit=3,
-        )
+        fetch_rss_source("https://www.reddit.com/r/AI_Agents/hot/.rss", "reddit", "Reddit r/AI_Agents", limit=2)
     )
     all_items.extend(
         fetch_rss_source(
@@ -473,7 +549,7 @@ def main() -> None:
             seen.add(it["url"])
             deduped.append(it)
 
-    print(f"[INFO] Fetched {len(deduped)} unique items. Translating & filtering...")
+    print(f"[INFO] Fetched {len(deduped)} unique items with real context. Running batched LLM analysis...")
     daily_brief, enriched_items = call_llm_translate_and_summarize(deduped)
 
     digest = {
@@ -489,11 +565,7 @@ def main() -> None:
     latest_path.write_text(json.dumps(digest, ensure_ascii=False, indent=2), encoding="utf-8")
     archive_path.write_text(json.dumps(digest, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    # 更新历史索引（保留最近 30 天）
-    dates = sorted(
-        [p.stem for p in ARCHIVE_DIR.glob("*.json")],
-        reverse=True,
-    )[:30]
+    dates = sorted([p.stem for p in ARCHIVE_DIR.glob("*.json")], reverse=True)[:30]
     index_data = {
         "latestDate": today_str,
         "updatedAt": updated_at,

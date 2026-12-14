@@ -21,6 +21,7 @@ data class RadarItem(
     val titleZh: String = "",
     val summaryZh: String = "",
     val useCaseZh: String = "",
+    val insightZh: String = "",
     val url: String = "",
     val discussionUrl: String = "",
     val metrics: String = "",

@@ -45,6 +45,7 @@ data class RadarUiState(
                     item.originalTitle.lowercase().contains(q) ||
                     item.summaryZh.lowercase().contains(q) ||
                     item.useCaseZh.lowercase().contains(q) ||
+                    item.insightZh.lowercase().contains(q) ||
                     item.tags.any { it.lowercase().contains(q) }
             }
         }
