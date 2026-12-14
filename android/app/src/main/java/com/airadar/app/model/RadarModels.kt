@@ -24,6 +24,7 @@ data class RadarItem(
     val url: String = "",
     val discussionUrl: String = "",
     val metrics: String = "",
+    val importance: Int = 3,
     val tags: List<String> = emptyList()
 )
 
@@ -39,6 +40,7 @@ enum class SourceFilter(val key: String, val label: String) {
     GITHUB("github", "GitHub"),
     HACKER_NEWS("hackernews", "Hacker News"),
     BLOG("blog", "深度博客"),
+    PAPER("paper", "前沿论文"),
     REDDIT("reddit", "Reddit"),
     BOOKMARKS("bookmarks", "我的收藏")
 }

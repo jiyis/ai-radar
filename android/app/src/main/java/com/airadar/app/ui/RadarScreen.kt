@@ -24,11 +24,11 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.OpenInNew
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
@@ -329,6 +329,7 @@ private fun RadarItemCard(
         "github" -> Color(0xFF6366F1)
         "hackernews" -> Color(0xFFF97316)
         "blog" -> Color(0xFF10B981)
+        "paper" -> Color(0xFFEC4899)
         "reddit" -> Color(0xFFEF4444)
         else -> Color(0xFF0EA5E9)
     }
@@ -342,24 +343,44 @@ private fun RadarItemCard(
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
-            // 顶部来源徽章 + 热度指标
+            // 顶部来源徽章 + 重点标记 + 热度指标
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Box(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(6.dp))
-                        .background(badgeColor.copy(alpha = 0.14f))
-                        .padding(horizontal = 8.dp, vertical = 3.dp)
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(
-                        text = item.sourceName.ifBlank { item.source },
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.SemiBold,
-                        color = badgeColor
-                    )
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(6.dp))
+                            .background(badgeColor.copy(alpha = 0.14f))
+                            .padding(horizontal = 8.dp, vertical = 3.dp)
+                    ) {
+                        Text(
+                            text = item.sourceName.ifBlank { item.source },
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.SemiBold,
+                            color = badgeColor
+                        )
+                    }
+                    if (item.importance >= 4) {
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(6.dp))
+                                .background(Color(0xFFF59E0B).copy(alpha = 0.16f))
+                                .padding(horizontal = 7.dp, vertical = 3.dp)
+                        ) {
+                            Text(
+                                text = if (item.importance >= 5) "🔥 必看" else "★ 重点",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = Color(0xFFD97706)
+                            )
+                        }
+                    }
                 }
                 if (item.metrics.isNotBlank()) {
                     Text(
@@ -395,31 +416,45 @@ private fun RadarItemCard(
                 )
             }
 
-            // 中文核心摘要
+            // 中文核心摘要（这是啥）
             if (item.summaryZh.isNotBlank()) {
                 Spacer(modifier = Modifier.height(10.dp))
                 Text(
+                    text = "这是啥",
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                Spacer(modifier = Modifier.height(3.dp))
+                Text(
                     text = item.summaryZh,
                     style = MaterialTheme.typography.bodyMedium,
-                    lineHeight = 21.sp,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.9f)
+                    lineHeight = 22.sp,
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.92f)
                 )
             }
 
-            // 解决场景卡片
+            // 解决场景卡片（解决啥 / 值得看）
             if (item.useCaseZh.isNotBlank()) {
                 Spacer(modifier = Modifier.height(10.dp))
-                Box(
+                Column(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(10.dp))
                         .background(MaterialTheme.colorScheme.surfaceVariant)
-                        .padding(horizontal = 10.dp, vertical = 8.dp)
+                        .padding(horizontal = 12.dp, vertical = 9.dp)
                 ) {
                     Text(
-                        text = "适用场景：${item.useCaseZh}",
+                        text = "解决啥问题 / 为什么值得看",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.secondary
+                    )
+                    Spacer(modifier = Modifier.height(3.dp))
+                    Text(
+                        text = item.useCaseZh,
                         style = MaterialTheme.typography.bodySmall,
-                        lineHeight = 18.sp,
+                        lineHeight = 19.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
@@ -460,7 +495,7 @@ private fun RadarItemCard(
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     TextButton(onClick = { if (item.url.isNotBlank()) onOpenUrl(item.url) }) {
                         Icon(
-                            Icons.Default.OpenInNew,
+                            Icons.AutoMirrored.Filled.OpenInNew,
                             contentDescription = null,
                             modifier = Modifier.size(16.dp)
                         )
