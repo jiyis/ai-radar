@@ -6,8 +6,6 @@ on:
     paths:
       - "android/**"
       - ".github/workflows/build-apk.yml"
-  tags:
-    - "v*"
   workflow_dispatch:
 
 permissions:
