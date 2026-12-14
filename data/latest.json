@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-14",
+  "updatedAt": "2026-12-14 07:30 CST",
+  "dailyBrief": "今日聚焦多 Agent 编排与工程化落地：GitHub 热门榜上 Worktree 原生隔离与团队级 Agent 看板持续升温，Hacker News 热议 Skill 与 MCP 的边界及轻量化控制平面设计。",
+  "totalCount": 5,
+  "items": [
+    {
+      "id": "sample000001",
+      "source": "github",
+      "sourceName": "GitHub Trending",
+      "originalTitle": "stablyai/orca",
+      "originalSummary": "Open-source Agent Development Environment (ADE) for running fleets of AI coding agents across isolated Git worktrees.",
+      "titleZh": "stablyai/orca：基于 Git Worktree 隔离的多 Agent 开发工作站",
+      "summaryZh": "开源桌面端 Agent 开发环境，默认给每个任务分配独立的 Git Worktree 与分支，内置终端、Diff 批注与 Chromium 预览浏览器，避免多个编程 Agent 并行改代码时互相冲突。",
+      "useCaseZh": "适合单兵高并发开发，需要同时指挥 3~5 个编程 Agent 并行写需求、实时预览前端页面的开发者。",
+      "url": "https://github.com/stablyai/orca",
+      "metrics": "★ 热门开源 · TypeScript",
+      "tags": ["开源工具", "Agent", "Worktree"]
+    },
+    {
+      "id": "sample000002",
+      "source": "github",
+      "sourceName": "GitHub Trending",
+      "originalTitle": "pingdotgg/t3code",
+      "originalSummary": "Minimal open-source control plane for Claude Code, Codex and CLI coding agents across desktop, web and mobile.",
+      "titleZh": "pingdotgg/t3code：极简跨端编程 Agent 控制平面",
+      "summaryZh": "用轻量 WebSocket 包装本地 CLI 编程 Agent，将终端日志抽象成类似邮件收件箱的任务线程，支持中途纠偏、队列追问与手机端远程审批 Diff。",
+      "useCaseZh": "适合偏爱极简工作流、希望离开电脑后也能用手机随时审批 Agent 代码变更的开发者。",
+      "url": "https://github.com/pingdotgg/t3code",
+      "metrics": "★ 热门开源 · TypeScript",
+      "tags": ["开源工具", "Agent", "跨端"]
+    },
+    {
+      "id": "sample000003",
+      "source": "github",
+      "sourceName": "GitHub Trending",
+      "originalTitle": "multica-ai/multica",
+      "originalSummary": "Self-hostable team workspace and issue board connecting human teammates and AI coding agents.",
+      "titleZh": "multica-ai/multica：人机协同的团队级 Agent 任务看板",
+      "summaryZh": "可自托管的研发协作控制平面，将各类编程 Agent 作为团队成员接入共享看板，支持直接指派 Issue、共享 SKILL.md 规范并强制通过 PR 审查合入。",
+      "useCaseZh": "适合希望将 AI 编程纳入标准 Issue → PR 研发治理流程的多人技术团队。",
+      "url": "https://github.com/multica-ai/multica",
+      "metrics": "★ 热门开源 · Go / Next.js",
+      "tags": ["团队协作", "Agent", "Skill"]
+    },
+    {
+      "id": "sample000004",
+      "source": "hackernews",
+      "sourceName": "Hacker News",
+      "originalTitle": "Show HN: Why Skill + CLI beats heavy MCP servers for local workflows",
+      "originalSummary": "Discussion on Hacker News about choosing between lightweight Skills with CLI scripts and full MCP servers.",
+      "titleZh": "Show HN 热议：本地工作流中为何“Skill + CLI”往往比 MCP 更轻便",
+      "summaryZh": "社区深入对比了 Skill 搭配本地脚本与完整 MCP Server 在上下文 Token 开销、鉴权隔离和跨端复用上的取舍，总结了各自的最佳适用边界。",
+      "useCaseZh": "适合正在搭建个人或企业 Agent 工具链、纠结该写 MCP 还是写 Skill 的工程师。",
+      "url": "https://news.ycombinator.com/show",
+      "discussionUrl": "https://news.ycombinator.com/show",
+      "metrics": "▲ 248 · 💬 112",
+      "tags": ["MCP", "Skill", "社区热议"]
+    },
+    {
+      "id": "sample000005",
+      "source": "blog",
+      "sourceName": "Simon Willison",
+      "originalTitle": "Field notes on running parallel coding agents safely",
+      "originalSummary": "Practical patterns for sandboxing, prompt steering, and reviewing diffs from autonomous coding agents.",
+      "titleZh": "Simon Willison 实战笔记：如何安全高效地并行运行编程 Agent",
+      "summaryZh": "系统总结了在真实项目中使用多编程 Agent 的沙箱隔离技巧、自动化测试护栏设计以及高效审查大段 AI 生成 Diff 的工作方法。",
+      "useCaseZh": "适合希望提升 AI 编程稳定性、减少代码返工的一线研发人员。",
+      "url": "https://simonwillison.net/",
+      "metrics": "深度长文",
+      "tags": ["深度长文", "编程助手", "最佳实践"]
+    }
+  ]
+}
