@@ -60,7 +60,13 @@ data class RadarItem(
     val tags: List<String> = emptyList(),
     val deepDive: DeepDive? = null,
     val relatedLinks: List<RelatedLink> = emptyList(),
-    val digestDate: String = ""
+    val digestDate: String = "",
+    /** AI 原生工具/工作流（以 Agent 为核心重新设计的工具或做法） */
+    val aiNative: Boolean = false,
+    /** 团队试点价值 1-5 */
+    val teamFit: Int = 1,
+    /** 主编挑选的「团队可试」 */
+    val teamPick: Boolean = false
 ) {
     val displayTitle: String get() = titleZh.ifBlank { originalTitle }
     val headline: String get() = oneLiner.ifBlank { summaryZh }
@@ -73,7 +79,17 @@ data class DeepDive(
     val quickStart: String = "",
     val comparison: String = "",
     val concepts: List<Concept> = emptyList(),
-    val verdict: String = ""
+    val verdict: String = "",
+    val teamPilot: TeamPilot? = null
+)
+
+@Serializable
+data class TeamPilot(
+    val scenario: String = "",
+    val steps: List<String> = emptyList(),
+    val cost: String = "",
+    val risks: String = "",
+    val successMetric: String = ""
 )
 
 @Serializable
@@ -100,6 +116,7 @@ data class DigestIndex(
 
 enum class QuickFilter(val label: String) {
     ALL("全部"),
+    AI_NATIVE("AI 原生"),
     FEATURED("精选"),
     UNREAD("未读"),
     BOOKMARKS("收藏")

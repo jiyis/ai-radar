@@ -27,15 +27,17 @@ WEEKLY_DIR = DATA_DIR / "weekly"
 MONTHLY_DIR = DATA_DIR / "monthly"
 
 PERIODS = {
-    "weekly": {"dir": WEEKLY_DIR, "name": "本周", "max_items": 20, "must": 5, "rec": 10, "keep": 26},
-    "monthly": {"dir": MONTHLY_DIR, "name": "本月", "max_items": 40, "must": 8, "rec": 16, "keep": 12},
+    "weekly": {"dir": WEEKLY_DIR, "name": "本周", "max_items": 20, "must": 5, "rec": 10, "team": 4, "keep": 26},
+    "monthly": {"dir": MONTHLY_DIR, "name": "本月", "max_items": 40, "must": 8, "rec": 16, "team": 6, "keep": 12},
 }
 
-PERIOD_PROMPT = """你是 AI 情报主编，正在给一位"这段时间没顾上看日报"的中文工程师写{name}回顾。
-下面是{name}每日日报里的候选条目（已按日内重要度初排）。请做全局取舍，帮他用 5 分钟补上这段时间的 AI 前沿。
+PERIOD_PROMPT = """你是 AI 情报主编，正在给一位"这段时间没顾上看日报"的研发团队负责人写{name}回顾。
+下面是{name}每日日报里的候选条目（已按日内重要度初排；aiNative=AI 原生工具/工作流，teamFit=团队试点价值 1-5）。
+请做全局取舍，帮他用 5 分钟补上这段时间的 AI 前沿，并挑出最值得在团队里试点的 AI 原生工具。
 
 输出 JSON：
 {{
+  "teamPicks": ["最多 {team} 个 id：{name}最值得在团队里动手试的 AI 原生工具/做法"],
   "brief": "3-4 句大白话概括{name} AI 圈最重要的变化",
   "takeaways": ["5 条要点，每条不超过 45 字，带具体项目/模型名"],
   "themes": [
@@ -90,11 +92,19 @@ def load_items_between(start: dt.date, end: dt.date) -> tuple[list[dict[str, Any
 
 
 def pick_candidates(items: list[dict[str, Any]], limit: int) -> list[dict[str, Any]]:
-    return sorted(
+    """按重要度取候选，但 AI 原生工具单独保底，不会被模型新闻挤出候选集"""
+    by_importance = sorted(
         items,
         key=lambda x: (x.get("importance", 3), x.get("deepDive") is not None, x.get("digestDate", "")),
         reverse=True,
-    )[:limit]
+    )
+    native = sorted(
+        (it for it in items if it.get("aiNative") or it.get("teamPick")),
+        key=lambda x: (x.get("teamPick", False), x.get("teamFit", 1)),
+        reverse=True,
+    )[:20]
+    chosen = list({it["id"]: it for it in native + by_importance}.values())
+    return chosen[:limit]
 
 
 def build_period(kind: str, period_id: str, label: str, start: dt.date, end: dt.date, updated_at: str) -> dict[str, Any] | None:
@@ -103,7 +113,9 @@ def build_period(kind: str, period_id: str, label: str, start: dt.date, end: dt.
     if not items:
         return None
     candidates = pick_candidates(items, 60)
-    input_hash = hashlib.sha1("|".join(f"{c['id']}:{c.get('importance', 3)}" for c in candidates).encode()).hexdigest()[:16]
+    input_hash = hashlib.sha1(
+        "|".join(f"{c['id']}:{c.get('importance', 3)}:{c.get('teamFit', 1)}" for c in candidates).encode()
+    ).hexdigest()[:16]
 
     out_path = cfg["dir"] / f"{period_id}.json"
     if out_path.exists():
@@ -121,19 +133,21 @@ def build_period(kind: str, period_id: str, label: str, start: dt.date, end: dt.
     themes: list[dict[str, Any]] = []
     must: list[str] = []
     rec: list[str] = []
+    team: list[str] = []
 
     api_key, _, _ = llm_config()
     if api_key:
         lines = [
             {"id": c["id"], "date": c.get("digestDate", ""), "source": c.get("sourceName", ""),
              "score": c.get("importance", 3), "category": c.get("category", ""),
+             "aiNative": c.get("aiNative", False), "teamFit": c.get("teamFit", 1),
              "title": c.get("titleZh") or c.get("originalTitle", ""),
              "oneLiner": c.get("oneLiner") or (c.get("summaryZh") or "")[:80]}
             for c in candidates
         ]
         try:
             res = call_llm_json(
-                PERIOD_PROMPT.format(name=cfg["name"], must=cfg["must"], rec=cfg["rec"]),
+                PERIOD_PROMPT.format(name=cfg["name"], must=cfg["must"], rec=cfg["rec"], team=cfg["team"]),
                 json.dumps(lines, ensure_ascii=False),
                 timeout=150,
             )
@@ -141,6 +155,7 @@ def build_period(kind: str, period_id: str, label: str, start: dt.date, end: dt.
             takeaways = [clean_text(t) for t in res.get("takeaways", []) if clean_text(t)][:5]
             must = [i for i in res.get("mustRead", []) if i in by_id][: cfg["must"]]
             rec = [i for i in res.get("recommended", []) if i in by_id and i not in must][: cfg["rec"]]
+            team = [i for i in res.get("teamPicks", []) if i in by_id][: cfg["team"]]
             for t in res.get("themes", [])[:5]:
                 if not isinstance(t, dict) or not clean_text(t.get("title")):
                     continue
@@ -151,8 +166,10 @@ def build_period(kind: str, period_id: str, label: str, start: dt.date, end: dt.
     if not must and not rec:
         must = [c["id"] for c in candidates if c.get("importance", 3) >= 5][: cfg["must"]]
         rec = [c["id"] for c in candidates if c.get("importance", 3) == 4 and c["id"] not in must][: cfg["rec"]]
+    if not team:
+        team = [c["id"] for c in candidates if c.get("teamPick") or (c.get("aiNative") and c.get("teamFit", 1) >= 4)][: cfg["team"]]
 
-    chosen: list[str] = list(dict.fromkeys(must + rec + [i for t in themes for i in t["itemIds"]]))
+    chosen: list[str] = list(dict.fromkeys(team + must + rec + [i for t in themes for i in t["itemIds"]]))
     for c in candidates:
         if len(chosen) >= cfg["max_items"]:
             break
@@ -163,6 +180,7 @@ def build_period(kind: str, period_id: str, label: str, start: dt.date, end: dt.
     for cid in chosen:
         it = dict(by_id[cid])
         it["importance"] = 5 if cid in must else 4 if cid in rec else min(it.get("importance", 3), 3)
+        it["teamPick"] = cid in team
         final_items.append(it)
     final_items.sort(key=lambda x: (x["importance"], x.get("digestDate", "")), reverse=True)
 

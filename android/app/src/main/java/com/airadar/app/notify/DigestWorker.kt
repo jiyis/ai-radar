@@ -40,15 +40,23 @@ class DigestWorker(context: Context, params: WorkerParameters) : CoroutineWorker
 
         val digest = repository.fetchLatestDigest().getOrElse { return Result.retry() }
         if (digest.items.isNotEmpty() && digest.date != repository.getLastNotifiedDate()) {
-            val featured = digest.items.filter { it.importance >= 4 }.take(4)
-            val lines = (featured.ifEmpty { digest.items.take(3) }).map { item ->
-                val badge = if (item.importance >= 5) "🔥 " else ""
+            val featured = digest.items.filter { it.importance >= 4 }
+            val picks = digest.items.filter { it.teamPick }
+            val lines = (picks + featured.filterNot { it.teamPick }).ifEmpty { digest.items.take(3) }.take(5).map { item ->
+                val badge = when {
+                    item.teamPick -> "🧪 "
+                    item.importance >= 5 -> "🔥 "
+                    else -> ""
+                }
                 "$badge${item.displayTitle}"
             }
             showNotification(
                 id = NOTIFICATION_ID,
                 title = "AI 前沿雷达 · ${digest.date}",
-                summary = "今日 ${digest.items.size} 条，精选 ${featured.size} 条",
+                summary = buildString {
+                    append("今日 ${digest.items.size} 条，精选 ${featured.size} 条")
+                    if (picks.isNotEmpty()) append("，团队可试 ${picks.size} 个")
+                },
                 lines = lines,
                 brief = digest.dailyBrief
             )

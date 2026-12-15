@@ -35,12 +35,14 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.airadar.app.model.RadarItem
+import com.airadar.app.model.TeamPilot
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -86,6 +88,7 @@ fun ItemDetailScreen(
                 .padding(horizontal = 20.dp, vertical = 8.dp)
         ) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                AiNativePill(item)
                 ImportancePill(item.importance)
                 if (item.category.isNotBlank()) Pill(item.category, MaterialTheme.colorScheme.secondary)
                 if (item.metrics.isNotBlank()) Pill(item.metrics, sourceColor(item.source))
@@ -111,6 +114,8 @@ fun ItemDetailScreen(
                     color = MaterialTheme.colorScheme.onPrimaryContainer
                 )
             }
+
+            deep?.teamPilot?.let { TeamPilotCard(it, item.teamFit) }
 
             SelectionContainer {
                 Column {
@@ -165,6 +170,46 @@ fun ItemDetailScreen(
             Spacer(Modifier.height(32.dp))
         }
     }
+}
+
+@Composable
+private fun TeamPilotCard(pilot: TeamPilot, teamFit: Int) {
+    val green = Color(0xFF059669)
+    Spacer(Modifier.height(14.dp))
+    SelectionContainer {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(12.dp))
+                .background(green.copy(alpha = 0.10f))
+                .padding(14.dp)
+        ) {
+            Row {
+                Text("🧪 团队试点建议", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = green)
+                Spacer(Modifier.weight(1f))
+                Text("试点价值 ${"★".repeat(teamFit.coerceIn(1, 5))}", style = MaterialTheme.typography.labelMedium, color = green)
+            }
+            PilotLine("先试什么", pilot.scenario)
+            if (pilot.steps.isNotEmpty()) {
+                Spacer(Modifier.height(8.dp))
+                Text("试点步骤", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+                pilot.steps.forEachIndexed { i, step ->
+                    Text("${i + 1}. $step", style = MaterialTheme.typography.bodyMedium, lineHeight = 22.sp, modifier = Modifier.padding(top = 2.dp))
+                }
+            }
+            PilotLine("投入", pilot.cost)
+            PilotLine("风险与前提", pilot.risks)
+            PilotLine("怎么判断有效", pilot.successMetric)
+        }
+    }
+}
+
+@Composable
+private fun PilotLine(label: String, body: String) {
+    if (body.isBlank()) return
+    Spacer(Modifier.height(8.dp))
+    Text(label, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+    Text(body, style = MaterialTheme.typography.bodyMedium, lineHeight = 22.sp)
 }
 
 @Composable

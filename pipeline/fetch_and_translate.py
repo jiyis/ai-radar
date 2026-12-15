@@ -48,6 +48,8 @@ BATCH_CONTEXT_CHARS = 2000
 DEEP_CONTEXT_CHARS = 6000
 MAX_MUST_READ = 3
 MAX_RECOMMENDED = 6
+MAX_TEAM_PICKS = 3
+MAX_DEEP_DIVES = 12
 
 USER_AGENT = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
@@ -65,6 +67,12 @@ AI_KEYWORDS = [
     "model", "neural", "gpt", "workflow", "automation", "benchmark",
     "fine-tune", "finetune", "rlhf", "lora", "gguf", "mlx", "coding", "ide",
     "大模型", "智能体", "模型", "推理", "算力", "具身",
+]
+
+# AI 原生工具的特征词：用于在「GitHub 新星」里优先挑出 Agent 开发/协作类工具
+AI_NATIVE_HINTS = [
+    "agent", "mcp", "skill", "claude code", "codex", "cursor", "coding assistant", "copilot",
+    "worktree", "workflow", "multi-agent", "subagent", "context engineering", "memory", "harness",
 ]
 
 # ---------------------------------------------------------------------------
@@ -277,6 +285,56 @@ def fetch_github_trending(since: str = "daily", limit: int = 5) -> list[dict[str
     except Exception as e:
         return record_source(name, [], e)
     return record_source(name, items[: limit * 2])  # 去重后再截断，多留候选
+
+
+def fetch_github_rising(limit: int = 4, days: int = 21, min_stars: int = 150) -> list[dict[str, Any]]:
+    """GitHub 新星：近 3 周新建、涨星快的 AI 仓库。multica 这类 AI 原生工具往往先在这里冒头，之后才上 Trending"""
+    name = "GitHub 新星"
+    items: list[dict[str, Any]] = []
+    since = (NOW_UTC - dt.timedelta(days=days)).date().isoformat()
+    headers = {"Accept": "application/vnd.github+json"}
+    token = os.getenv("GITHUB_TOKEN", "").strip()
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    params = {"q": f"created:>{since} stars:>{min_stars}", "sort": "stars", "order": "desc", "per_page": 100}
+    api = requests.Session()
+    api.trust_env = False  # 不读取 ~/.netrc 等本机凭据，只用显式传入的 token
+    api.headers.update(HEADERS)
+    try:
+        resp = api.get("https://api.github.com/search/repositories", params=params, headers=headers, timeout=20)
+        if resp.status_code == 401 and token:
+            headers.pop("Authorization")
+            resp = api.get("https://api.github.com/search/repositories", params=params, headers=headers, timeout=20)
+        resp.raise_for_status()
+        repos = []
+        for repo in resp.json().get("items", []):
+            name_desc = f"{repo['full_name']} {repo.get('description') or ''}".lower()
+            if repo.get("fork") or not is_ai_related(f"{name_desc} {' '.join(repo.get('topics') or [])}"):
+                continue
+            # topics 常被堆砌关键词，特征词只匹配仓库名和简介
+            native_hits = sum(1 for kw in AI_NATIVE_HINTS if re.search(rf"\b{re.escape(kw)}", name_desc))
+            repos.append((min(native_hits, 3), repo.get("stargazers_count", 0), repo))
+        repos.sort(key=lambda x: (x[0], x[1]), reverse=True)
+        for _, _, repo in repos:
+            desc = repo.get("description") or ""
+            url = repo["html_url"]
+            items.append({
+                "id": make_id("github", url),
+                "source": "github",
+                "sourceName": name,
+                "originalTitle": repo["full_name"],
+                "originalSummary": desc,
+                "url": url,
+                "metrics": " · ".join(p for p in [
+                    f"★ {repo.get('stargazers_count', 0):,}", f"{repo.get('created_at', '')[:10]} 创建", repo.get("language") or ""
+                ] if p),
+                "_repoPath": repo["full_name"],
+            })
+            if len(items) >= limit * 2:
+                break
+    except Exception as e:
+        return record_source(name, [], e)
+    return record_source(name, items)
 
 
 def enrich_github(items: list[dict[str, Any]]) -> None:
@@ -645,7 +703,9 @@ STAGE1_PROMPT = f"""你是一位擅长把前沿技术讲透的资深 AI 技术�
       "summaryZh": "它是什么、核心能力或原理，2-3 句大白话",
       "useCaseZh": "什么人在什么场景下用得上，解决什么具体痛点",
       "insightZh": "1-2 句有含金量的点评：比传统做法强在哪、反映什么趋势、有什么局限；有 HN 评论时结合社区观点",
-      "tags": ["2-4 字短标签", "最多 3 个"]
+      "tags": ["2-4 字短标签", "最多 3 个"],
+      "aiNative": false,
+      "teamFit": 1
     }}
   ]
 }}
@@ -655,12 +715,19 @@ STAGE1_PROMPT = f"""你是一位擅长把前沿技术讲透的资深 AI 技术�
 2. 宁可打低分也不要全给 4 分；同一批里要拉开差距。
 3. context 信息不足时如实写"原文信息有限"，不要猜。
 4. 字段值是纯文本，不要带【】前缀或 Markdown。
-5. 「关注项目更新」类条目：summaryZh 讲清这一版新增/改变了什么；只有 bug 修复或零碎小改动时 importance=2、keep=false。"""
+5. 「关注项目更新」类条目：summaryZh 讲清这一版新增/改变了什么；只有 bug 修复或零碎小改动时 importance=2、keep=false。
+6. aiNative：是否为「AI 原生工具/工作流」——以 Agent/大模型为核心重新设计的开发、协作或工作方式，而不是给老工具加个 AI 按钮。
+   典型：把编程 Agent 当队友放进看板派活（multica）、用 Git Worktree 并行跑多个 Agent（orca）、多 Agent 分角色协作、
+   Agent 技能/规范体系（SKILL.md、MCP 生态工具）、Agent 记忆与上下文管理、面向 Agent 设计的 CLI/DSL。模型发布、论文、新闻观点一般为 false。
+7. teamFit 1-5：一个中文研发团队（10-30 人，已在用 Cursor/Claude Code 等）拿来试点的价值与可行性。
+   5=开源/可自托管、上手快、能直接改善团队协作或研发流程；3=有启发但需要较多改造；1=与团队落地无关。"""
 
-STAGE2_PROMPT = f"""你是 AI 情报日报主编。下面是今天全部候选条目（已初评）。请站在"一个想跟上 AI 前沿的工程师，今天只有 10 分钟"的角度做全局取舍。
+STAGE2_PROMPT = f"""你是 AI 情报日报主编。下面是今天全部候选条目（已初评）。读者是一位研发团队负责人：既要跟上 AI 前沿，
+更要发现能在团队里试点的 AI 原生工具和新工作方式（aiNative=true、teamFit 高的条目）。请站在"今天只有 10 分钟"的角度做全局取舍。
 
 输出 JSON：
 {{
+  "teamPicks": ["最多 {MAX_TEAM_PICKS} 个 id：最值得在团队里动手试一试的 AI 原生工具/做法；没有就给空数组"],
   "mustRead": ["最多 {MAX_MUST_READ} 个 id：今天不看会错过行业重要变化的"],
   "recommended": ["最多 {MAX_RECOMMENDED} 个 id：值得花时间了解的，不与 mustRead 重复"],
   "dailyBrief": "2-3 句大白话概括今天最核心的趋势",
@@ -680,9 +747,17 @@ STAGE3_PROMPT = """你是一位擅长教学的资深 AI 工程师。读者看完
   "quickStart": "上手实战：工具类给出安装命令和最小用法（命令必须来自 context，可用换行分步）；论文/观点类写如何在自己的工作中验证或借鉴",
   "comparison": "同类对比：和已知的同类方案/上一版本相比的差异与取舍",
   "concepts": [{"term": "读懂这条需要的前置概念", "explain": "一句话解释"}],
-  "verdict": "值不值得投入时间：适合谁、不适合谁、主要局限"
+  "verdict": "值不值得投入时间：适合谁、不适合谁、主要局限",
+  "teamPilot": {
+    "scenario": "在团队里最适合先拿来试的一个具体场景",
+    "steps": ["2-4 步可执行的试点步骤，从安装/部署到跑通第一个真实任务"],
+    "cost": "投入估计：部署方式、需要的账号/模型额度、大约几人天",
+    "risks": "风险与前提：代码/数据安全、对现有流程的侵入、项目成熟度",
+    "successMetric": "怎么判断试点有效：可观察的指标"
+  }
 }
-concepts 给 2-4 个。所有字段为纯文本中文，不要 Markdown 标题。"""
+concepts 给 2-4 个。只有输入里 aiNative 为 true 时才输出 teamPilot，否则省略该字段。
+所有字段为纯文本中文，不要 Markdown 标题。"""
 
 
 def apply_fallback(item: dict[str, Any]) -> dict[str, Any]:
@@ -695,6 +770,9 @@ def apply_fallback(item: dict[str, Any]) -> dict[str, Any]:
     item.setdefault("importance", 3)
     item.setdefault("category", "")
     item.setdefault("tags", [item["sourceName"]])
+    item.setdefault("aiNative", False)
+    item.setdefault("teamFit", 1)
+    item.setdefault("teamPick", False)
     return item
 
 
@@ -734,6 +812,8 @@ def stage1_batch(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 importance=to_int(tr.get("importance")),
                 category=category if category in CATEGORIES else "",
                 tags=tags or [it["sourceName"]],
+                aiNative=tr.get("aiNative") is True,
+                teamFit=to_int(tr.get("teamFit"), default=1),
             ))
         return out
 
@@ -742,6 +822,15 @@ def stage1_batch(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
         for out in pool.map(run, batches):
             result.extend(out)
     return result
+
+
+def filter_rising(items: list[dict[str, Any]], keep: int = 6) -> list[dict[str, Any]]:
+    """GitHub 新星候选较杂：只保留 AI 原生工具或本身足够重要的，按 teamFit 取前 keep 个"""
+    rising = [it for it in items if it["sourceName"] == "GitHub 新星"]
+    good = [it for it in rising if it.get("aiNative") or it.get("importance", 3) >= 4]
+    good.sort(key=lambda x: (x.get("teamFit", 1), x.get("importance", 3)), reverse=True)
+    allowed = {it["id"] for it in good[:keep]}
+    return [it for it in items if it["sourceName"] != "GitHub 新星" or it["id"] in allowed]
 
 
 def merge_duplicates(items: list[dict[str, Any]], dup_ids: set[str]) -> list[dict[str, Any]]:
@@ -760,14 +849,17 @@ def merge_duplicates(items: list[dict[str, Any]], dup_ids: set[str]) -> list[dic
 def stage2_rank(items: list[dict[str, Any]]) -> tuple[str, list[str], list[dict[str, Any]]]:
     lines = [
         {"id": it["id"], "source": it["sourceName"], "metrics": it.get("metrics", ""), "score": it.get("importance", 3),
+         "aiNative": it.get("aiNative", False), "teamFit": it.get("teamFit", 1),
          "title": it.get("titleZh", ""), "oneLiner": it.get("oneLiner") or it.get("summaryZh", "")[:80]}
         for it in items
     ]
     brief = f"今日共精选 {len(items)} 条前沿 AI 动态。"
     takeaways: list[str] = []
+    team_picks: list[str] = []
     try:
         res = call_llm_json(STAGE2_PROMPT, json.dumps(lines, ensure_ascii=False), timeout=90)
         dup_ids = {i for i in res.get("duplicates", []) if isinstance(i, str)}
+        team_picks = [i for i in res.get("teamPicks", []) if isinstance(i, str) and i not in dup_ids][:MAX_TEAM_PICKS]
         must = [i for i in res.get("mustRead", []) if isinstance(i, str) and i not in dup_ids][:MAX_MUST_READ]
         rec = [i for i in res.get("recommended", []) if isinstance(i, str) and i not in must and i not in dup_ids][:MAX_RECOMMENDED]
         brief = clean_text(res.get("dailyBrief")) or brief
@@ -779,7 +871,13 @@ def stage2_rank(items: list[dict[str, Any]]) -> tuple[str, list[str], list[dict[
         must = [it["id"] for it in ordered if it.get("importance", 3) >= 5][:MAX_MUST_READ]
         rec = [it["id"] for it in ordered if it.get("importance", 3) == 4][:MAX_RECOMMENDED]
 
+    if not team_picks:
+        native = sorted((it for it in items if it.get("aiNative") and it.get("teamFit", 1) >= 4),
+                        key=lambda x: x.get("teamFit", 1), reverse=True)
+        team_picks = [it["id"] for it in native][:MAX_TEAM_PICKS]
+
     for it in items:
+        it["teamPick"] = it["id"] in team_picks
         it["_rawScore"] = it.get("importance", 3)
         if it["id"] in must:
             it["importance"] = 5
@@ -794,13 +892,27 @@ def stage2_rank(items: list[dict[str, Any]]) -> tuple[str, list[str], list[dict[
 
 
 def stage3_deep_dive(items: list[dict[str, Any]]) -> None:
-    targets = [it for it in items if it.get("importance", 3) >= 4 and not it.get("_rawFallback")]
+    """必看/推荐 + 团队可试 + 高 teamFit 的 AI 原生工具都做深度解读；AI 原生工具优先，不受总排名挤压"""
+    def priority(it: dict[str, Any]) -> tuple[int, int]:
+        if it.get("teamPick"):
+            return 0, 0
+        if it.get("aiNative") and it.get("teamFit", 1) >= 4:
+            return 1, -it.get("teamFit", 1)
+        return 2, -it.get("importance", 3)
+
+    eligible = [
+        it for it in items
+        if not it.get("_rawFallback")
+        and (it.get("importance", 3) >= 4 or it.get("teamPick") or (it.get("aiNative") and it.get("teamFit", 1) >= 4))
+    ]
+    targets = sorted(eligible, key=priority)[:MAX_DEEP_DIVES]
 
     def work(it: dict[str, Any]) -> None:
         payload = {
             "title": it["originalTitle"],
             "source": it["sourceName"],
             "url": it["url"],
+            "aiNative": bool(it.get("aiNative")),
             "summaryZh": it.get("summaryZh", ""),
             "context": (it.get("_context") or "")[:DEEP_CONTEXT_CHARS],
         }
@@ -821,6 +933,15 @@ def stage3_deep_dive(items: list[dict[str, Any]]) -> None:
             "concepts": concepts,
             "verdict": clean_text(res.get("verdict")),
         }
+        pilot = res.get("teamPilot")
+        if it.get("aiNative") and isinstance(pilot, dict) and clean_text(pilot.get("scenario")):
+            it["deepDive"]["teamPilot"] = {
+                "scenario": clean_text(pilot.get("scenario")),
+                "steps": [clean_text(s) for s in pilot.get("steps", []) if clean_text(s)][:4],
+                "cost": clean_text(pilot.get("cost")),
+                "risks": clean_text(pilot.get("risks")),
+                "successMetric": clean_text(pilot.get("successMetric")),
+            }
 
     with ThreadPoolExecutor(max_workers=3) as pool:
         list(pool.map(work, targets))
@@ -833,7 +954,7 @@ def analyze(items: list[dict[str, Any]]) -> tuple[str, list[str], list[dict[str,
     if not api_key or not items:
         return f"今日共收录 {len(items)} 条前沿 AI 动态（未配置 LLM_API_KEY，保留原文）。", [], [apply_fallback(it) for it in items]
 
-    enriched = stage1_batch(items)
+    enriched = filter_rising(stage1_batch(items))
     brief, takeaways, enriched = stage2_rank(enriched)
     stage3_deep_dive(enriched)
     for it in enriched:
@@ -858,6 +979,7 @@ def main() -> None:
     raw += fetch_watchlist_releases()
     raw += fetch_github_trending("daily", limit=5)
     raw += fetch_github_trending("weekly", limit=3)
+    raw += fetch_github_rising(limit=6)  # 返回 12 个候选，解读后由 filter_rising 收窄
     raw += fetch_hacker_news(limit=6)
     raw += fetch_hf_trending_models(limit=3)
     raw += fetch_hf_daily_papers(limit=3)
@@ -865,7 +987,7 @@ def main() -> None:
         raw += fetch_rss_source(cfg)
 
     seen = load_seen()
-    caps = {"关注项目更新": 4, "GitHub Trending": 5, "GitHub 周榜": 3, "Hacker News": 6, "HF 热门模型": 3, "HF Daily Papers": 3}
+    caps = {"关注项目更新": 4, "GitHub Trending": 5, "GitHub 周榜": 3, "GitHub 新星": 12, "Hacker News": 6, "HF 热门模型": 3, "HF Daily Papers": 3}
     items = dedupe(raw, seen, today, caps)
     print(f"[INFO] {len(raw)} raw -> {len(items)} after cross-day dedupe. Enriching context...")
 

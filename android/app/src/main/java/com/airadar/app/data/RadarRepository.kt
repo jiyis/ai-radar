@@ -6,6 +6,7 @@ import com.airadar.app.model.Concept
 import com.airadar.app.model.DailyDigest
 import com.airadar.app.model.DeepDive
 import com.airadar.app.model.DigestMode
+import com.airadar.app.model.TeamPilot
 import com.airadar.app.model.DigestIndex
 import com.airadar.app.model.RadarItem
 import kotlinx.coroutines.Dispatchers
@@ -223,6 +224,9 @@ class RadarRepository(context: Context) {
                 useCaseZh = "适合多人研发团队把 AI 纳入标准 Issue → PR 工程治理流程。",
                 category = "Agent",
                 importance = 5,
+                aiNative = true,
+                teamFit = 5,
+                teamPick = true,
                 url = "https://github.com/multica-ai/multica",
                 metrics = "★ 热门开源 · Go / Next.js",
                 tags = listOf("团队协作", "Agent", "自托管"),
@@ -235,7 +239,19 @@ class RadarRepository(context: Context) {
                         Concept("Agent daemon", "常驻在开发机上的进程，负责接任务并调用本地编程 Agent"),
                         Concept("自托管", "服务端部署在自己的机器或云上，代码和数据不经过第三方")
                     ),
-                    verdict = "适合已经在用编程 Agent 的小团队；个人开发者用 orca 这类单机工具更轻。"
+                    verdict = "适合已经在用编程 Agent 的小团队；个人开发者用 orca 这类单机工具更轻。",
+                    teamPilot = TeamPilot(
+                        scenario = "先拿团队里重复性高的小需求（文案修改、补单测、依赖升级）派给 Agent，走看板 → Diff 评审流程。",
+                        steps = listOf(
+                            "自托管部署服务端，或先用桌面端在一个非核心仓库试跑",
+                            "2-3 名同学在本机启动 Agent daemon，接入同一个看板",
+                            "每人每天派 1-2 个小 Issue 给 Agent，产出统一在看板上评审",
+                            "两周后复盘：哪些类型的任务交给 Agent 最划算"
+                        ),
+                        cost = "部署约半天；需要 Claude Code / Codex 等 Agent 的账号或模型额度；试点约 2 周、2-3 人。",
+                        risks = "Agent 在开发机上直接改代码，需要限定仓库和权限；项目迭代快，接口可能变动。",
+                        successMetric = "Agent 产出被合入的比例、每周节省的人力小时数、评审返工次数。"
+                    )
                 )
             ),
             RadarItem(

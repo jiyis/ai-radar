@@ -54,6 +54,14 @@ fun ImportancePill(importance: Int) {
     }
 }
 
+@Composable
+fun AiNativePill(item: RadarItem) {
+    when {
+        item.teamPick -> Pill("🧪 团队可试", Color(0xFF059669), bold = true)
+        item.aiNative -> Pill("AI 原生", Color(0xFF7C3AED), bold = true)
+    }
+}
+
 fun openExternalUrl(context: Context, url: String) {
     if (url.isBlank()) return
     runCatching {
@@ -68,6 +76,16 @@ fun shareItem(context: Context, item: RadarItem) {
         if (item.summaryZh.isNotBlank()) appendLine("是什么：${item.summaryZh}")
         item.deepDive?.howItWorks?.takeIf { it.isNotBlank() }?.let { appendLine("核心思路：$it") }
         if (item.insightZh.isNotBlank()) appendLine("启发：${item.insightZh}")
+        item.deepDive?.teamPilot?.let { p ->
+            appendLine()
+            appendLine("🧪 团队试点建议")
+            if (p.scenario.isNotBlank()) appendLine("先试：${p.scenario}")
+            p.steps.forEachIndexed { i, s -> appendLine("${i + 1}. $s") }
+            if (p.cost.isNotBlank()) appendLine("投入：${p.cost}")
+            if (p.risks.isNotBlank()) appendLine("风险：${p.risks}")
+            if (p.successMetric.isNotBlank()) appendLine("衡量：${p.successMetric}")
+            appendLine()
+        }
         append(item.url)
     }
     val intent = Intent(Intent.ACTION_SEND).apply {

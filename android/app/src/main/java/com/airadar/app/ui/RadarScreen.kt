@@ -207,6 +207,7 @@ fun RadarScreen(viewModel: RadarViewModel) {
                 items(QuickFilter.entries) { filter ->
                     val count = when (filter) {
                         QuickFilter.ALL -> state.digest?.items?.size ?: 0
+                        QuickFilter.AI_NATIVE -> state.digest?.items.orEmpty().count { it.aiNative || it.teamPick }
                         QuickFilter.FEATURED -> state.digest?.items.orEmpty().count { it.importance >= 4 }
                         QuickFilter.UNREAD -> state.unreadCount
                         QuickFilter.BOOKMARKS -> state.bookmarks.size
@@ -279,6 +280,7 @@ fun RadarScreen(viewModel: RadarViewModel) {
                                 text = when (state.quickFilter) {
                                     QuickFilter.BOOKMARKS -> "还没有收藏，点卡片右上角书签即可收藏"
                                     QuickFilter.UNREAD -> "今天的都看完了 🎉"
+                                    QuickFilter.AI_NATIVE -> "这一期没有识别到 AI 原生工具"
                                     else -> "当前筛选条件下暂无内容"
                                 },
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -292,9 +294,12 @@ fun RadarScreen(viewModel: RadarViewModel) {
                         DigestMode.WEEKLY -> "本周"
                         DigestMode.MONTHLY -> "本月"
                     }
-                    tierSection("🔥 ${span}必看", items.filter { it.importance >= 5 }, state, viewModel)
-                    tierSection("★ 值得一看", items.filter { it.importance == 4 }, state, viewModel)
-                    tierSection("其他动态", items.filter { it.importance <= 3 }, state, viewModel)
+                    val picks = items.filter { it.teamPick }
+                    val rest = items.filterNot { it.teamPick }
+                    tierSection("🧪 ${span}团队可试 · AI 原生工具", picks, state, viewModel)
+                    tierSection("🔥 ${span}必看", rest.filter { it.importance >= 5 }, state, viewModel)
+                    tierSection("★ 值得一看", rest.filter { it.importance == 4 }, state, viewModel)
+                    tierSection("其他动态", rest.filter { it.importance <= 3 }, state, viewModel)
                 } else {
                     itemCards(items, state, viewModel)
                 }
@@ -481,12 +486,13 @@ private fun RadarItemCard(
     ) {
         Column(modifier = Modifier.padding(start = 14.dp, end = 4.dp, top = 12.dp, bottom = 12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Row(
+                FlowRow(
                     modifier = Modifier.weight(1f),
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     Pill(item.sourceName.ifBlank { item.source }, sourceColor(item.source))
+                    AiNativePill(item)
                     ImportancePill(item.importance)
                     val meta = listOf(item.digestDate.takeLast(5), item.metrics).filter { it.isNotBlank() }.joinToString(" · ")
                     if (meta.isNotBlank()) {

@@ -8,7 +8,7 @@
 
 1. **多源高信噪比自动抓取**（[fetch_and_translate.py](pipeline/fetch_and_translate.py)）：
    * **官方一手发布**：OpenAI、Anthropic、Google DeepMind、Google AI、Hugging Face 博客
-   * **开源与模型**：GitHub Trending（日榜 + 周榜，只收 AI 相关）、HF 热门模型（跳过量化/微调衍生版）
+   * **开源与模型**：GitHub Trending（日榜 + 周榜，只收 AI 相关）、**GitHub 新星**（近 3 周新建、星数涨得快的 Agent / MCP / Skill / 编程助手类仓库，专门捞 multica 这种还没上 Trending 的早期工具）、HF 热门模型（跳过量化/微调衍生版）
    * **关注项目更新**：[watchlist.txt](pipeline/watchlist.txt) 里的项目（如 multica、orca、claude-code）一发正式版就推送，并解读 Release Notes
    * **社区与深度**：Hacker News 高赞（附带热门评论作为社区观点）、Simon Willison、Latent Space、Ahead of AI、Interconnects、Import AI
    * **论文**：HF Daily Papers；**中文**：量子位、宝玉
@@ -21,8 +21,8 @@
    * 调用失败自动重试；未配置 API Key 时保留原文，流程不中断；抓取失败的源会显示在 App 速览卡底部
    * **周报 / 月报**（[period_digest.py](pipeline/period_digest.py)）：每天滚动汇总本周、本月的日报，归纳 3-5 条主线趋势（关联具体条目）、选出周期必看，写回顾和要点；候选不变时不重复调用大模型。补生成：`python pipeline/period_digest.py 2026-12-14`
 3. **原生 Android App（Material 3）**：
-   * 列表按「必看 / 值得一看 / 其他」分组，卡片只显示标题 + 一句话，点开进 App 内详情页看深度解读
-   * **已读状态**、精选 / 未读 / 收藏快捷筛选、按主题分类筛选、点标签即搜索、历史 30 天日报
+   * 列表按「🧪 团队可试 / 🔥 必看 / ★ 值得一看 / 其他」分组，卡片带「团队可试」「AI 原生」标记，点开详情页最上方就是团队试点建议，分享时一并带上，可直接转发到团队群
+   * **已读状态**、AI 原生 / 精选 / 未读 / 收藏快捷筛选、按主题分类筛选、点标签即搜索、历史 30 天日报
    * 点标题切换 **日报 / 周报 / 月报**；周报月报展示主线趋势，并提示「你还有 N 条精选没看」，一点即筛出未读
    * **推送**：新日报生成后通知一次；新的一周 / 一个月开始时，如果上个周期还有精选没看，再提醒一次回顾
    * 零成本消费 GitHub 静态 JSON（优先走 **jsDelivr CDN**，每日生成后自动刷新 CDN 缓存，失败回退 GitHub Raw）

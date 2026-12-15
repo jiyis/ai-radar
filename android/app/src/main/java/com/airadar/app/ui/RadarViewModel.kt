@@ -68,6 +68,8 @@ data class RadarUiState(
             val all = digest?.items.orEmpty()
             val base = when (quickFilter) {
                 QuickFilter.ALL -> all
+                QuickFilter.AI_NATIVE -> all.filter { it.aiNative || it.teamPick }
+                    .sortedWith(compareByDescending<RadarItem> { it.teamPick }.thenByDescending { it.teamFit })
                 QuickFilter.FEATURED -> all.filter { it.importance >= 4 }
                 QuickFilter.UNREAD -> all.filter { it.id !in readIds }
                 QuickFilter.BOOKMARKS -> bookmarks
