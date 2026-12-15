@@ -1,0 +1,9 @@
+# 关注的 GitHub 项目（owner/repo，一行一个）。
+# 有新 Release 时会进入当天日报，并由大模型讲清楚这一版更新了什么。
+multica-ai/multica
+stablyai/orca
+pingdotgg/t3code
+anthropics/claude-code
+openai/codex
+ollama/ollama
+vllm-project/vllm

@@ -13,16 +13,40 @@ android {
         applicationId = "com.airadar.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
+        // CI 传入 -PVERSION_CODE=<run_number>，保证每次构建都能覆盖升级
+        versionCode = (project.findProperty("VERSION_CODE") as String?)?.toIntOrNull() ?: 1
+        versionName = "3.0.${versionCode}"
 
         // 可在 GitHub Actions 构建时通过 -PDEFAULT_REPO=owner/repo 注入你的仓库地址
         val defaultRepo = (project.findProperty("DEFAULT_REPO") as String?) ?: "jiyis/ai-radar"
         buildConfigField("String", "DEFAULT_REPO", "\"$defaultRepo\"")
     }
 
+    // 签名必须固定，否则每次 CI 构建的 APK 签名不同，无法覆盖安装（收藏/已读会随卸载丢失）。
+    // 配置了 SIGNING_KEYSTORE_PATH 等环境变量时用私有 keystore；否则用仓库内置的 radar-ci.keystore（公开，仅适合自用）。
+    signingConfigs {
+        create("stable") {
+            val ksPath = System.getenv("SIGNING_KEYSTORE_PATH")
+            if (!ksPath.isNullOrBlank()) {
+                storeFile = file(ksPath)
+                storePassword = System.getenv("SIGNING_STORE_PASSWORD")
+                keyAlias = System.getenv("SIGNING_KEY_ALIAS")
+                keyPassword = System.getenv("SIGNING_KEY_PASSWORD")
+            } else {
+                storeFile = file("radar-ci.keystore")
+                storePassword = "android"
+                keyAlias = "airadar"
+                keyPassword = "android"
+            }
+        }
+    }
+
     buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("stable")
+        }
         release {
+            signingConfig = signingConfigs.getByName("stable")
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -64,4 +88,5 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    implementation("androidx.work:work-runtime-ktx:2.10.0")
 }

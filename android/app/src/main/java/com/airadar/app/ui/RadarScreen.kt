@@ -1,8 +1,5 @@
 package com.airadar.app.ui
 
-import android.content.Context
-import android.content.Intent
-import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -20,11 +17,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.OpenInNew
+import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.CalendarMonth
@@ -32,16 +32,13 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -63,84 +60,107 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.airadar.app.model.DailyDigest
+import com.airadar.app.model.DigestMode
+import com.airadar.app.model.QuickFilter
 import com.airadar.app.model.RadarItem
-import com.airadar.app.model.SourceFilter
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RadarScreen(viewModel: RadarViewModel) {
     val state by viewModel.uiState.collectAsState()
-    val context = LocalContext.current
+    val listState = rememberLazyListState()
 
     var showSearch by remember { mutableStateOf(false) }
     var showDateMenu by remember { mutableStateOf(false) }
+    var showModeMenu by remember { mutableStateOf(false) }
     var showSettings by remember { mutableStateOf(false) }
+
+    state.openedItem?.let { opened ->
+        ItemDetailScreen(
+            item = opened,
+            isBookmarked = state.bookmarkedIds.contains(opened.id),
+            onBack = viewModel::closeItem,
+            onToggleBookmark = { viewModel.toggleBookmark(opened) }
+        )
+        return
+    }
 
     Scaffold(
         topBar = {
             TopAppBar(
                 title = {
-                    Column {
-                        Text(
-                            text = "AI 前沿雷达",
-                            style = MaterialTheme.typography.titleLarge,
-                            fontWeight = FontWeight.Bold
-                        )
-                        val subtitle = state.digest?.let { "${it.date} · ${it.updatedAt}" } ?: "每日中文精选"
-                        Text(
-                            text = subtitle,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
+                    Box {
+                        Column(modifier = Modifier.clickable { showModeMenu = true }) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text(
+                                    text = "AI 前沿雷达 · ${state.mode.label}",
+                                    style = MaterialTheme.typography.titleLarge,
+                                    fontWeight = FontWeight.Bold,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.weight(1f, fill = false)
+                                )
+                                Icon(Icons.Default.ArrowDropDown, contentDescription = "切换日报/周报/月报")
+                            }
+                            val subtitle = state.digest?.let { d ->
+                                if (state.mode == DigestMode.DAILY) "${d.date} · ${d.updatedAt}"
+                                else "${d.rangeLabel.ifBlank { d.date }} · ${d.dayCount} 期日报汇总"
+                            } ?: "每日中文精选"
+                            Text(subtitle, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        DropdownMenu(expanded = showModeMenu, onDismissRequest = { showModeMenu = false }) {
+                            DigestMode.entries.forEach { mode ->
+                                DropdownMenuItem(
+                                    text = {
+                                        Text(
+                                            text = when (mode) {
+                                                DigestMode.DAILY -> "日报：每天精选"
+                                                DigestMode.WEEKLY -> "周报：本周回顾"
+                                                DigestMode.MONTHLY -> "月报：本月回顾"
+                                            },
+                                            fontWeight = if (mode == state.mode) FontWeight.Bold else FontWeight.Normal
+                                        )
+                                    },
+                                    onClick = {
+                                        showModeMenu = false
+                                        viewModel.selectMode(mode)
+                                    }
+                                )
+                            }
+                        }
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface
-                ),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface),
                 actions = {
                     IconButton(onClick = {
                         showSearch = !showSearch
                         if (!showSearch) viewModel.updateSearchQuery("")
                     }) {
-                        Icon(
-                            imageVector = if (showSearch) Icons.Default.Close else Icons.Default.Search,
-                            contentDescription = "搜索"
-                        )
+                        Icon(if (showSearch) Icons.Default.Close else Icons.Default.Search, contentDescription = "搜索")
                     }
-                    if (state.availableDates.isNotEmpty()) {
+                    if (state.periodOptions.isNotEmpty()) {
                         Box {
                             IconButton(onClick = { showDateMenu = true }) {
-                                Icon(Icons.Default.CalendarMonth, contentDescription = "历史日报")
+                                Icon(Icons.Default.CalendarMonth, contentDescription = "历史${state.mode.label}")
                             }
-                            DropdownMenu(
-                                expanded = showDateMenu,
-                                onDismissRequest = { showDateMenu = false }
-                            ) {
-                                DropdownMenuItem(
-                                    text = { Text("最新日报") },
-                                    onClick = {
-                                        showDateMenu = false
-                                        viewModel.selectDate(null)
-                                    }
-                                )
-                                state.availableDates.forEach { date ->
+                            DropdownMenu(expanded = showDateMenu, onDismissRequest = { showDateMenu = false }) {
+                                DropdownMenuItem(text = { Text("最新一期") }, onClick = {
+                                    showDateMenu = false
+                                    viewModel.selectPeriod(null)
+                                })
+                                state.periodOptions.forEach { (id, label) ->
                                     DropdownMenuItem(
                                         text = {
-                                            Text(
-                                                text = date,
-                                                fontWeight = if (date == state.selectedDate) FontWeight.Bold else FontWeight.Normal
-                                            )
+                                            Text(label, fontWeight = if (id == state.selectedPeriod) FontWeight.Bold else FontWeight.Normal)
                                         },
                                         onClick = {
                                             showDateMenu = false
-                                            viewModel.selectDate(date)
+                                            viewModel.selectPeriod(id)
                                         }
                                     )
                                 }
@@ -170,7 +190,7 @@ fun RadarScreen(viewModel: RadarViewModel) {
             if (showSearch) {
                 OutlinedTextField(
                     value = state.searchQuery,
-                    onValueChange = { viewModel.updateSearchQuery(it) },
+                    onValueChange = viewModel::updateSearchQuery,
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp, vertical = 8.dp),
@@ -180,22 +200,37 @@ fun RadarScreen(viewModel: RadarViewModel) {
                 )
             }
 
-            // 来源筛选栏
             LazyRow(
-                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                items(SourceFilter.entries) { filter ->
-                    val label = if (filter == SourceFilter.BOOKMARKS) {
-                        "${filter.label} (${state.bookmarks.size})"
-                    } else {
-                        filter.label
+                items(QuickFilter.entries) { filter ->
+                    val count = when (filter) {
+                        QuickFilter.ALL -> state.digest?.items?.size ?: 0
+                        QuickFilter.FEATURED -> state.digest?.items.orEmpty().count { it.importance >= 4 }
+                        QuickFilter.UNREAD -> state.unreadCount
+                        QuickFilter.BOOKMARKS -> state.bookmarks.size
                     }
                     FilterChip(
-                        selected = state.selectedFilter == filter,
-                        onClick = { viewModel.selectFilter(filter) },
-                        label = { Text(label) }
+                        selected = state.quickFilter == filter,
+                        onClick = { viewModel.selectQuickFilter(filter) },
+                        label = { Text("${filter.label} $count") }
                     )
+                }
+            }
+
+            if (state.categories.isNotEmpty() && state.quickFilter != QuickFilter.BOOKMARKS) {
+                LazyRow(
+                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    items(state.categories) { category ->
+                        FilterChip(
+                            selected = state.selectedCategory == category,
+                            onClick = { viewModel.selectCategory(category) },
+                            label = { Text(category, style = MaterialTheme.typography.labelMedium) }
+                        )
+                    }
                 }
             }
 
@@ -217,46 +252,51 @@ fun RadarScreen(viewModel: RadarViewModel) {
             }
 
             val items = state.visibleItems
+            val isDefaultView = state.quickFilter == QuickFilter.ALL && state.selectedCategory == null && state.searchQuery.isBlank()
+
             LazyColumn(
+                state = listState,
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
+                verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                if (state.selectedFilter != SourceFilter.BOOKMARKS && state.digest != null) {
-                    item(key = "daily_brief") {
-                        DailyBriefCard(digest = state.digest!!)
+                if (isDefaultView && state.digest != null) {
+                    item(key = "brief_${state.mode}") {
+                        BriefCard(
+                            digest = state.digest!!,
+                            mode = state.mode,
+                            unreadFeatured = state.unreadFeaturedCount,
+                            onOpenItem = viewModel::openItemById,
+                            onShowUnread = { viewModel.selectQuickFilter(QuickFilter.UNREAD) }
+                        )
                     }
                 }
 
                 if (items.isEmpty()) {
                     item(key = "empty_state") {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(vertical = 48.dp),
-                            contentAlignment = Alignment.Center
-                        ) {
+                        Box(modifier = Modifier.fillMaxWidth().padding(vertical = 48.dp), contentAlignment = Alignment.Center) {
                             Text(
-                                text = if (state.selectedFilter == SourceFilter.BOOKMARKS) {
-                                    "还没有收藏任何内容，点击卡片右下角书签即可收藏"
-                                } else {
-                                    "当前筛选条件下暂无内容"
+                                text = when (state.quickFilter) {
+                                    QuickFilter.BOOKMARKS -> "还没有收藏，点卡片右上角书签即可收藏"
+                                    QuickFilter.UNREAD -> "今天的都看完了 🎉"
+                                    else -> "当前筛选条件下暂无内容"
                                 },
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 style = MaterialTheme.typography.bodyMedium
                             )
                         }
                     }
-                } else {
-                    items(items, key = { it.id }) { item ->
-                        RadarItemCard(
-                            item = item,
-                            isBookmarked = state.bookmarkedIds.contains(item.id),
-                            onToggleBookmark = { viewModel.toggleBookmark(item) },
-                            onOpenUrl = { url -> openExternalUrl(context, url) },
-                            onShare = { shareItem(context, item) }
-                        )
+                } else if (isDefaultView) {
+                    val span = when (state.mode) {
+                        DigestMode.DAILY -> "今日"
+                        DigestMode.WEEKLY -> "本周"
+                        DigestMode.MONTHLY -> "本月"
                     }
+                    tierSection("🔥 ${span}必看", items.filter { it.importance >= 5 }, state, viewModel)
+                    tierSection("★ 值得一看", items.filter { it.importance == 4 }, state, viewModel)
+                    tierSection("其他动态", items.filter { it.importance <= 3 }, state, viewModel)
+                } else {
+                    itemCards(items, state, viewModel)
                 }
 
                 item { Spacer(modifier = Modifier.height(24.dp)) }
@@ -269,49 +309,153 @@ fun RadarScreen(viewModel: RadarViewModel) {
             initialRepo = state.configuredRepo,
             initialUseCdn = state.useCdn,
             initialDarkMode = state.darkModeOverride,
+            initialNotify = state.notifyEnabled,
             onDismiss = { showSettings = false },
-            onSave = { repo, cdn, dark ->
-                viewModel.updateSettings(repo, cdn, dark)
+            onSave = { repo, cdn, dark, notify ->
+                viewModel.updateSettings(repo, cdn, dark, notify)
                 showSettings = false
             }
         )
     }
 }
 
+private fun LazyListScope.tierSection(title: String, items: List<RadarItem>, state: RadarUiState, viewModel: RadarViewModel) {
+    if (items.isEmpty()) return
+    item(key = "header_$title") {
+        Text(
+            text = "$title · ${items.size}",
+            modifier = Modifier.padding(top = 8.dp, bottom = 2.dp),
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
+    itemCards(items, state, viewModel)
+}
+
+private fun LazyListScope.itemCards(items: List<RadarItem>, state: RadarUiState, viewModel: RadarViewModel) {
+    items(items, key = { it.id }) { item ->
+        RadarItemCard(
+            item = item,
+            isRead = state.readIds.contains(item.id),
+            isBookmarked = state.bookmarkedIds.contains(item.id),
+            onOpen = { viewModel.openItem(item) },
+            onToggleBookmark = { viewModel.toggleBookmark(item) },
+            onTagClick = { tag -> viewModel.updateSearchQuery(tag) }
+        )
+    }
+}
+
 @Composable
-private fun DailyBriefCard(digest: DailyDigest) {
+private fun BriefCard(
+    digest: DailyDigest,
+    mode: DigestMode,
+    unreadFeatured: Int,
+    onOpenItem: (String) -> Unit,
+    onShowUnread: () -> Unit
+) {
+    val onColor = MaterialTheme.colorScheme.onPrimaryContainer
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer
-        )
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    text = "今日 AI 趋势速览",
+                    text = when (mode) {
+                        DigestMode.DAILY -> "今日 AI 速览"
+                        DigestMode.WEEKLY -> "本周回顾 · ${digest.rangeLabel}"
+                        DigestMode.MONTHLY -> "本月回顾 · ${digest.rangeLabel}"
+                    },
+                    modifier = Modifier.weight(1f),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                    color = onColor
                 )
+                if (mode != DigestMode.DAILY && digest.sourceItemCount > 0) {
+                    Text(
+                        text = "${digest.dayCount} 期 · ${digest.sourceItemCount} 条中精选 ${digest.items.size}",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = onColor.copy(alpha = 0.7f)
+                    )
+                }
+            }
+            if (unreadFeatured > 0 && mode != DigestMode.DAILY) {
+                Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "共 ${digest.items.size} 条",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f)
+                    text = "你还有 $unreadFeatured 条精选没看 →",
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(8.dp))
+                        .clickable(onClick = onShowUnread)
+                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.15f))
+                        .padding(horizontal = 10.dp, vertical = 5.dp),
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = digest.dailyBrief.ifBlank { "每日自动抓取并翻译 GitHub、Hacker News、技术博客与社区精华。" },
+                text = digest.dailyBrief.ifBlank { "每日自动抓取并解读 GitHub、Hacker News、官方博客、论文与社区精华。" },
                 style = MaterialTheme.typography.bodyMedium,
                 lineHeight = 22.sp,
                 color = MaterialTheme.colorScheme.onPrimaryContainer
             )
+            if (digest.takeaways.isNotEmpty()) {
+                Spacer(modifier = Modifier.height(10.dp))
+                digest.takeaways.forEachIndexed { i, t ->
+                    Text(
+                        text = "${i + 1}. $t",
+                        modifier = Modifier.padding(vertical = 2.dp),
+                        style = MaterialTheme.typography.bodySmall,
+                        lineHeight = 19.sp,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                    )
+                }
+            }
+            if (digest.themes.isNotEmpty()) {
+                val byId = digest.items.associateBy { it.id }
+                Spacer(modifier = Modifier.height(12.dp))
+                Text("主线趋势", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = onColor)
+                digest.themes.forEach { theme ->
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.55f))
+                            .padding(10.dp)
+                    ) {
+                        Text(theme.title, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, color = onColor)
+                        if (theme.summary.isNotBlank()) {
+                            Spacer(modifier = Modifier.height(3.dp))
+                            Text(theme.summary, style = MaterialTheme.typography.bodySmall, lineHeight = 19.sp, color = onColor)
+                        }
+                        theme.itemIds.mapNotNull { byId[it] }.forEach { related ->
+                            Text(
+                                text = "· ${related.displayTitle}",
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clickable { onOpenItem(related.id) }
+                                    .padding(top = 5.dp),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.primary,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+                }
+            }
+            if (digest.failedSources.isNotEmpty()) {
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    text = "今日抓取失败：${digest.failedSources.joinToString("、")}",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.6f)
+                )
+            }
         }
     }
 }
@@ -320,236 +464,104 @@ private fun DailyBriefCard(digest: DailyDigest) {
 @Composable
 private fun RadarItemCard(
     item: RadarItem,
+    isRead: Boolean,
     isBookmarked: Boolean,
+    onOpen: () -> Unit,
     onToggleBookmark: () -> Unit,
-    onOpenUrl: (String) -> Unit,
-    onShare: () -> Unit
+    onTagClick: (String) -> Unit
 ) {
-    val badgeColor = when (item.source) {
-        "github" -> Color(0xFF6366F1)
-        "hackernews" -> Color(0xFFF97316)
-        "blog" -> Color(0xFF10B981)
-        "paper" -> Color(0xFFEC4899)
-        "reddit" -> Color(0xFFEF4444)
-        else -> Color(0xFF0EA5E9)
-    }
-
+    val dim = if (isRead) 0.55f else 1f
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable { if (item.url.isNotBlank()) onOpenUrl(item.url) },
-        shape = RoundedCornerShape(16.dp),
+            .clickable(onClick = onOpen),
+        shape = RoundedCornerShape(14.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = if (isRead) 0.dp else 1.dp)
     ) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            // 顶部来源徽章 + 重点标记 + 热度指标
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+        Column(modifier = Modifier.padding(start = 14.dp, end = 4.dp, top = 12.dp, bottom = 12.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
                 Row(
+                    modifier = Modifier.weight(1f),
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(6.dp))
-                            .background(badgeColor.copy(alpha = 0.14f))
-                            .padding(horizontal = 8.dp, vertical = 3.dp)
-                    ) {
+                    Pill(item.sourceName.ifBlank { item.source }, sourceColor(item.source))
+                    ImportancePill(item.importance)
+                    val meta = listOf(item.digestDate.takeLast(5), item.metrics).filter { it.isNotBlank() }.joinToString(" · ")
+                    if (meta.isNotBlank()) {
                         Text(
-                            text = item.sourceName.ifBlank { item.source },
+                            text = meta,
                             style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.SemiBold,
-                            color = badgeColor
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
                     }
-                    if (item.importance >= 4) {
-                        Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(6.dp))
-                                .background(Color(0xFFF59E0B).copy(alpha = 0.16f))
-                                .padding(horizontal = 7.dp, vertical = 3.dp)
-                        ) {
-                            Text(
-                                text = if (item.importance >= 5) "🔥 必看" else "★ 重点",
-                                style = MaterialTheme.typography.labelSmall,
-                                fontWeight = FontWeight.Bold,
-                                color = Color(0xFFD97706)
-                            )
-                        }
-                    }
                 }
-                if (item.metrics.isNotBlank()) {
-                    Text(
-                        text = item.metrics,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                IconButton(onClick = onToggleBookmark, modifier = Modifier.size(32.dp)) {
+                    Icon(
+                        imageVector = if (isBookmarked) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
+                        contentDescription = "收藏",
+                        modifier = Modifier.size(18.dp),
+                        tint = if (isBookmarked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
 
-            Spacer(modifier = Modifier.height(10.dp))
-
-            // 中文主标题
-            Text(
-                text = item.titleZh.ifBlank { item.originalTitle },
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                lineHeight = 23.sp,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-
-            // 原文副标题
-            if (item.originalTitle.isNotBlank() && item.originalTitle != item.titleZh) {
-                Spacer(modifier = Modifier.height(4.dp))
+            Column(modifier = Modifier.padding(end = 10.dp)) {
+                Spacer(modifier = Modifier.height(6.dp))
                 Text(
-                    text = item.originalTitle,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
-
-            // 中文核心摘要（这是做啥的）
-            if (item.summaryZh.isNotBlank()) {
-                Spacer(modifier = Modifier.height(10.dp))
-                Text(
-                    text = "这是做啥的",
-                    style = MaterialTheme.typography.labelSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary
-                )
-                Spacer(modifier = Modifier.height(3.dp))
-                Text(
-                    text = item.summaryZh,
-                    style = MaterialTheme.typography.bodyMedium,
+                    text = item.displayTitle,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = if (isRead) FontWeight.Medium else FontWeight.Bold,
                     lineHeight = 22.sp,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.92f)
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = dim)
                 )
-            }
-
-            // 使用场景
-            if (item.useCaseZh.isNotBlank()) {
-                Spacer(modifier = Modifier.height(10.dp))
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(MaterialTheme.colorScheme.surfaceVariant)
-                        .padding(horizontal = 12.dp, vertical = 9.dp)
-                ) {
+                if (item.headline.isNotBlank()) {
+                    Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "使用场景",
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.secondary
-                    )
-                    Spacer(modifier = Modifier.height(3.dp))
-                    Text(
-                        text = item.useCaseZh,
-                        style = MaterialTheme.typography.bodySmall,
-                        lineHeight = 19.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        text = item.headline,
+                        style = MaterialTheme.typography.bodyMedium,
+                        lineHeight = 21.sp,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = dim)
                     )
                 }
-            }
 
-            // 启发与思考
-            if (item.insightZh.isNotBlank()) {
                 Spacer(modifier = Modifier.height(8.dp))
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f))
-                        .padding(horizontal = 12.dp, vertical = 9.dp)
-                ) {
-                    Text(
-                        text = "启发与思考",
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                    Spacer(modifier = Modifier.height(3.dp))
-                    Text(
-                        text = item.insightZh,
-                        style = MaterialTheme.typography.bodySmall,
-                        lineHeight = 19.sp,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.88f)
-                    )
-                }
-            }
-
-            // 标签
-            if (item.tags.isNotEmpty()) {
-                Spacer(modifier = Modifier.height(10.dp))
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    item.tags.take(4).forEach { tag ->
-                        AssistChip(
-                            onClick = {},
-                            label = {
-                                Text(
-                                    text = "#$tag",
-                                    style = MaterialTheme.typography.labelSmall
-                                )
-                            }
-                        )
-                    }
-                }
-            }
-
-            Spacer(modifier = Modifier.height(8.dp))
-            HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
-
-            // 底部操作条
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 4.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    TextButton(onClick = { if (item.url.isNotBlank()) onOpenUrl(item.url) }) {
-                        Icon(
-                            Icons.AutoMirrored.Filled.OpenInNew,
-                            contentDescription = null,
-                            modifier = Modifier.size(16.dp)
-                        )
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text("查看原文", style = MaterialTheme.typography.labelMedium)
-                    }
-                    if (item.discussionUrl.isNotBlank() && item.discussionUrl != item.url) {
-                        TextButton(onClick = { onOpenUrl(item.discussionUrl) }) {
-                            Text("HN 评论区", style = MaterialTheme.typography.labelMedium)
+                    if (item.deepDive != null) {
+                        Row(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(6.dp))
+                                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f))
+                                .padding(horizontal = 7.dp, vertical = 3.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                Icons.AutoMirrored.Filled.MenuBook,
+                                contentDescription = null,
+                                modifier = Modifier.size(12.dp),
+                                tint = MaterialTheme.colorScheme.primary
+                            )
+                            Spacer(Modifier.width(3.dp))
+                            Text("深度解读", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
                         }
                     }
-                }
-
-                Row {
-                    IconButton(onClick = onShare) {
-                        Icon(
-                            Icons.Default.Share,
-                            contentDescription = "分享",
-                            modifier = Modifier.size(20.dp),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    IconButton(onClick = onToggleBookmark) {
-                        Icon(
-                            imageVector = if (isBookmarked) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
-                            contentDescription = "收藏",
-                            modifier = Modifier.size(20.dp),
-                            tint = if (isBookmarked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                    item.tags.take(3).forEach { tag ->
+                        Text(
+                            text = "#$tag",
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(6.dp))
+                                .clickable { onTagClick(tag) }
+                                .padding(horizontal = 4.dp, vertical = 3.dp),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.secondary.copy(alpha = dim)
                         )
                     }
                 }
@@ -558,17 +570,20 @@ private fun RadarItemCard(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun SettingsDialog(
     initialRepo: String,
     initialUseCdn: Boolean,
     initialDarkMode: Boolean?,
+    initialNotify: Boolean,
     onDismiss: () -> Unit,
-    onSave: (String, Boolean, Boolean?) -> Unit
+    onSave: (String, Boolean, Boolean?, Boolean) -> Unit
 ) {
     var repoText by remember { mutableStateOf(initialRepo) }
     var useCdn by remember { mutableStateOf(initialUseCdn) }
     var darkOverride by remember { mutableStateOf(initialDarkMode) }
+    var notify by remember { mutableStateOf(initialNotify) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -587,74 +602,31 @@ private fun SettingsDialog(
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text("优先使用 jsDelivr CDN", style = MaterialTheme.typography.bodyMedium)
-                        Text(
-                            "国内网络访问更稳定，失败时自动回退 GitHub Raw",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    Switch(checked = useCdn, onCheckedChange = { useCdn = it })
-                }
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    FilterChip(
-                        selected = darkOverride == null,
-                        onClick = { darkOverride = null },
-                        label = { Text("跟随系统") }
-                    )
-                    FilterChip(
-                        selected = darkOverride == false,
-                        onClick = { darkOverride = false },
-                        label = { Text("浅色") }
-                    )
-                    FilterChip(
-                        selected = darkOverride == true,
-                        onClick = { darkOverride = true },
-                        label = { Text("深色") }
-                    )
+                SettingSwitch("优先使用 jsDelivr CDN", "国内网络访问更稳定，失败时自动回退 GitHub Raw", useCdn) { useCdn = it }
+                SettingSwitch("每日新日报提醒", "新一期生成后推送一条通知，列出精选标题", notify) { notify = it }
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FilterChip(selected = darkOverride == null, onClick = { darkOverride = null }, label = { Text("跟随系统") })
+                    FilterChip(selected = darkOverride == false, onClick = { darkOverride = false }, label = { Text("浅色") })
+                    FilterChip(selected = darkOverride == true, onClick = { darkOverride = true }, label = { Text("深色") })
                 }
             }
         },
         confirmButton = {
-            TextButton(onClick = { onSave(repoText, useCdn, darkOverride) }) {
-                Text("保存并刷新")
-            }
+            TextButton(onClick = { onSave(repoText, useCdn, darkOverride, notify) }) { Text("保存并刷新") }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text("取消")
-            }
+            TextButton(onClick = onDismiss) { Text("取消") }
         }
     )
 }
 
-private fun openExternalUrl(context: Context, url: String) {
-    runCatching {
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
-        context.startActivity(intent)
+@Composable
+private fun SettingSwitch(title: String, desc: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+    Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(title, style = MaterialTheme.typography.bodyMedium)
+            Text(desc, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Switch(checked = checked, onCheckedChange = onChange)
     }
-}
-
-private fun shareItem(context: Context, item: RadarItem) {
-    val shareText = buildString {
-        appendLine("【AI 前沿雷达】${item.titleZh.ifBlank { item.originalTitle }}")
-        if (item.summaryZh.isNotBlank()) appendLine("这是做啥的：${item.summaryZh}")
-        if (item.useCaseZh.isNotBlank()) appendLine("使用场景：${item.useCaseZh}")
-        if (item.insightZh.isNotBlank()) appendLine("启发与思考：${item.insightZh}")
-        append(item.url)
-    }
-    val intent = Intent(Intent.ACTION_SEND).apply {
-        type = "text/plain"
-        putExtra(Intent.EXTRA_TEXT, shareText)
-    }
-    context.startActivity(Intent.createChooser(intent, "分享前沿 AI 资讯"))
 }

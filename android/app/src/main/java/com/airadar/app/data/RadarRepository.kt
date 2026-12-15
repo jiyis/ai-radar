@@ -2,7 +2,10 @@ package com.airadar.app.data
 
 import android.content.Context
 import com.airadar.app.BuildConfig
+import com.airadar.app.model.Concept
 import com.airadar.app.model.DailyDigest
+import com.airadar.app.model.DeepDive
+import com.airadar.app.model.DigestMode
 import com.airadar.app.model.DigestIndex
 import com.airadar.app.model.RadarItem
 import kotlinx.coroutines.Dispatchers
@@ -77,6 +80,30 @@ class RadarRepository(context: Context) {
         return current
     }
 
+    fun getReadIds(): Set<String> = prefs.getStringSet(KEY_READ_IDS, emptySet()).orEmpty().toSet()
+
+    fun markRead(id: String): Set<String> {
+        val current = getReadIds()
+        if (id in current) return current
+        // 只保留最近约 1500 条，避免无限增长；id 本身没有时间信息，超限时整体裁掉一半
+        val base = if (current.size > 1500) current.drop(current.size / 2).toSet() else current
+        val updated = base + id
+        prefs.edit().putStringSet(KEY_READ_IDS, updated).apply()
+        return updated
+    }
+
+    fun getNotifyEnabled(): Boolean = prefs.getBoolean(KEY_NOTIFY, true)
+
+    fun saveNotifyEnabled(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_NOTIFY, enabled).apply()
+    }
+
+    fun getLastNotifiedDate(): String = prefs.getString(KEY_LAST_NOTIFIED, "").orEmpty()
+
+    fun saveLastNotifiedDate(date: String) {
+        prefs.edit().putString(KEY_LAST_NOTIFIED, date).apply()
+    }
+
     fun loadCachedDigest(): DailyDigest? {
         val raw = prefs.getString(KEY_CACHED_DIGEST, null) ?: return null
         return runCatching { json.decodeFromString<DailyDigest>(raw) }.getOrNull()
@@ -139,6 +166,17 @@ class RadarRepository(context: Context) {
         json.decodeFromString<DailyDigest>(body)
     }
 
+    suspend fun fetchPeriodDigest(mode: DigestMode, id: String): Result<DailyDigest> = runCatching {
+        val body = fetchTextWithFallback("${mode.dir}/$id.json")
+        json.decodeFromString<DailyDigest>(body)
+    }
+
+    fun getLastPeriodNotified(mode: DigestMode): String = prefs.getString("last_notified_${mode.dir}", "").orEmpty()
+
+    fun saveLastPeriodNotified(mode: DigestMode, id: String) {
+        prefs.edit().putString("last_notified_${mode.dir}", id).apply()
+    }
+
     suspend fun fetchIndex(): Result<DigestIndex> = runCatching {
         val body = fetchTextWithFallback("index.json")
         json.decodeFromString<DigestIndex>(body)
@@ -180,11 +218,25 @@ class RadarRepository(context: Context) {
                 sourceName = "GitHub Trending",
                 originalTitle = "multica-ai/multica",
                 titleZh = "multica-ai/multica：人机协同的团队级 Agent 任务看板",
-                summaryZh = "可自托管的团队协作平台，把编程 Agent 当作正式成员放进共享看板，直接指派 Issue 并统一遵循团队 SKILL.md 规范。",
+                oneLiner = "把编程 Agent 当队友放进团队看板",
+                summaryZh = "可自托管的团队协作平台，把 Claude Code、Codex 等编程 Agent 接入同一个共享看板，直接给 Agent 指派 Issue、后台跑定时检查，并一起评审 Diff。",
                 useCaseZh = "适合多人研发团队把 AI 纳入标准 Issue → PR 工程治理流程。",
+                category = "Agent",
+                importance = 5,
                 url = "https://github.com/multica-ai/multica",
                 metrics = "★ 热门开源 · Go / Next.js",
-                tags = listOf("团队协作", "Agent", "Skill")
+                tags = listOf("团队协作", "Agent", "自托管"),
+                deepDive = DeepDive(
+                    problem = "每个人各自在本地开 Agent，任务分配、进度和产出都散落在个人终端里，团队看不到也没法统一评审。",
+                    howItWorks = "Go 后端 + PostgreSQL 维护看板和任务状态；每台开发机运行一个 Agent daemon，通过 WebSocket 接收任务，在代码旁边拉起 Claude Code / Codex 等 Agent 执行，结果以 Diff 回到看板。",
+                    quickStart = "按 README 的 Quickstart 下载桌面端或自托管部署，然后在本机启动 Agent daemon 并把仓库连接到看板。",
+                    comparison = "orca 侧重单人用 Worktree 并行多个 Agent；multica 侧重团队层面的任务分配与协同评审。",
+                    concepts = listOf(
+                        Concept("Agent daemon", "常驻在开发机上的进程，负责接任务并调用本地编程 Agent"),
+                        Concept("自托管", "服务端部署在自己的机器或云上，代码和数据不经过第三方")
+                    ),
+                    verdict = "适合已经在用编程 Agent 的小团队；个人开发者用 orca 这类单机工具更轻。"
+                )
             ),
             RadarItem(
                 id = "demo-simon",
@@ -207,5 +259,8 @@ class RadarRepository(context: Context) {
         private const val KEY_DARK_MODE = "dark_mode_override"
         private const val KEY_BOOKMARKS = "bookmarks_json"
         private const val KEY_CACHED_DIGEST = "cached_digest_json"
+        private const val KEY_READ_IDS = "read_ids"
+        private const val KEY_NOTIFY = "notify_enabled"
+        private const val KEY_LAST_NOTIFIED = "last_notified_date"
     }
 }
