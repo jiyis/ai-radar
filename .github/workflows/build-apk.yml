@@ -3,6 +3,7 @@ name: Build Android APK
 on:
   push:
     branches: [main, master]
+    tags: ["v*"]
     paths:
       - "android/**"
       - ".github/workflows/build-apk.yml"
@@ -29,20 +30,41 @@ jobs:
         with:
           gradle-version: "8.11.1"
 
-      - name: Build Debug APK (ready to install on Android)
+      # 可选：在 Secrets 配置 SIGNING_KEYSTORE_BASE64 / SIGNING_STORE_PASSWORD / SIGNING_KEY_ALIAS / SIGNING_KEY_PASSWORD
+      # 使用私有签名；未配置时使用仓库内置的 radar-ci.keystore，签名同样固定，可覆盖安装。
+      - name: Prepare signing keystore
+        env:
+          SIGNING_KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$SIGNING_KEYSTORE_BASE64" ]; then
+            echo "$SIGNING_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+            echo "SIGNING_KEYSTORE_PATH=$RUNNER_TEMP/release.keystore" >> "$GITHUB_ENV"
+            echo "Using private keystore from secrets."
+          else
+            echo "Using bundled radar-ci.keystore."
+          fi
+
+      - name: Build Release APK
         working-directory: android
-        run: gradle assembleDebug -PDEFAULT_REPO=${{ github.repository }} --no-daemon
+        env:
+          SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+        run: gradle assembleRelease -PDEFAULT_REPO=${{ github.repository }} -PVERSION_CODE=${{ github.run_number }} --no-daemon
+
+      - name: Rename APK
+        run: cp android/app/build/outputs/apk/release/app-release.apk ai-radar-${{ github.run_number }}.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: ai-radar-android-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: ai-radar-${{ github.run_number }}.apk
           retention-days: 30
 
       - name: Create GitHub Release on tag push
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: android/app/build/outputs/apk/debug/app-debug.apk
+          files: ai-radar-${{ github.run_number }}.apk
           generate_release_notes: true

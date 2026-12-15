@@ -2,12 +2,19 @@ name: Daily AI Radar Digest
 
 on:
   schedule:
-    # 每天 UTC 23:30 = 北京时间次日 07:30 自动执行
-    - cron: "30 23 * * *"
+    # GitHub 定时触发是尽力而为，高峰期会延迟甚至丢弃，所以一天排 3 次（北京时间 07:17 / 09:17 / 12:17）。
+    # 避开整点（整点最容易被丢）；当天日报已生成时，后两次会自动跳过，不重复消耗大模型额度。
+    - cron: "17 23 * * *"
+    - cron: "17 1 * * *"
+    - cron: "17 4 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: daily-digest
+  cancel-in-progress: false
 
 jobs:
   fetch-and-translate:
@@ -16,15 +23,31 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      # 只拦定时触发；手动触发（Run workflow）总是重新生成
+      - name: Skip if today's digest already exists
+        id: guard
+        run: |
+          TODAY=$(TZ=Asia/Shanghai date +%F)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -f "data/archive/$TODAY.json" ]; then
+            echo "Digest for $TODAY already exists, skip."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Setup Python
+        if: steps.guard.outputs.skip != 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
       - name: Install Python dependencies
+        if: steps.guard.outputs.skip != 'true'
         run: pip install -r pipeline/requirements.txt
 
-      - name: Fetch frontier AI sources & translate to Chinese
+      - name: Fetch frontier AI sources & generate Chinese digest
+        if: steps.guard.outputs.skip != 'true'
+        timeout-minutes: 25
         env:
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
@@ -32,6 +55,7 @@ jobs:
         run: python pipeline/fetch_and_translate.py
 
       - name: Commit updated digest JSON
+        if: steps.guard.outputs.skip != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -39,7 +63,18 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "chore(digest): update daily AI radar $(date -u +'%Y-%m-%d')"
+            git commit -m "chore(digest): update daily AI radar $(TZ=Asia/Shanghai date +'%Y-%m-%d')"
             git pull --rebase origin main
             git push origin main
           fi
+
+      # jsDelivr 对 @main 分支地址会缓存数小时，主动刷新，保证打开 App 就是当天日报
+      - name: Purge jsDelivr cache
+        if: steps.guard.outputs.skip != 'true'
+        run: |
+          W=$(TZ=Asia/Shanghai date +%G-W%V)
+          M=$(TZ=Asia/Shanghai date +%Y-%m)
+          for f in latest.json index.json "weekly/$W.json" "monthly/$M.json"; do
+            curl -s -m 20 "https://purge.jsdelivr.net/gh/${{ github.repository }}@main/data/$f" || true
+            echo
+          done
