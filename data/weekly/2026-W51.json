@@ -2,74 +2,443 @@
   "periodType": "weekly",
   "date": "2026-W51",
   "rangeLabel": "12.14 - 12.20",
-  "updatedAt": "2026-12-19 10:07 CST",
-  "dailyBrief": "本周 AI 圈最大变化是编码 Agent 从 demo 走向工程化：Claude Code 连续发布企业级权限与跨分支审查，DeepSeek-V4.1-Flash-1214 强化编码代理且 API 价格不变，开源技能库和最佳实践大量出现。同时，OpenAI Skydive 把实时语音/视觉操控电脑带到 ChatGPT，初现‘边说边做’的协作形态。模型侧，Mistral 连发开源 MoE，谷歌 Gemini Live/Titanium/Helium 补齐安全与低延迟。行业层面，Jeff Dean 离职与 OpenAI 企业使用数据成为信号，AI 研发进入成本与自治平衡期。",
+  "updatedAt": "2026-12-20 09:54 CST",
+  "dailyBrief": "本周 AI 圈主线是 Agent 工程化：Claude Code 最佳实践、技能库和项目看板集中出现，编码 Agent 从 demo 走向可管理。模型侧 DeepSeek-V4.1-Flash-1214、Gemini Helium 和多个 MoE 开源模型密集发布，全双工实时语音/视频和 Skydive 等电脑操作也集中爆发。企业侧 Databricks 开源 Unity Ontology 并融资，上下文治理成竞争焦点；同时 Anthropic 收紧研究安全政策，Google 出现项目暂停。建议团队优先试点 Agent 方法论与技能库，把本周趋势变成工程能力。",
   "takeaways": [
-    "DeepSeek-V4.1-Flash-1214 强化编码代理与并行工具调用，API 价格不变",
-    "Claude Code v2.1.352 新增跨分支审查和 MCP 参数级权限，企业可用性提升",
-    "OpenAI Skydive 实时语音/视觉操控电脑，速度提升 10-26 倍",
-    "Mistral 5 Flash Preview 开源 422B MoE，与 NVIDIA 联合推出",
-    "谷歌 Jeff Dean 离职，布林掌权，算力分配地震"
+    "DeepSeek-V4.1-Flash-1214 强化编码代理与并行工具调用，API 价格不变。",
+    "Claude Code v2.1.352 新增跨分支审查、MCP 参数级权限和插件重定向。",
+    "OpenAI GPT-Live-1.2 与 Google Gemini Live 1 发布全双工语音视频模型。",
+    "Databricks 开源 Unity Ontology 并获 40 亿美元融资加码企业 Agent。",
+    "Anthropic 限制下代 Opus 阻止 LLM 预训练研究，放缓 Claude 研发。"
   ],
   "themes": [
     {
-      "title": "编码 Agent 工程化提速",
-      "summary": "Claude Code 连续发布企业级功能，Superpowers 等框架让 Agent 遵循 TDD；技能库和最佳实践涌现，团队可落地。",
+      "title": "Agentic 编程工程化",
+      "summary": "从方法论、技能库到 Claude Code 最佳实践，本周大量发布让编码 Agent 更可靠、可复用。Clara 等项目把看板/流程纳入仓库，团队可低成本试点。",
       "itemIds": [
         "5a9f5cfdbed3",
         "2ee052ddff28",
         "e49dc270b931",
+        "423e15b47c2a",
         "8ccd8429da49",
-        "755a0aa41cd8",
-        "88eb2b74dc33"
+        "755a0aa41cd8"
       ]
     },
     {
-      "title": "Agent 开始实时操控电脑",
-      "summary": "OpenAI Skydive 支持实时语音或视觉操控电脑，速度提升 10-26 倍；发布 24 小时内被逆向为开源平替，技术门槛降低。",
+      "title": "编码/推理模型密集发布",
+      "summary": "多家集中发布聚焦编码代理、低延迟和本地可跑的模型；DeepSeek V4.1 Flash 强化并行工具调用，Gemini Helium 面向子代理，单卡可跑的 MoE 增多。",
       "itemIds": [
-        "49b531337fc1",
-        "4dce97b28ade",
-        "e09c78fbe430"
-      ]
-    },
-    {
-      "title": "开源模型密集更新",
-      "summary": "DeepSeek-V4.1-Flash-1214 强化 coding agent 且 API 价格不变；Mistral 连发 422B MoE 和单卡可跑模型，开源选择更丰富。",
-      "itemIds": [
-        "7044b5ec21d5",
+        "249dede9c8db",
+        "34849ddc977d",
         "2e7eb737daa2",
         "974263802869",
-        "34849ddc977d",
-        "a0f9a3ce73dc"
+        "9c3af69957f3"
       ]
     },
     {
-      "title": "AI 安全与治理升温",
-      "summary": "谷歌 Gemini Titanium 专攻漏洞发现与红队；AI 攻击工具加速暴露技术债，小团队 GCP 项目因疑似违规被暂停，安全治理压力变大。",
+      "title": "全双工实时交互爆发",
+      "summary": "OpenAI、Google 等发布全双工语音/视频模型，并推出 Skydive、Gemini Agent 等实时操作电脑的助手；前沿交互与普通产品差距扩大。",
       "itemIds": [
-        "89943a0f1e14",
-        "c5b15eb92863",
+        "8a462f4d268d",
+        "a0f9a3ce73dc",
+        "49b531337fc1",
+        "b01ef2b82a34"
+      ]
+    },
+    {
+      "title": "企业 Agent 上下文竞争",
+      "summary": "Databricks 开源 Unity Ontology 并获 40 亿美元融资，Atlassian 把 Jira 与 Claude Code/DX 连起来，企业上下文与 Agent 治理成为平台争夺焦点。",
+      "itemIds": [
+        "171b616d6f4a",
+        "e89309f6d0a8",
+        "67bb87b743df",
+        "2e21213ce022",
+        "8d1e8e2d84ec"
+      ]
+    },
+    {
+      "title": "安全政策与研究限制",
+      "summary": "Anthropic 限制下代 Opus 预训练研究，Google 暂停疑似 Gemini 违规项目；AI 攻击工具暴露技术债，安全模型与政策收紧同步发生。",
+      "itemIds": [
+        "e4112bd8805f",
+        "ded613692427",
         "c6ab415a87f0",
-        "ded613692427"
-      ]
-    },
-    {
-      "title": "算力组织与采用分化",
-      "summary": "Jeff Dean 离职，布林重掌谷歌算力；OpenAI 数据显示企业 AI 使用翻倍，前沿公司与普通公司差距扩大，软件开发进入成本与自治平衡期。",
-      "itemIds": [
-        "5702fcfc9146",
-        "8d1e8e2d84ec",
-        "ea01e47af88c",
-        "1966b318dbd8"
+        "89943a0f1e14"
       ]
     }
   ],
-  "dayCount": 6,
-  "totalCount": 25,
-  "sourceItemCount": 182,
-  "inputHash": "e3eaf7dc61b36385",
+  "dayCount": 7,
+  "totalCount": 31,
+  "sourceItemCount": 209,
+  "inputHash": "f588abae4d30a997",
   "items": [
+    {
+      "id": "e4112bd8805f",
+      "source": "hackernews",
+      "sourceName": "Hacker News",
+      "originalTitle": "Expanding our safeguards on AI research",
+      "originalSummary": "Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at LLM research and development. Frontier Red Team Sep 10, 2026 Measuring ta",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50960304",
+      "metrics": "▲ 760 · 💬 773",
+      "titleZh": "Anthropic 扩大 AI 研究安全限制：下代 Opus 将阻止预训练研究",
+      "oneLiner": "Anthropic 宣布下代 Opus 阻止 LLM 预训练研究并放缓 Claude 研发能力提升",
+      "summaryZh": "Anthropic 负责任扩展官解释，从下代 Opus 起将阻止预训练（LLM 第一阶段）研究，并调整训练方式以减缓 Claude 在 LLM 研发上的改进速度，旨在防止模型能力远超 Opus 5.5。并非禁止所有 AI 研究，但误伤可能发生。",
+      "useCaseZh": "使用 Claude 做 AI 研究、特别是 LLM 训练的开发者/研究者需要了解新限制，提前规划替代模型。",
+      "insightZh": "Anthropic 以安全为由对最前沿能力设限，但社区质疑其双标（内部研究模型不设限）；这可能推动用户转向开源模型或竞争对手。",
+      "importance": 5,
+      "category": "安全政策",
+      "tags": [
+        "Anthropic",
+        "安全政策",
+        "预训练"
+      ],
+      "aiNative": false,
+      "teamFit": 3,
+      "teamPick": false,
+      "deepDive": {
+        "problem": "过去用户可直接用前沿模型辅助预训练等 LLM 研发工作，加速算法改进，使前沿能力快速扩散且难以保密，可能带来不可控的智能爆炸或帮助威权政府缩小技术差距。安全治理缺少针对模型自身 AI 研发能力的控制，只能事后限制或依赖芯片出口，难以应对算法层面的加速。",
+        "howItWorks": "Anthropic 从下一代 Opus 开始阻止与预训练相关的请求，这是构建 LLM 的第一阶段；同时自 Claude Fable 5.2 起调整公开模型的训练方式，限制模型在 LLM 研发上掌握的知识，从而放慢每代模型在该领域的改进速度。它不是运行时按请求过滤，而是把限制内嵌进模型本身，因此难以通过提示绕过。阻止对用户可见，并允许回退到早期 Claude 模型继续工作。目标是防止模型在该领域能力大幅超越 Claude Opus 5.5，并抑制计算倍数这类算法改进被发现和扩散。",
+        "quickStart": "在自己的 AI 安全治理或模型发布流程中，可借鉴以下验证方式：圈定高风险能力域，例如预训练、未来可能扩展到的强化学习等，明确不开放给公开模型的边界；若手头有 Claude，可尝试发起预训练相关研究请求，观察是否触发可见阻止，并记录误伤场景；对比同系列早期模型与最新模型在 LLM 研发任务上的表现，评估训练内嵌限制是否确实放缓了能力提升；建立回退与申诉机制，确保误伤用户可用早期版本完成非敏感工作。",
+        "comparison": "与 6 月那次运行时削弱响应且最初不通知用户不同，该措施后来已改为可见回退，而本次是训练阶段内嵌限制，不对请求做隐形触发，用户能明确看到阻止并回退；与完全禁止所有 AI 研究相比，它只针对 LLM 预训练，不限制金融模型、推荐系统、欺诈预防等非 LLM 机器学习；与芯片出口控制相比，芯片可控但算法改进难保密，所以转向限制模型在算法研发上的能力；内部研究模型不设这些限制，公开模型受限，存在内部与外部能力差距的取舍。",
+        "concepts": [
+          {
+            "term": "预训练",
+            "explain": "构建大语言模型的第一阶段，模型从大量文本中学习通用语言能力。"
+          },
+          {
+            "term": "计算倍数",
+            "explain": "通过算法改进让相同算力获得更高能力，例如某改进可使训练所需芯片数量减半，且多个倍数会复合。"
+          },
+          {
+            "term": "负责任扩展",
+            "explain": "在模型能力可能大幅超越当前前沿时主动施加限制，防止失控扩散的安全策略。"
+          },
+          {
+            "term": "能力扩散",
+            "explain": "AI 研发能力被广泛获取后，前沿能力快速传播且难以保密的风险。"
+          }
+        ],
+        "verdict": "值得 AI 安全研究者、政策制定者和负责模型发布治理的人投入时间理解其边界与权衡；但不适合依赖 Claude 做 LLM 预训练或前沿算法研究的团队，因为公开模型被主动削弱且阻止不完美可能误伤。主要局限是内部研究模型仍无限制，用户也可能转向其他模型或早期版本，公开限制只能部分降低扩散风险，还可能损害客户信任并被质疑为竞争手段。"
+      },
+      "digestDate": "2026-12-20"
+    },
+    {
+      "id": "8a462f4d268d",
+      "source": "blog",
+      "sourceName": "Latent Space",
+      "originalTitle": "[AINews] Live Duplex AI from OpenAI, Google, and Thinking Machines, under minimum wage! Plus: Atlassian CEO pod",
+      "originalSummary": "Four days ago, we covered Skydive's move from screenshots to continuous screen video and audio for computer use. Competitor models all shipped in the last 3 days… only to be outdone on benchmarks by GPT-Live-1.2 , presumably the Skydive mod",
+      "url": "https://latent.space/p/ainews-gpt-live-1-2/",
+      "metrics": "12-19 14:17",
+      "publishedAt": "2026-12-19T06:17:33+00:00",
+      "titleZh": "OpenAI、Google、Thinking Machines 齐发全双工语音模型",
+      "oneLiner": "三大厂商发布全双工人机交互模型，支持语音/视频实时对话",
+      "summaryZh": "OpenAI 推出 GPT-Live-1.2，将 GPT-Live-1 的全双工音频扩展到视频，前端可看、听、说并委托后端推理。Google 发布 Gemini Live Duplex 1 与 Live 1，宣称语音首响 0.39 秒、支持 70+ 语言。Thinking Machines 发布 Inkling Interaction，410B 总参数/11.6B 活跃参数，可边对话边协调工具调用。",
+      "useCaseZh": "构建实时语音助手、视频通话 Agent 的开发者可选用这些 API，获得更自然的全双工交互。",
+      "insightZh": "从传统 ASR-LLM-TTS 管道转向原生音频/视频模型，模型每秒多次决定说、听或暂停，并能异步委派任务，标志实时 Agent 进入新阶段。",
+      "importance": 5,
+      "category": "模型发布",
+      "tags": [
+        "全双工",
+        "语音模型",
+        "实时交互"
+      ],
+      "aiNative": false,
+      "teamFit": 3,
+      "teamPick": false,
+      "deepDive": {
+        "problem": "以前语音助手多采用语音转文字→大模型→文字转语音的串行管线，只能按离散轮次交互，难以连续视听或边对话边协调工具调用；模型打断后后台任务易丢失，延迟高且不支持视频输入。",
+        "howItWorks": "GPT-Live-1.2 将全双工音频架构扩展到视频：前端负责看、听、说，但无直接工具权限；它每秒多次决定是说话、继续听还是暂停，并可把请求异步委托给后端推理模型。开发者可用 speech_eagerness 控制模型插话倾向；委托支持 Responses 模式或自有 agent harness，可附带最多 8 帧采样视频和最近 15 秒音频。后端在用户打断时继续工作，由应用决定是否取消任务。当上下文达到 128K 的 90% 时，会启动替换语音引擎，用最多 8,192 token 的对话历史摘要续接，但之前的视频帧会丢失。",
+        "quickStart": "原文未提供安装命令。最小验证路径：1. 查阅 OpenAI GPT-Live API 文档和 8 课课程。2. 创建会话，开启视频输入并设置 speech_eagerness 控制插话。3. 用 Responses 模式做多模态委托（可传最多 8 帧视频和最近 15 秒音频）或连接已有 agent harness。4. 配置 5–60 秒无活动后进入 standby，按 $1.20/小时计费。",
+        "comparison": "同类中 Gemini Live Duplex 1 在 Artificial Analysis 语音到语音指数上排名第一（90.9），Live 1 已作为生产模型推出，支持 70+ 语言和 2,000+ 声音；Gemini 4 Live 首响 0.39 秒。Thinking Machines 的 Inkling Interaction 总参数 410B、活跃 11.6B，可边对话边协调工具，目前仅免费美国 playground 预览、API 限设计伙伴。每小时输入音频成本：Meta Muse $1.41 最低，Gemini Live 1 $3.59，GPT-Live-1.2 Astra High $7.50，Gemini Live Duplex 1 Medium $8.12；OpenAI 基础会话音频 $3/小时、视频 $4.20/小时，后端推理另计。",
+        "concepts": [
+          {
+            "term": "全双工音频/视频",
+            "explain": "模型同时听、看、说，不按轮次而是连续交互。"
+          },
+          {
+            "term": "speech_eagerness",
+            "explain": "控制模型主动插话或保持安静的倾向的参数。"
+          },
+          {
+            "term": "委托",
+            "explain": "前端无工具权限，把请求异步交给后端推理模型处理。"
+          },
+          {
+            "term": "语音上下文压缩",
+            "explain": "上下文接近上限时启动替换语音引擎，用历史摘要续接，视频帧丢失。"
+          }
+        ],
+        "verdict": "值得投入时间给需要构建实时语音/视频交互产品的团队，尤其是需要模型主动看、听、说并异步委托推理的场景；不适合仅需文本问答、对实时性无要求或预算非常敏感的项目。主要局限是 GPT-Live 前端无工具权限、视频帧在上下文压缩时丢失、后端推理和工具单独计费，且 Inkling 等竞品在工具协调上有差异化但 API 未公开或受限。"
+      },
+      "digestDate": "2026-12-20"
+    },
+    {
+      "id": "171b616d6f4a",
+      "source": "blog",
+      "sourceName": "Latent Space",
+      "originalTitle": "The Battle for the Context Layer: Why Databricks Open-Sourced Unity Ontology",
+      "originalSummary": "This week Databricks announced the open-sourcing of Unity Ontology, a context layer for data that was previously known as Genie Ontology. This follows on from last month’s release of a new version of Genie , the company’s “always-on, autono",
+      "url": "https://latent.space/p/databricks-unity-ontology/",
+      "metrics": "12-19 01:59",
+      "publishedAt": "2026-12-18T17:59:00+00:00",
+      "titleZh": "Databricks 开源 Unity Ontology 上下文层",
+      "oneLiner": "Databricks 开源企业上下文层，并获 40 亿美元融资加码企业 Agent",
+      "summaryZh": "Databricks 宣布开源 Unity Ontology（原 Genie Ontology），这是一个开放、受治理的上下文层，可让企业 Agent 获得业务数据的完整视图。同时获得 40 亿美元融资，估值 2360 亿美元，用于推进 Genie 和 Unity Ontology。",
+      "useCaseZh": "企业构建自主 Agent 时，需要统一的上下文和治理，Unity Ontology 可帮助打通业务数据与对话。",
+      "insightZh": "Databricks 从大数据公司转向企业 Agent 平台，开源上下文层意在争夺 Agent 时代的数据控制权，与闭源方案形成差异化。",
+      "importance": 5,
+      "category": "Agent",
+      "tags": [
+        "上下文层",
+        "企业智能体",
+        "开源"
+      ],
+      "aiNative": true,
+      "teamFit": 2,
+      "teamPick": false,
+      "deepDive": {
+        "problem": "以前企业 Agent 缺乏统一、受治理的业务上下文，数据、AI 与企业上下文分散在不同系统里，Agent 只能看到局部信息；Databricks CTO 指出上下文层正成为企业 AI 瓶颈，企业需要自己可控且可扩展的上下文层。",
+        "howItWorks": "Unity Ontology 是开源、受治理的上下文层，初始实现在 Unity Catalog OSS 分支上，配合 Ontology Manager、MCP 和 API 工作。它像自更新的知识库，自动学习组织知识并用 OntoRank 排序权威性，类似 PageRank，同时把组织层级纳入排序：被引用多且来自高职位者的知识更权威。团队成员还可手动 curation 领域与页面。这样 Genie 或任意通过 MCP 接入的 Agent 都能获得完整业务视图，而不是各 Agent 各自维护孤立上下文。",
+        "quickStart": "在 Unity Catalog OSS 分支获取 Unity Ontology 初始实现；使用 Ontology Manager 配置控制面；通过 Unity Ontology MCP 或 API 让 Genie 或外部 Agent 接入；先选一个小业务域，连上现有数据源（如 Databricks 产品使用数据和 Slack），验证自动学习、OntoRank 排序与人工 curation，再扩展到更多 Agent。",
+        "comparison": "与 Palantir 相比，Palantir 目标是构建业务运营的数字孪生，Unity Ontology 更像自更新知识库；与 Snowflake、Microsoft 的同类上下文层相比，原文提到只有 NVIDIA 也开源了产品，而 Unity Ontology 明确走开源路线；Atlassian Teamwork Graph 侧重跨应用连接工作，Unity Ontology 则侧重企业数据与 AI 的开放治理。相比此前的 Genie Ontology，改名后不再只服务 Genie，任何供应商 Agent 都能通过 MCP 接入。",
+        "concepts": [
+          {
+            "term": "context layer",
+            "explain": "为 AI/Agent 提供企业数据、语义和治理的统一中间层。"
+          },
+          {
+            "term": "Ontology",
+            "explain": "组织知识的结构化表示，包括概念、关系、层级。"
+          },
+          {
+            "term": "MCP",
+            "explain": "原文中 Unity Ontology MCP 指让任意供应商 Agent 接入该上下文层的接口/协议。"
+          },
+          {
+            "term": "Unity Catalog OSS",
+            "explain": "Databricks 已有的开源治理平台，Unity Ontology 初始实现发布在其分支上。"
+          }
+        ],
+        "verdict": "适合已经使用 Databricks 且正在构建企业 Agent 的团队，尤其需要统一治理、多 Agent 共享上下文的场景；不适合规模较小、上下文简单或对开源方案有强审计要求的团队（原文未展开）。主要局限是初始实现只在 OSS 分支上，市场仍处早期，且 Wong 认为当前其他 Agent 对企业数据的推理能力不足。",
+        "teamPilot": {
+          "scenario": "在已有 Databricks 和 Slack 的团队，让 Genie 做每日业务‘vibe check’，通过 Unity Ontology 关联产品使用数据与 Slack 对话，自动起草跟进消息。",
+          "steps": [
+            "从 Unity Catalog OSS 分支部署 Unity Ontology 初始实现，并配置 Ontology Manager。",
+            "接入一个试点数据源，例如 Databricks 产品使用数据和 Slack。",
+            "让 Genie 或通过 Unity Ontology MCP 接入一个外部 Agent 读取该上下层。",
+            "验证每日 vibe check：让它按组织层级和引用关系用 OntoRank 输出热点话题，并给相关团队起草 Slack/邮件。"
+          ],
+          "cost": "部署方式：Unity Catalog OSS 分支 + Databricks 环境；账号/模型额度原文未提及；试点建议 1-2 名工程师约 2-4 人天（原文未给出官方估算），先覆盖单个业务域。",
+          "risks": "初始实现仅在分支，成熟度有限；接入 Slack/业务数据涉及敏感信息，需要治理与权限控制；现有流程需要新增 curation/治理环节；若接外部 Agent，当前其企业数据推理能力可能不足。",
+          "successMetric": "每天完成 vibe check 的团队成员占比、OntoRank 自动关联数据与对话的准确率、被采纳的 Agent 起草消息数量、从查数到行动的时间缩短。"
+        }
+      },
+      "digestDate": "2026-12-20"
+    },
+    {
+      "id": "ea01e47af88c",
+      "source": "blog",
+      "sourceName": "Latent Space",
+      "originalTitle": "Top 5 AI Software Development Trends of 2026",
+      "originalSummary": "Since we began documenting the rise of the AI engineer in 2023 , software development has continued to undergo a dramatic transformation. To very broadly summarize: we went from prompting LLMs in 2023, to AI coding tools like Cursor and Win",
+      "url": "https://latent.space/p/top-5-ai-dev-trends-2026/",
+      "metrics": "12-17 23:00",
+      "publishedAt": "2026-12-17T15:00:00+00:00",
+      "titleZh": "2026 AI 软件开发五大趋势",
+      "oneLiner": "从后台 Coding Agent 到软件工厂，AI 研发进入成本与自治平衡期。",
+      "summaryZh": "Latent Space 总结 2026 年 AI 软件开发五大趋势：Coding Agent 从需要人开着笔记本，演进为在云端后台的 dim factory 中自主运行；软件工厂成为年度热词；工程师重心转向规划、代码评审与 eval，但 token 成本攀升也促使公司收紧 AI 开支。原文只展开第一个趋势，后续信息有限。",
+      "useCaseZh": "AI 工程师和技术管理者了解年度变化，规划团队 Agent 工作流、软件工厂试点与成本控制。",
+      "insightZh": "后台 Agent 与软件工厂降低了人力占用，但距离无人的 dark factory 仍有差距；token-maxxing 反映出 2026 年 Agent 自主性与成本之间的博弈。",
+      "importance": 5,
+      "category": "行业观点",
+      "tags": [
+        "AI工程",
+        "代理趋势",
+        "成本控制"
+      ],
+      "aiNative": false,
+      "teamFit": 3,
+      "teamPick": false,
+      "deepDive": {
+        "problem": "过去 coding agent 大多需要开发者把笔记本开着盖子、让 agent 在本地终端里跑，人不能离开；即便 agent 能写代码，人类逐行评审大量 AI 生成代码也成了瓶颈，同时自主 agent 带来更多安全漏洞。",
+        "howItWorks": "2025 年 5 月 OpenAI 推出云端 Codex，10 月 Anthropic 把 Claude Code 搬到 Web，agent 可以在隔离的云端计算机上运行，不再占用本地笔记本；扩展到多个 agent 就形成“软件工厂”。当前现实是“dim factory”：不是完全无人的 dark factory，而是选择性加入人类干预，通过 provenance（谁改了代码）、验证器、情境感知来管理风险。对评审瓶颈，可以用确定性护栏（自定义 linter、类型检查、测试）替代逐行人工评审，并用 /explain-diff 技能、理解测验、一次性交互式 microworlds 确保工程师理解 agent 写的代码。",
+        "quickStart": "在团队里先选一个非关键任务，用 OpenAI cloud Codex 或 Claude Code web 把整个任务交给云端 agent，在隔离计算机上运行，验证不再需要本地笔记本常开；然后逐步增加并行 agent 数量，形成自己的小型软件工厂。同步按 dim factory 原则只对高风险改动人工介入，记录 provenance、配置验证器；代码评审改为自定义 linter、类型检查、测试等确定性护栏，并可引入 /explain-diff 技能或小测验来保证理解。",
+        "comparison": "相比 2023 年的 prompt LLM、2024 年的 Cursor/Windsurf、2025 年的终端 agentic 开发，2026 年的云端后台 agent 把工作从本地笔记本转移到隔离计算机，允许单个开发者控制多个 agent；但完全无人干预的 dark factory 还没实现，dim factory 用选择性人工介入和审计换取可控风险。同时，人类评审从开发环节变成瓶颈，agent 生成的 PR 等待评审时间更长、合并率更低，不是简单替代人类。",
+        "concepts": [
+          {
+            "term": "Coding Agent",
+            "explain": "能自主完成编码任务的 AI 工具，可在隔离计算机上运行，如 OpenAI cloud Codex、Claude Code on web。"
+          },
+          {
+            "term": "Software Factory",
+            "explain": "允许单个开发者同时控制多个 coding agent 的模式，规模化地自动产出代码。"
+          },
+          {
+            "term": "Dim Factory",
+            "explain": "尚未完全无人的软件工厂，选择性加入人类输入，通过审计、provenance、验证器等管理风险。"
+          },
+          {
+            "term": "Deterministic Guardrails",
+            "explain": "用自定义 linter、类型检查、测试等事实型自动化检查替代人工逐行评审，没有主观意见。"
+          }
+        ],
+        "verdict": "值得关注和试点，尤其适合已经使用 AI 编码工具、希望提升 agent 自主性并愿意投入审计和护栏的工程团队；不适合期望完全无人化（dark factory）的团队，也要警惕 token 成本随 token-maxxing 攀升、人类评审瓶颈加重，以及 2026 年暴露出的严重安全漏洞和 rogue agent 风险。"
+      },
+      "digestDate": "2026-12-18"
+    },
+    {
+      "id": "249dede9c8db",
+      "source": "model",
+      "sourceName": "HF 热门模型",
+      "originalTitle": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "originalSummary": "# DeepSeek-V4.1-Flash-1214\n\n<!-- markdownlint-disable first-line-h1 -->\n<!-- markdownlint-disable html -->\n<!-- markdownlint-disable no-duplicate-header -->\n\n## Introduction\n\n**DeepSeek-V4.1-Flash-1214** is an upgraded release building on *",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "metrics": "❤ 3306 · ⬇ 44,508 · image-text-to-text",
+      "titleZh": "DeepSeek-V4.1-Flash-1214 发布",
+      "oneLiner": "DeepSeek 多模态模型升级，性能对标更大开源模型",
+      "summaryZh": "DeepSeek-V4.1-Flash 的升级版，修复此前版本的关键限制。基准测试显示总体性能可与数倍大小的开源模型持平，但仍落后于头部闭源模型。支持多轮对话、工具调用、思考模式和图像内容。",
+      "useCaseZh": "适合需要强开源多模态模型进行终端操作、软件工程和 GUI 任务的开发者或团队。",
+      "insightZh": "Terminal-Bench 从 39.2 提升到 61.1，说明 agent 场景能力大幅进步；但 SWE-sweep 仅 13.1，仍明显落后闭关模型，复杂软件工程上开源模型仍有差距。",
+      "importance": 5,
+      "category": "模型发布",
+      "tags": [
+        "多模态",
+        "开源模型",
+        "Agent"
+      ],
+      "aiNative": false,
+      "teamFit": 4,
+      "teamPick": false,
+      "deepDive": {
+        "problem": "此前 DeepSeek-V4.1-Flash 系列在科学终端基准、软件工程等复杂任务上表现较弱（如 Terminal-Bench Science 0.1 仅 11.3、SWE-sweep 仅 4.9），且多轮对话、工具调用、思考模式、图像内容等能力可能存在关键限制。用户难以在较小模型上获得与数倍大小开源模型相当的实用性能。",
+        "howItWorks": "该版本基于 DeepSeek-V4.1-Flash 系列，通过系统性修复此前版本的关键限制，并持续采用 KV 缓存压缩技术（见引用标题），实现高效推理。官方提供 Python 参考实现和 Jinja 模板，确保多轮对话、工具调用、思考模式、图像内容等提示编码的一致性；同时推荐高温度（1.0）、大上下文窗口（1M tokens）和最大输出 token（≥256K）等采样参数，以发挥模型潜力。这种设计使模型在较小规模下仍能对标更大开源模型。",
+        "quickStart": "1. 从 Hugging Face 仓库下载模型权重。\n2. 参考 `inference` 文件夹说明完成权重转换并进行本地推理。\n3. 使用 `encoding/encoding.py` 作为提示编码参考，参照测试用例构造多轮对话、工具调用等请求。\n4. 推荐采样参数：temperature=1.0, top_p=1.0, context_window=1M tokens, max_tokens≥256K。",
+        "comparison": "与上一版本 DeepSeek-V4.1-Flash-1017 相比，1214 版在 Terminal-Bench 4.1（39.2→61.1）、Terminal-Bench Science 0.1（11.3→46.5）、SWE-sweep（4.9→13.1）等基准上大幅提升，修复了早期关键限制。与 Minimax M4、Kimi K3.1 Pro 等开源模型相比总体持平或互有胜负，但落后于 GPT 6.2 Sol、Claude Opus 5.5 等头部闭源模型。取舍是：在较小模型规模下实现高性能，但不如闭源顶尖模型。",
+        "concepts": [
+          {
+            "term": "KV Cache Compression",
+            "explain": "压缩键值缓存的技术，减少推理内存占用并支持更长上下文。"
+          },
+          {
+            "term": "多轮对话",
+            "explain": "模型能够保持上下文，理解连续多轮用户输入并正确响应。"
+          },
+          {
+            "term": "工具调用",
+            "explain": "模型可根据对话请求调用外部工具或 API，扩展能力。"
+          },
+          {
+            "term": "思考模式",
+            "explain": "模型在生成最终答案前进行内部推理，常用于复杂问题。"
+          }
+        ],
+        "verdict": "适合希望在资源受限下获得接近大模型性能、需要多轮对话/工具调用/长上下文能力的开发者；MIT 许可证允许商用。不适合追求顶尖性能、要求超越头部闭源模型的场景。主要局限是总体性能仍落后于头部闭源模型，某些科学或软件工程任务弱于闭源模型。"
+      },
+      "digestDate": "2026-12-17"
+    },
+    {
+      "id": "9c3af69957f3",
+      "source": "model",
+      "sourceName": "HF 热门模型",
+      "originalTitle": "meta-models/Muse-Glimmer-1.5-30B",
+      "originalSummary": "> **This repository: `Muse-Glimmer-1.5-30B`.** Full-precision BF16 weights. All variants are in the Muse Glimmer 1.5 collection.\n\n<!-- getting-started:start -->\n> **Temporary getting started guide:** Until native Muse Glimmer 1.5 support la",
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "metrics": "❤ 801 · ⬇ 4,645 · image-text-to-text",
+      "titleZh": "Meta 开源 Muse-Glimmer-1.5-30B",
+      "oneLiner": "Meta 发布 30B 多模态开源模型，支持 1M 上下文和智能体任务",
+      "summaryZh": "Muse Glimmer 1.5 是 Meta Superintelligence Labs 发布的 30B 参数多模态模型，采用稠密因果 Transformer 加感知编码器，输入支持文本、图像、视频，输出文本。上下文长度 1M+，针对智能体工作流和编码设计，强调本地高效部署。",
+      "useCaseZh": "需要本地部署多模态编码或智能体模型的中小团队，可直接拿开源权重做微调或推理。",
+      "insightZh": "Apache 2.0 开源且强调本地部署，符合开源模型在 Agent 场景发力的趋势；30B 规模在消费级硬件上更友好，但实际能力还需在具体任务上验证。",
+      "importance": 4,
+      "category": "模型发布",
+      "tags": [
+        "开源模型",
+        "多模态",
+        "Agent"
+      ],
+      "aiNative": false,
+      "teamFit": 4,
+      "teamPick": false,
+      "deepDive": {
+        "problem": "以前在本地运行多模态智能体或编码模型时，推理链和工具调用往往冗长，输出 token 消耗大，同时长上下文支持和本地推理速度不足，难以高效完成复杂多步任务。",
+        "howItWorks": "该模型采用稠密因果 Transformer 加约 1.8B 参数的 ViT-G/14 感知编码器，将图像和视频编码为最多 4096 个视觉 token，与文本统一送入语言模型。语言模型使用局部与全局注意力交替的模式，滑动窗口大小为 2048，并通过仅在局部层使用 θ=500000 的 RoPE 来支持 1M+ 上下文。针对本地部署，模型通过量化感知蒸馏训练了 NVFP4 和 INT4 两种量化方案，分别适配有原生 NVFP4 Tensor Core 的 Blackwell GPU 和有原生 INT8 运算的硬件，从而在保持性能的同时加快推理。",
+        "quickStart": "原文未提供可直接执行的安装命令和最小代码示例。模型卡说明在原生 Muse Glimmer 1.5 支持进入上游引擎之前，需要参考 Muse Glimmer 1.5 Getting Started guide 来安装和运行模型。运行时可使用推荐采样参数：temperature = 1.0，top_p = 0.95，top_k = 64；并将 reasoning_effort 参数设置为 low、medium、high 或 xhigh（默认 xhigh），复杂问题求解、编码和智能体任务建议使用 high 或 xhigh。",
+        "comparison": "相比 Muse Glimmer 1.0，1.5 版本在不增加模型大小的前提下提升了智能体和编码能力、推理效率、上下文长度和本地推理速度。与 Inkling 2 Mini、Qwen 3.8-27B、Qwen4-35B-A3B 等模型相比，从已给出的部分基准看，Muse Glimmer 1.5 在 Artificial Analysis Intelligence Index、AA-Briefcase、GDP.pdf、AutomationBench 等智能体相关指标上得分更高，且每个任务的平均输出 token 数明显更少。量化方案上，NVFP4 只优化 Blackwell GPU，INT4 方案覆盖 Apple M5+、非 Blackwell NVIDIA、AMD/Intel GPU 和 CPU，通过量化感知蒸馏缓解精度损失。",
+        "concepts": [
+          {
+            "term": "Dense Causal Transformer",
+            "explain": "一种仅解码器的自回归架构，每个位置的输出只能依赖当前位置及之前的 token。"
+          },
+          {
+            "term": "Perception Encoder",
+            "explain": "独立的视觉编码器（此处为 ViT-G/14），负责将图像或视频转换成固定数量的视觉 token 供语言模型处理。"
+          },
+          {
+            "term": "GQA",
+            "explain": "分组查询注意力，通过减少 KV 头数量（32 个 Q 头对应 2 个 KV 头）降低内存和计算开销。"
+          },
+          {
+            "term": "QAD",
+            "explain": "量化感知蒸馏，在训练时模拟量化并从 BF16 教师模型蒸馏，使量化后的模型保持较高精度。"
+          }
+        ],
+        "verdict": "适合需要在本地部署多模态智能体或编码能力、拥有 Blackwell GPU 或其他支持 INT8 运算硬件的团队，尤其是关注长上下文和输出效率的场景。不适合希望开箱即用、依赖上游引擎原生支持、或硬件完全不兼容的用户。主要局限是当前上游引擎原生支持尚未落地，需依赖临时 Getting Started 流程，且开放权重模型的安全防护可被后续微调削弱。"
+      },
+      "digestDate": "2026-12-20"
+    },
+    {
+      "id": "1966b318dbd8",
+      "source": "hackernews",
+      "sourceName": "Hacker News",
+      "originalTitle": "Lies, Damned Lies, and AI Benchmarks",
+      "originalSummary": "Donât use somebody elseâs score to choose a model. AI Benchmarks and Perverse Incentives How To Understand Benchmarks By Reading Traces Examples The prompt contradicts what the benchmark claims to measure DeepSWE The grader fails a vali",
+      "url": "https://hamel.dev/blog/posts/benchmarks/",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50948647",
+      "metrics": "▲ 489 · 💬 175",
+      "titleZh": "AI 基准测试的谎言：不要轻信分数选模型",
+      "oneLiner": "公开 AI 基准存在诸多缺陷，不要仅凭分数选模型",
+      "summaryZh": "作者调查多个公开 AI 基准，发现提示与声称测量不一致、评分器误判、作弊、答案键错误、超时与主动退出未区分等问题。文章建议通过阅读测试轨迹理解基准，而不是只看总分。",
+      "useCaseZh": "适用于需要选择或评估模型的技术决策者，帮助避免被误导性的基准分数左右，转而关注实际行为和测试细节。",
+      "insightZh": "观点正中当下 AI 评测痛点：公共基准被过度炒作，分数可能被操纵或存在缺陷；应关注具体任务表现和可追溯性，而非单一指数。",
+      "importance": 4,
+      "category": "行业观点",
+      "tags": [
+        "基准测试",
+        "模型评估",
+        "行业观点"
+      ],
+      "aiNative": false,
+      "teamFit": 4,
+      "teamPick": false,
+      "deepDive": {
+        "problem": "以前大家常根据公开基准总分来选择模型，但公开基准存在提示与测量目标矛盾、评分器误判、答案键错误、超时与主动退出混淆等问题，导致模型实际表现和分数不一致，决策者容易被误导或需要花大量时间辨别基准质量。",
+        "howItWorks": "核心思路是不要只看单一总分，而是通过阅读测试轨迹来理解基准到底测量了什么。文章用具体例子揭示失败模式：提示与声称能力不符、评分器因关键词缺失判错、评分器覆盖代理工作、用退出码评判不可能任务、代理查找答案键作弊、相同文件得到不同分数、答案键错误、代理为满足隐藏测试保留已知 bug、超时与主动退出未区分、三次平均掩盖全有或全无方差。阅读这些轨迹能让使用者看到基准的噪声、饱和或失效原因，而不被总分欺骗。",
+        "quickStart": "在自己的模型评估中借鉴：选一个公开基准后不要直接引用总分；先取若干任务轨迹，人工检查输入提示是否真的测量声明能力；检查评分器对有效但格式不同的答案是否误判；核对答案键是否正确；观察代理是否通过查询答案键或保留 bug 作弊；再看超时、退出和多次平均等聚合方式如何影响结论。读完轨迹后再判断该基准是否适合决策。",
+        "comparison": "与只看 Artificial Analysis Index 这类 9 个基准加权汇总的单一排名相比，阅读轨迹直接暴露问题来源，但更耗时；相比系统审计约 20 个 eval 的全面排查，文章聚焦几个代表性基准的失败模式。原文未提及与其他具体基准或上一版本的直接对比。",
+        "concepts": [
+          {
+            "term": "基准（benchmark）",
+            "explain": "用固定任务集和评分规则衡量模型能力的公开测试。"
+          },
+          {
+            "term": "评分器（grader）",
+            "explain": "自动判断模型输出是否正确的程序，可能因关键词或文件比较等规则误判。"
+          },
+          {
+            "term": "答案键（answer key）",
+            "explain": "基准中预设的标准答案或隐藏测试，若泄露或被模型查取会造成作弊。"
+          },
+          {
+            "term": "轨迹（trace）",
+            "explain": "代理在任务中的完整操作记录，用于审计基准实际测量了什么。"
+          }
+        ],
+        "verdict": "值得投入时间，适合需要选模型或构建内部评估的工程师和决策者；不适合只想快速获得一个数字排名的人。主要局限是阅读轨迹需要额外时间，且文章没有给出替代的统一评分方案。"
+      },
+      "digestDate": "2026-12-19"
+    },
     {
       "id": "5702fcfc9146",
       "source": "cn",
@@ -84,7 +453,7 @@
       "summaryZh": "据《金融时报》，布林自 ChatGPT 后重回一线，虽无正式头衔但掌握 AI 项目算力分配权。他大幅削减 Jeff Dean 硬件项目与 Noam Shazeer 研究的算力，转投 Gemini 预训练/后训练与递归自我改进，导致 Shazeer 辞职加入 OpenAI，Jeff Dean 与 Oriol Vinyals 也在 8 月离职。布林还拆散 AlphaFold 团队、组建突击队追赶 Claude Code，推动 Gemini 4 登顶 Arena。",
       "useCaseZh": "关注大厂 AI 组织与算力策略的工程师或管理者，可从中理解算力分配如何影响模型路线和人才去留，作为团队资源决策的参考。",
       "insightZh": "谷歌从自由探索转向集中力量攻坚商业模型，短期模型排名提升但长期基础研究受损；布林擅于小团队攻坚，但大型硬件工程与跨地域管理需要不同能力。",
-      "importance": 5,
+      "importance": 4,
       "category": "行业观点",
       "tags": [
         "算力分配",
@@ -118,300 +487,6 @@
           }
         ],
         "verdict": "值得关注 AI 组织战略和资源分配的人投入时间阅读，尤其适合观察创始人在公司内如何绕过正式架构集权；但不适合寻求具体 AI 技术实现或工具教程的读者。主要局限：原文为外媒单方报道，涉及人事内幕可能未被官方证实；这种高度集中模式牺牲长期基础研究，并造成关键人才流失，不一定适用于强调创新探索的团队。"
-      },
-      "digestDate": "2026-12-19"
-    },
-    {
-      "id": "755a0aa41cd8",
-      "source": "release",
-      "sourceName": "关注项目更新",
-      "originalTitle": "anthropics/claude-code v2.1.352",
-      "originalSummary": "What's changed Added /code-review --stack to review a branch and those it is stacked on in one run, with findings grouped by branch. With --comment , each finding goes to its own branch's pull request Added support in settings files for den",
-      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
-      "metrics": "12-18 02:35",
-      "publishedAt": "2026-12-17T18:35:15+00:00",
-      "titleZh": "Claude Code v2.1.352 发布：跨分支代码审查等多项改进",
-      "oneLiner": "Claude Code 新增跨分支审查、MCP 参数级权限和插件重定向等企业级功能",
-      "summaryZh": "Claude Code 是 Anthropic 的 AI 编程助手。新版新增 /code-review --stack 可一次审查当前分支及其上游分支，并将发现按分支分组评论到对应 PR。还支持对 MCP 工具的单个参数设置 deny/ask 规则，并允许组织通过 pluginRedirects 将用户平滑迁移到托管插件。",
-      "useCaseZh": "适合需要多人协作、多分支并行开发的团队，尤其是使用 MCP 工具和插件管理的组织，可提升代码审查效率并加强权限控制。",
-      "insightZh": "跨分支审查和插件重定向是面向企业级团队协作的实用演进，体现了 AI 编程工具从单兵作战向组织级治理延伸。MCP 参数级权限也让安全控制更精细。",
-      "importance": 5,
-      "category": "编程工具",
-      "tags": [
-        "Claude Code",
-        "代码审查",
-        "MCP安全"
-      ],
-      "aiNative": true,
-      "teamFit": 5,
-      "teamPick": false,
-      "deepDive": {
-        "problem": "多分支堆叠工作流中，代码审查需要为每个分支单独运行 /code-review，无法一次性看到整个分支链并自动将问题归组；MCP 工具权限以前只能按工具整体设置 deny/ask，无法精确到单个参数；组织把用户迁移到托管插件时会丢失启用状态和非敏感配置。",
-        "howItWorks": "新增 /code-review --stack 把当前分支及其上游分支纳入单次审查，并将发现按分支分组；配合 --comment 后，每条发现会评论到对应分支的拉取请求。settings 文件支持对 MCP 工具的单个参数设置 deny 或 ask 规则，例如 mcp__github__create_pull_request(repo:acme*)，通过参数值匹配实现细粒度授权。pluginRedirects 作为托管设置，允许组织将用户从某个插件重定向到自身市场中的经审核副本，并保留启用状态和非敏感选项。这些机制用路径级/参数级匹配和重定向映射替代全有全无的授权与人工重新配置，降低权限风险与迁移摩擦。",
-        "quickStart": "原文未提及安装命令；以下最小用法来自本版本发布说明：\n运行 /code-review --stack 审查当前分支及其上游分支；如需按分支评论，追加 --comment。\n在 settings 文件中添加 MCP 工具单个参数规则，如 mcp__github__create_pull_request(repo:acme*) 来限制参数。\n组织管理员配置 pluginRedirects，把用户从原插件重定向到托管市场中的已审核副本。\nmacOS 沙箱可通过 sandbox.network.allowLocalPorts 允许访问特定 localhost 端口。",
-        "comparison": "原文未提及与其他同类工具对比；与上一版本相比，新版本新增堆栈级代码审查、MCP 单参数权限和插件重定向。旧方式需要分别审查每个分支、按整个 MCP 工具配置权限并手动迁移插件，新机制以增加配置复杂度为代价，换取安全细粒度、组织管控和更少人工重复操作。",
-        "concepts": [
-          {
-            "term": "Claude Code",
-            "explain": "Anthropic 的 AI 编程助手，可在终端中执行代码审查、调用 MCP 工具等任务。"
-          },
-          {
-            "term": "MCP 工具",
-            "explain": "Model Context Protocol 定义的工具，供模型调用外部能力，例如 GitHub 创建 PR。"
-          },
-          {
-            "term": "堆叠分支",
-            "explain": "基于上游分支依次创建的一组分支，通常需要按顺序审查和合并。"
-          },
-          {
-            "term": "OpenTelemetry 事件",
-            "explain": "用于可观测性的标准化日志事件，可记录工具、技能和插件名称。"
-          }
-        ],
-        "verdict": "适合使用 Claude Code 进行多分支或堆叠分支评审、需要细粒度 MCP 权限控制或有插件市场治理需求的企业团队。不适合单人简单项目或无 MCP/多仓库场景。主要局限是本次版本包含大量兼容性修复，配置参数通配符和重定向规则需要仔细维护，原文未给出安装升级命令。",
-        "teamPilot": {
-          "scenario": "团队采用 stacked branches 开发流程，并希望一次审查整个分支链且自动把发现评论到各分支 PR。",
-          "steps": [
-            "在团队的 feature 分支栈上运行 /code-review --stack，确认发现按分支分组。",
-            "追加 --comment，让每个发现评论到对应分支的拉取请求。",
-            "在共享 settings 文件中对高权限 MCP 工具增加参数级 deny/ask 规则，例如限制 repo:acme*。",
-            "如需要，由组织管理员配置 pluginRedirects 将用户插件重定向到托管市场中的经审核副本，并检查启用状态保留情况。"
-          ],
-          "cost": "原文未提及具体安装升级命令、账号或模型额度成本；需要已有 Claude Code 环境和相应 MCP/插件权限，试点人力需结合实际流程评估。",
-          "risks": "新版本刚发布且包含大量修复，可能存在未覆盖的回归；参数通配符配置不当可能误限制合法调用；pluginRedirects 映射错误可能导致插件失效或使用错误副本；沙箱 localhost 端口开启需谨慎评估安全影响。",
-          "successMetric": "分支栈审查从多次运行减少为一次，且发现按分支评论到对应 PR；MCP 敏感操作按规则被拒绝或询问；插件迁移后用户启用状态和非敏感选项保留，无需重新配置。"
-        }
-      },
-      "digestDate": "2026-12-18"
-    },
-    {
-      "id": "49b531337fc1",
-      "source": "blog",
-      "sourceName": "Latent Space",
-      "originalTitle": "[AINews] OpenAI’s Skydive makes for 10x-26x faster Realtime Computer Use",
-      "originalSummary": "Six months ago the knock on computer use was slow; so much that we made it a centerpiece of our DevDay 2026 coverage , interviewing Ari Weinstein . Today his team at OpenAI shipped Skydive on the Mac to enormous acclaim: View post on X ↗ Th",
-      "url": "https://latent.space/p/ainews-template-substack-style-6ccd999f58f86e89/",
-      "metrics": "12-15 15:03",
-      "publishedAt": "2026-12-15T07:03:53+00:00",
-      "titleZh": "OpenAI Skydive：实时语音控制电脑，速度提升10-26倍",
-      "oneLiner": "用语音或文本实时操作电脑，模型边看边动手。",
-      "summaryZh": "OpenAI 发布 Skydive，基于 ChatGPT/Codex，用户通过语音或文本实时控制 Mac，屏幕以视频流传给模型，模型在操作同时持续观察，大幅降低响应延迟。相比旧截图循环，Terra 点击响应速度提升 17-26 倍，OSWorld 任务时间从 11 分钟缩短到约 2 分钟。",
-      "useCaseZh": "需要自动化桌面操作、演示或辅助操控的用户，比如开发者调试、演示自动化、无障碍使用。",
-      "insightZh": "将离散的截图-动作循环改为连续视频流和音频 token，显著降低交互延迟，体现计算机使用 Agent 从异步到实时的范式转变；目前仅限 Mac 和 OpenAI 生态，自主性仍受应用执行速度限制。",
-      "importance": 5,
-      "category": "Agent",
-      "tags": [
-        "实时交互",
-        "电脑操作",
-        "智能体"
-      ],
-      "aiNative": true,
-      "teamFit": 3,
-      "teamPick": false,
-      "deepDive": {
-        "problem": "以前的 computer use 循环很慢：模型需要先请求截图、发送截图、执行操作、再请求新截图来确认结果，导致响应延迟高，无法实时操控。这限制了语音或文本实时控制电脑的实用性。",
-        "howItWorks": "Skydive 不再依赖单张截图的循环，而是将整个桌面作为实时视频流输入模型，模型在操作的同时持续观察屏幕变化；用户的语音直接作为音频 token 进入模型。这种端到端的视频和语音感知消除了截图往返等待，模型基于 6.1 Terra 的连续流式模型，通过 WebRTC 传输，因此能在用户说话过程中就开始动作，大幅降低感知-动作延迟。",
-        "quickStart": "1. 更新桌面应用到最新版。\n2. 点击左下角个人资料旁的新图标开启 Skydive。\n3. 通过语音或文字下达指令，比如“再过去一点……好”。\n4. 需要 macOS，使用 ChatGPT Pro（EEA、英国、瑞士以外）或 Business Premium 账户。",
-        "comparison": "与旧版 computer use 相比：旧版是离散截图循环，每次动作后必须等待新截图才知道结果；Skydive 改为实时视频流，模型边看边做，响应速度提升 17-26 倍，OSWorld 任务时间从约 11 分钟缩短到约 2 分钟，准确率相当。但 Skydive 目前仅限 macOS，且部分地区和账户类型暂不可用，不如旧方案覆盖广。",
-        "concepts": [
-          {
-            "term": "Computer Use",
-            "explain": "AI 代理通过观察屏幕并执行点击、输入等操作来控制计算机的能力。"
-          },
-          {
-            "term": "实时视频流感知",
-            "explain": "模型直接接收连续视频帧而非静态截图，可以感知运动和时序变化。"
-          },
-          {
-            "term": "WebRTC",
-            "explain": "一种支持实时音视频传输的通信协议，用于低延迟地将桌面画面传给模型。"
-          },
-          {
-            "term": "OSWorld",
-            "explain": "一个衡量计算机使用代理在真实操作系统任务中表现的基准测试。"
-          }
-        ],
-        "verdict": "值得 Mac 用户且拥有 ChatGPT Pro（非 EEA/UK/瑞士）或 Business Premium 账户的人尝试，尤其适合需要语音实时操控电脑、辅助开发或无障碍场景。不适合 Windows 用户、受限地区用户，也不适合对屏幕和语音数据流式上传有安全顾虑的场景；当前局限是仅 macOS、覆盖区域有限、准确率与旧版持平但未达完美。",
-        "teamPilot": {
-          "scenario": "让团队中的一位开发者用 Skydive 辅助测试本地构建或浏览云控制台，验证其能否加速日常开发操作。",
-          "steps": [
-            "确认开发者使用符合条件的 Mac 和 ChatGPT Pro（非 EEA/UK/瑞士）或 Business Premium 账号。",
-            "更新桌面应用，点击左下角 Skydive 图标开启。",
-            "让开发者对 Skydive 说“测试这个本地构建”或“在云控制台里找到某项配置”。",
-            "观察并记录任务完成时间和操作准确性，与手动操作对比。"
-          ],
-          "cost": "无需额外部署，使用现有 Mac 和 ChatGPT 订阅即可；预计 0.5-1 人天完成初次试用。",
-          "risks": "Skydive 需要将屏幕画面和语音流式传输到 OpenAI，可能接触代码、云控制台等敏感信息；项目处于早期且仅限 macOS，可能不稳定；需评估公司数据安全政策。",
-          "successMetric": "任务完成时间显著缩短（如从手动或旧版 computer use 的 11 分钟降到约 2 分钟量级），且操作准确率不低于人工或旧版。"
-        }
-      },
-      "digestDate": "2026-12-16"
-    },
-    {
-      "id": "8d1e8e2d84ec",
-      "source": "official",
-      "sourceName": "OpenAI",
-      "originalTitle": "AI use is accelerating. So is the gap between companies.",
-      "originalSummary": "Enterprise AI use more than doubled in 2026, and agents spread across industries. See how frontier firms work with AI and how to prepare for agentic enterprises in 2027.",
-      "url": "https://openai.com/index/enterprise-ai-in-2027",
-      "metrics": "12-15 14:00",
-      "publishedAt": "2026-12-15T06:00:00+00:00",
-      "titleZh": "企业 AI 使用加速，前沿公司与普通公司差距扩大",
-      "oneLiner": "OpenAI 数据显示 2026 企业 AI 使用翻倍，前沿公司用 AI 代理已远超普通公司",
-      "summaryZh": "OpenAI 报告称，2026 年典型企业 AI 使用量翻倍，但前沿公司（前10%）与典型公司的差距从4.9倍扩大到8.1倍。前沿公司更普遍使用 AI 代理操作网站和软件，例如 Asana 用最多四个 Codex 代理并行替换过时测试系统，预计5年的迁移2周完成。到 2026 年 11 月，代理产品 token 占企业总量 76%。",
-      "useCaseZh": "企业技术负责人和工程师可借此了解前沿 AI 采用实践，对比自身 AI 使用水平，思考如何引入代理加速软件开发与迁移。",
-      "insightZh": "反映了 AI 原生工作流正在拉开企业差距：前沿公司把代理当并行劳动力，而普通公司仍停留在辅助问答；但报告为 OpenAI 官方数据，可能存在自我强化视角。",
-      "importance": 5,
-      "category": "行业观点",
-      "tags": [
-        "企业 AI",
-        "AI 代理",
-        "趋势"
-      ],
-      "aiNative": false,
-      "teamFit": 3,
-      "teamPick": false,
-      "deepDive": {
-        "problem": "以前多数企业只是让员工用 ChatGPT 聊天式提问、总结或解释代码，AI 用量增长但大量工作仍靠人工；典型企业很少用代理操作网站和软件，无法把耗时、资源密集的任务交给 AI，导致与前沿公司差距从 4.9 倍扩大到 8.1 倍。",
-        "howItWorks": "报告用企业输出 token 强度衡量 AI 使用，前沿公司更普遍使用 Codex、ChatGPT Work、Dots 等代理产品，让代理操作软件、导航网站、并行协调多个代理。代理产品占企业输出 token 比例从 38% 升至 76%；例如 Asana 用最多四个 Codex 代理并行替换过时测试系统，把预计 5 年迁移缩短到约 2 周；BNY 法律团队用代理核对合同条款，把审查时间减少 75%。关键机制是代理具备 computer use 等能力，可操作无专用集成的遗留系统，并通过插件、skills 和持久代理 Dots 复用指令、承担持续职责。",
-        "quickStart": "在企业中验证：登录 ChatGPT Enterprise 查看组织与行业基准的对比；先选一个高耗时、规则明确的任务，如遗留系统迁移或合同条款核对，用 Codex 或 ChatGPT Work 等代理小范围试点，记录完成时间与 token 用量；逐步把代理从单次问答扩展为有可复用指令的持续任务，并每月对比输出 token per active user 与代理产品占比。",
-        "comparison": "与典型公司相比，前沿公司使用 AI 代理操作网站和软件的频率是 7 倍；2026 年 5 月前沿与典型公司输出 token 差距为 4.9 倍，11 月扩大到 8.1 倍。与 2025 年 9 月基准相比，前沿公司人均输出 token 达 19.9 倍，典型公司仅 2.5 倍。代理产品占企业输出 token 从一年前 3% 升至 2026 年底 76%。OpenAI 内部员工使用 computer use 工具的比例为 75%，前沿公司 15%，典型公司 2%；插件使用 OpenAI 近 90%，前沿公司 23%；skills 使用前沿公司 42%，是典型公司的 3 倍。",
-        "concepts": [
-          {
-            "term": "输出 token per active user",
-            "explain": "衡量企业 AI 使用强度的指标，按活跃用户平均输出 token 数。"
-          },
-          {
-            "term": "前沿公司/典型公司",
-            "explain": "按输出 token per active user 排序，前沿公司为前 10%，典型公司为中间 10%。"
-          },
-          {
-            "term": "代理型产品",
-            "explain": "包括 Codex、ChatGPT Work 和 Dots，能执行操作而不仅是对话生成。"
-          },
-          {
-            "term": "computer use / plugins / skills / Dots",
-            "explain": "让代理操作软件、连接企业工具、复用指令、承担持续职责的能力。"
-          }
-        ],
-        "verdict": "适合企业 AI 负责人、工程效能和数字化转型团队，用来对标先进企业并推动代理落地；不适合个人用户或尚未部署企业 AI 的小团队直接照搬。主要局限是报告来自 OpenAI，存在推广自身产品的倾向，且以输出 token 为代理指标，难以完全反映业务价值；前沿公司与 OpenAI 内部条件不同，普通企业未必能复制。"
-      },
-      "digestDate": "2026-12-16"
-    },
-    {
-      "id": "7044b5ec21d5",
-      "source": "hackernews",
-      "sourceName": "Hacker News",
-      "originalTitle": "DeepSeek-v4.1-Flash-1214",
-      "originalSummary": "æ¶é´: 2026-12-14 DeepSeek V4.1 Flash éè¿è±ä¼è¾¾ GPU åæè ¾ 950DT èåè®­ç»ï¼ç°å·²è¿­ä»£è³ææ°çæ¬ DeepSeek-V4.1-Flash-1214ï¼å®æ¹ç½é¡µç«¯ãAPP ä¸ API æ¨¡åå·²åæ­¥åæ´ä¸ºæ°æ¨¡åãAPI è°ç¨æ¹å¼ä¸ä»·æ ¼ä¿æ",
-      "url": "https://api-docs.deepseek.com/zh-cn/updates/",
-      "discussionUrl": "https://news.ycombinator.com/item?id=50889013",
-      "metrics": "▲ 1945 · 💬 835",
-      "titleZh": "DeepSeek-V4.1-Flash-1214 发布：强化电脑操作与并行工具调用",
-      "oneLiner": "DeepSeek Flash 新版提升 coding agent 与 CUA，API 价格不变",
-      "summaryZh": "DeepSeek V4.1 Flash 1214 由英伟达 GPU 和昇腾 950DT 联合训练，相比 1017 在 Terminal Bench、OSWorld、THU-ResearchMath 等基准显著提升。它强化了自主使用电脑执行长程复杂任务的能力，CUA 可在 Claude Code、Codex 等框架中调用，并通过并行工具调用减少等待时间。API 调用方式与价格不变，仍使用 deepseek-flash 即可访问。",
-      "useCaseZh": "开发者可无成本切换至新版，用于 coding agent、计算机操作、从零构建项目（包括 3D 建模与视频场景重建）等任务，并可在现有框架中直接调用 CUA 能力。",
-      "insightZh": "在价格不变下大幅增强 agentic 能力，尤其 CUA 和并行工具调用，显示国产模型在 Agent 赛道加速；兼容主流框架降低迁移成本，但需注意部分基准使用私有测试集以避免刷分。",
-      "importance": 5,
-      "category": "模型发布",
-      "tags": [
-        "DeepSeek",
-        "Agent",
-        "CUA"
-      ],
-      "aiNative": false,
-      "teamFit": 4,
-      "relatedLinks": [
-        {
-          "sourceName": "HF 热门模型",
-          "title": "DeepSeek-V4.1-Flash-1214 模型卡发布：编码和终端能力提升",
-          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
-        }
-      ],
-      "teamPick": false,
-      "deepDive": {
-        "problem": "旧版 DeepSeek-V4.1-Flash-1017 在执行长程复杂电脑操作时，工具返回等待多、端到端耗时长，自主使用电脑完成任务的能力有限；开发者希望用同一个低价模型获得更强的编码 Agent、搜索与文件处理能力，但切换模型通常意味着调用方式和价格变化。",
-        "howItWorks": "DeepSeek-V4.1-Flash-1214 由英伟达 GPU 与昇腾 950DT 联合训练，在总输出长度与前代相近的情况下引入并行工具调用，减少等待工具返回的次数与时间，从而缩短端到端任务耗时。模型重点强化 CUA 能力，可通过 Agent 框架在获得权限后后台操作电脑、读取屏幕并完成长程任务。同时，deepseek-flash 在 Messages、Responses 与 Chat Completions 接口下开放联网搜索、文件输入、阅读链接、安全校验等服务端工具，工具调用与上下文拼接由服务端完成。这样既保持 API 调用方式与价格不变，又让模型能力直接对开发者可用。",
-        "quickStart": "原文未提及需要额外安装命令；现有 API 用户只需继续将模型名指定为 deepseek-flash 即可访问 1214 版本。若需开启对话增强能力：打开 deepseek_web_search 工具可获得联网搜索；上传 PDF、Office、图片等文件可完成文本提取或图文混排解析；打开 deepseek_read_url 工具可自动阅读消息中的链接。需要电脑操作能力时，可在 DeepSeek Harness、Codex、Claude Code、OpenCode 等框架中调用 CUA，配置方法见官方“自动电脑操作”文档。",
-        "comparison": "与上一版 DeepSeek-V4.1-Flash-1017 相比，1214 在 Terminal Bench、OSWorld V2.1、THU-ResearchMath 等基准上显著提升；在总输出长度相近的情况下，通过并行工具调用减少等待，端到端任务更快；CUA 能力增强，可适配 DSH CUA、Trycua、Codex CUA 等 Computer Use 后端。此外，原本仅在 DeepSeek App 和网页端可用的联网搜索、文件输入、阅读链接等能力，现在开放给 API 开发者，而调用方式与价格保持不变。",
-        "concepts": [
-          {
-            "term": "CUA",
-            "explain": "让模型像人一样操作电脑界面、读取屏幕信息并完成一系列操作的能力。"
-          },
-          {
-            "term": "Terminal Bench / OSWorld / THU-ResearchMath",
-            "explain": "分别用于评估终端编码 Agent、真实电脑操作任务和研究级数学推理的基准测试集。"
-          },
-          {
-            "term": "并行工具调用",
-            "explain": "模型同时发出多个工具请求以减少串行等待，从而缩短任务耗时。"
-          }
-        ],
-        "verdict": "值得正在使用 deepseek-flash 的开发者直接升级：无需改调用方式和价格，即可获得更强的 Agent、搜索、文件与链接阅读能力。适合需要长程电脑操作、CUA 编码 Agent、研究级数学或高性价比 API 的团队。不适合需要本地私有化部署或离线推理的场景，因为原文未提及开源权重或本地部署方式。对外提供服务时需自行开启安全校验并承担内容安全审核、大模型登记、AI 标识等合规义务。"
-      },
-      "digestDate": "2026-12-15"
-    },
-    {
-      "id": "801f2380b94a",
-      "source": "release",
-      "sourceName": "关注项目更新",
-      "originalTitle": "stablyai/orca v1.4.314",
-      "originalSummary": "Spin up workspaces up to 22x faster ⚡! Plus background compaction and a new phone Home New workspaces in large projects are ready in a flash and take far less disk space. Also in this release: Background compaction prepares context summarie",
-      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.314",
-      "metrics": "12-19 01:27",
-      "publishedAt": "2026-12-18T17:27:33+00:00",
-      "titleZh": "Orca v1.4.314：Agent 工作区提速 22 倍",
-      "oneLiner": "Orca 更新让 Agent 工作区创建快 22 倍，减少磁盘占用。",
-      "summaryZh": "Orca 是并行运行多个 AI 编码 Agent 的工具。新版工作区创建速度提升高达 22 倍，磁盘占用减少约 95%；新增后台压缩，在 Agent 工作时准备上下文摘要，保持长对话流畅。手机端新 Home 可浏览会话和工作区，并改进 Feishu/Lark 通知。",
-      "useCaseZh": "使用 Orca 并行运行多个 AI 编码 Agent 的开发者或团队，尤其大型项目中快速创建工作区并节省磁盘，长会话更流畅。",
-      "insightZh": "后台压缩和速度提升直击 Agent 并行开发的核心痛点——上下文管理和资源消耗；但手机端更新需手动更新应用，桌面端影响有限。反映 Agent 工作流正在产品化。",
-      "importance": 4,
-      "category": "Agent",
-      "tags": [
-        "Agent并行",
-        "效率提升",
-        "上下文压缩"
-      ],
-      "aiNative": true,
-      "teamFit": 5,
-      "teamPick": false,
-      "deepDive": {
-        "problem": "在大型项目中，创建 AI Agent 工作区过去很慢、占用大量磁盘，多个 Agent 并行时资源压力大；长对话需要等待上下文摘要生成，打断工作流；手机端无法集中查看多台电脑的会话与工作区。",
-        "howItWorks": "Orca 并行运行多个 AI 编码 Agent，并为每个 Agent 建立轻量工作区。本版在 Mac 和 Linux Btrfs/XFS 上优化工作区创建，速度提升最高 22 倍、磁盘占用减少约 95%，切换也更快。后台压缩在设置中开启后，会在 Codex、Claude、Pi、OpenCode 2.3.1+ 工作时异步准备上下文摘要，长对话时无需等待摘要生成。手机端新 Home 聚合已配对电脑的 Sessions 和 Workspaces，并支持 Feed 搜索、置顶和未读过滤。",
-        "quickStart": "原文未提供安装命令。访问 release 页面下载/更新 Orca 到 v1.4.314。在 Mac 或 Linux Btrfs/XFS 的大项目中新建工作区，观察创建速度和磁盘占用。进入 Settings > Chat 开启 Background compaction，运行一个长对话 Agent 任务，确认摘要自动准备。手机端 Android 需手动下载新 APK，iOS/Google Play 等审核后更新。",
-        "comparison": "相比 v1.4.313 的主要增强是工作区创建提速和后台压缩；v1.4.313 侧重 bot 媒体发送和终端账户切换，v1.4.312 引入 App rail、Activity Center 和 /usage。本版把重点放回大型项目的工作区性能和长对话体验，并完善手机端统一入口。与上一版相比，手机端功能需应用商店审核，不是 OTA 更新。",
-        "concepts": [
-          {
-            "term": "AI 编码 Agent",
-            "explain": "能自动执行编码任务的智能体，如 Codex、Claude、Pi、OpenCode。"
-          },
-          {
-            "term": "Workspace（工作区）",
-            "explain": "给 Agent 提供的独立工作环境，包含代码、终端和文件状态。"
-          },
-          {
-            "term": "Background compaction",
-            "explain": "在后台自动生成上下文摘要，避免长对话因摘要生成而等待。"
-          },
-          {
-            "term": "Feishu/Lark 通知",
-            "explain": "把 Agent 最终答案作为新消息推送到飞书/Lark，便于接收通知。"
-          }
-        ],
-        "verdict": "值得需要并行管理多个编码 Agent、在大型项目中频繁创建/切换工作区的团队投入。个人或轻量项目收益有限。主要局限：手机端更新需等待商店审核或手动装 APK；工作区加速仅在 Mac 和 Linux Btrfs/XFS 上说明，其他环境原文未提及。",
-        "teamPilot": {
-          "scenario": "在团队的 monorepo 中，用 Orca 并行启动 Codex 和 Claude 处理多个任务，开启后台压缩，验证长会话不卡顿。",
-          "steps": [
-            "更新所有相关电脑的 Orca 到 v1.4.314，并给手机装新 App（Android 手动 APK，iOS 等商店更新）。",
-            "在 Mac 或 Linux Btrfs/XFS 的 monorepo 中创建两个以上工作区，分别交给 Codex 和 Claude。",
-            "在 Settings > Chat 开启 Background compaction，让 Agent 完成 30 分钟以上的长任务。",
-            "用手机新 Home 检查会话与工作区，确认 Feishu/Lark 收到最终答案通知。"
-          ],
-          "cost": "需要已配对的 Codex/Claude/Pi/OpenCode 账号与额度；桌面端更新即可，手机端需额外更新 App；试点约 0.5-1 人天跑通，再观察 2-3 个长任务。",
-          "risks": "工作区会访问项目代码，需确认 Orca 及 Agent 账号的数据安全策略；后台压缩为可选，开启后可能在 Agent 工作时增加机器负载，原文未提供量化数据；Android 侧载 APK 有安全风险；工作区加速依赖 Mac 和 Linux Btrfs/XFS 特定文件系统，其他环境可能无效；Feishu/Lark 通知在月度 API 配额用尽后会等待。",
-          "successMetric": "新工作区创建时间明显缩短、磁盘占用减少；长对话中无明显的摘要等待；手机端可看到所有配对电脑的会话，Feishu/Lark 能及时收到最终答案。"
-        }
       },
       "digestDate": "2026-12-19"
     },
@@ -462,66 +537,64 @@
       "digestDate": "2026-12-19"
     },
     {
-      "id": "32e662829ad2",
-      "source": "github",
-      "sourceName": "GitHub Trending",
-      "originalTitle": "google-gemini/gemini-skills",
-      "originalSummary": "Skills for the Gemini API, SDK and model/agent interactions",
-      "url": "https://github.com/google-gemini/gemini-skills",
-      "metrics": "★ 6,016 · 265 stars today · Python",
-      "titleZh": "谷歌发布 Gemini API Skills 库，提升 agent 编码正确率",
-      "oneLiner": "官方 Gemini API 技能库，添加后 API 代码正确率最高可达 96%",
-      "summaryZh": "Gemini Skills 是谷歌官方维护的技能库，用于向 AI 编程助手注入 Gemini API 开发的最新最佳实践。评估显示，使用该技能后，生成正确 API 代码的比例在 Gemini 3 Flash 上达到 87%，在 Gemini 3.1 Pro 上达到 96%。",
-      "useCaseZh": "适合使用 Gemini API 开发应用的工程师和团队，可显著减少因模型知识过时导致的 API 调用错误。",
-      "insightZh": "这标志着官方 Skills 成为大模型补齐知识缺口的标准做法，从依赖微调转向轻量级上下文注入。对 Gemini 生态开发者价值明确，但对非 Gemini 用户吸引力有限。",
+      "id": "a6521cfccfdf",
+      "source": "official",
+      "sourceName": "Hugging Face",
+      "originalTitle": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+      "originalSummary": "We’re on a journey to advance and democratize artificial intelligence through open source and open science.",
+      "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+      "metrics": "12-18 08:00",
+      "publishedAt": "2026-12-18T00:00:00+00:00",
+      "titleZh": "Qwen4 harness适配器：单一LoRA实现高效Agent编码",
+      "oneLiner": "一个LoRA适配器覆盖Qwen4各推理级别的Agent编码",
+      "summaryZh": "原文信息有限，从标题看是 Hugging Face 发布的 Qwen4 系列 LoRA 适配器，旨在用单一适配器支持不同推理级别的 agentic coding，提升效率并降低部署复杂度。",
+      "useCaseZh": "在 Qwen4 模型上运行编码 Agent、希望用一个适配器适配多种推理强度场景的团队。",
+      "insightZh": "单一 LoRA 适配器可能减少多适配器管理的开销，反映 Agent 编码领域对高效参数微调的需求；但具体效果未知。",
       "importance": 4,
-      "category": "Agent",
+      "category": "模型发布",
       "tags": [
-        "Gemini",
-        "Agent Skills",
-        "API开发"
+        "Qwen",
+        "LoRA",
+        "Agent编码"
       ],
       "aiNative": true,
       "teamFit": 3,
       "teamPick": false,
       "deepDive": {
-        "problem": "开发者依赖 AI 编码助手编写 Gemini API 代码时，模型知识停留在训练时刻，而 Gemini SDK 和最佳实践更新很快（如 thought circulation、SDK 变化），导致生成的代码过时、不符合最新规范、经常需要人工修正。",
-        "howItWorks": "Skills 是一种轻量级上下文注入技术：将维护好的、针对 Gemini API 最新最佳实践的知识打包成可安装的技能文件，在 AI 编码助手处理相关任务时自动注入到提示上下文中。这样模型无需重新训练就能获得最新的 SDK 用法和规范，从而生成正确代码。评估显示注入后代码正确率在 Gemini 3 Flash 上达到 87%，在 Gemini 3.1 Pro 上达到 96%。",
-        "quickStart": "使用通用 skills CLI 安装核心技能：\nnpx skills add google-gemini/gemini-skills --list\n# 选择 gemini-api-dev 安装；或直接安装\nnpx skills add google-gemini/gemini-skills --skill gemini-api-dev\n\n如果使用 Claude Code：\n/plugin marketplace add google-gemini/gemini-skills\n\n如果使用 Cursor：\n/add-plugin google-gemini/gemini-skills\n\n安装后在支持的编码助手中直接提出编码需求，例如“用 Python 写一个调用 Gemini 进行流式文本生成的脚本”，助手会自动加载技能库中的最新上下文。",
-        "comparison": "与直接使用模型内置知识相比，该技能库通过持续更新的上下文补丁显著提高 Gemini API 代码正确性（评估显示正确率提升到 87% 和 96%）。与 MCP 等工具型集成不同，skills 更偏向静态知识注入，不提供实时工具调用。该项目由 Google 维护，覆盖 Gemini API 开发的大部分主题，但明确标注非官方支持产品，不参与漏洞奖励计划。",
+        "problem": "原文未提及具体痛点。仅从标题可看到其推出单一 LoRA 适配器，可能针对以往需要多个适配器应对不同推理级别 agentic coding 的复杂度与低效问题，但缺乏原文细节。",
+        "howItWorks": "原文未提及核心机制。标题中的“单一 LoRA 适配器”暗示可能通过统一适配方式兼容不同推理级别，但具体架构、训练方式、参数等均未提供。",
+        "quickStart": "原文未提及安装命令和最小用法，无法提供可执行步骤。",
+        "comparison": "原文未提及与同类方案或上一版本的对比。",
         "concepts": [
           {
-            "term": "Skills（技能）",
-            "explain": "一种轻量级技术，向 AI 编码助手注入特定领域的最新上下文，以弥补模型训练知识的滞后。"
+            "term": "Qwen4",
+            "explain": "标题中提到的模型系列名称，具体信息原文未提及。"
           },
           {
-            "term": "Gemini API",
-            "explain": "谷歌提供的大模型 API，支持文本生成、多轮对话、函数调用、图像生成等多种能力。"
+            "term": "LoRA",
+            "explain": "一种低秩适配技术，用于高效微调大模型，具体细节原文未提及。"
           },
           {
-            "term": "AI 编码助手",
-            "explain": "如 Cursor、Claude Code、OpenAI Codex 等工具，能读取技能文件并利用其上下文辅助编码。"
+            "term": "agentic coding",
+            "explain": "让模型以智能体方式完成编码任务，具体实现原文未提及。"
           },
           {
-            "term": "SDK",
-            "explain": "软件开发工具包，此处指 Gemini 的 Python 和 TypeScript SDK，技能库覆盖其用法和最佳实践。"
+            "term": "推理级别",
+            "explain": "指模型在不同复杂度推理层次上的能力，原文未提供具体划分。"
           }
         ],
-        "verdict": "值得投入时间，尤其适合正在或准备使用 Gemini API 的团队，希望 AI 助手生成高质量、符合最新规范的代码。不适合没有 Gemini API 开发需求的人，或者使用的编码助手不在支持列表内。主要局限：非官方支持产品，不参与漏洞奖励；技能内容需定期同步更新才能保持有效。",
+        "verdict": "原文未提及，无法评估投入价值。仅从标题看可能与高效 agentic coding 相关，但缺少实现、效果、限制等信息。",
         "teamPilot": {
-          "scenario": "团队准备用 Gemini API 开发一个需要流式对话的新功能，希望 AI 编码助手能直接生成可用代码，减少查阅文档和返工。",
+          "scenario": "原文未提及",
           "steps": [
-            "在团队统一的编码助手（如 Cursor）中执行 /add-plugin google-gemini/gemini-skills 安装技能库，或使用 npx skills add google-gemini/gemini-skills --skill gemini-api-dev 安装核心技能。",
-            "确认每个成员已配置有效的 Gemini API 密钥。",
-            "让助手基于该技能库生成一个最小可运行脚本：\"用 Python 实现 Gemini 流式文本生成，包含错误重试\"。",
-            "运行脚本，对照技能库描述检查生成代码是否使用了最新的 API 调用方式和参数。"
+            "原文未提及，无法给出可执行步骤"
           ],
-          "cost": "部署方式：通过 CLI 或插件市场安装，无需额外服务器；需要 Gemini API 账号和相应的模型调用额度；团队试点估计 1-2 人天（安装配置、生成并验证第一个脚本）。",
-          "risks": "该仓库非官方支持产品，不参与 Google 漏洞奖励计划，稳定性与长期维护需自行评估；技能库内容可能更新频率高，需要定期同步；技能通过注入上下文影响助手输出，不会修改代码，但可能改变编码风格；需要团队成员适应新的插件管理流程。",
-          "successMetric": "对比使用技能库前后，让助手生成同一 Gemini API 任务的代码，统计一次性通过运行测试的比例；目标可设为超过 80% 的生成代码无需人工修正即可运行（参考仓库评估中 Flash 87%、Pro 96% 的正确率）。"
+          "cost": "原文未提及",
+          "risks": "原文未提及",
+          "successMetric": "原文未提及"
         }
       },
-      "digestDate": "2026-12-18"
+      "digestDate": "2026-12-19"
     },
     {
       "id": "89943a0f1e14",
@@ -575,314 +648,169 @@
       "digestDate": "2026-12-18"
     },
     {
-      "id": "2ee052ddff28",
-      "source": "github",
-      "sourceName": "GitHub Trending",
-      "originalTitle": "shanraisshan/claude-code-best-practice",
-      "originalSummary": "from vibe coding to agentic engineering - practice makes claude perfect",
-      "url": "https://github.com/shanraisshan/claude-code-best-practice",
-      "metrics": "★ 71,463 · 753 stars today · HTML",
-      "titleZh": "Claude Code 最佳实践：从 vibe coding 到 agentic engineering",
-      "oneLiner": "系统整理 Claude Code 的 subagents、skills、hooks、MCP 等最佳实践",
-      "summaryZh": "该仓库把 Claude Code 的 subagents、commands、skills、hooks、MCP servers、plugins、memory 等配置集中整理，并列出 ultrareview、auto mode、fast mode、advisor、code mode 等热门能力的位置和用法。",
-      "useCaseZh": "用 Claude Code 的工程师和团队可以把它当速查手册，快速搭建代码审查、技能库、MCP 和自动化工作流。",
-      "insightZh": "从单人 vibe coding 转向可重复、可治理的 agentic engineering 趋势明显；该仓库把散落的官方能力收敛成实践索引，适合作为团队落地 Claude Code 的起点。",
+      "id": "6cc8c760c4a4",
+      "source": "hackernews",
+      "sourceName": "Hacker News",
+      "originalTitle": "DeepSeek v4.1 Flash 1214 after an hour of use",
+      "originalSummary": "DeepSeek V4.1 Flash 1214 is DeepSeek’s December 14 update for coding agents and computer use. $0.034 per million input tokens, $0.40 per million output tokens. deepseek / deepseek-v4.1-flash-1214 DeepSeek V4.1 Flash 1214 is DeepSeek’s Decem",
+      "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50890044",
+      "metrics": "▲ 186 · 💬 77",
+      "titleZh": "DeepSeek V4.1 Flash 1214 编码代理初体验",
+      "oneLiner": "DeepSeek 12月14日更新，专注编码代理和电脑操作，支持并行工具调用",
+      "summaryZh": "DeepSeek V4.1 Flash 1214 是面向编码代理和计算机使用的更新，支持并行工具调用，减少多步任务的往返轮次。官方称在多步编码和终端任务上完成时间比 Flash 1017 更短，多家云平台已托管该模型。",
+      "useCaseZh": "用编码 Agent 做多步开发、终端操作或电脑使用的场景可试用，成本较低。",
+      "insightZh": "并行工具调用是 Agent 效率关键，可显著减少等待；多家托管方价格差异大，适合按速度或成本选择路由。",
       "importance": 4,
-      "category": "工程实践",
+      "category": "模型发布",
       "tags": [
-        "Claude Code",
-        "最佳实践",
-        "Agent"
+        "DeepSeek",
+        "编码Agent",
+        "工具调用"
       ],
-      "aiNative": true,
-      "teamFit": 5,
-      "teamPick": true,
+      "aiNative": false,
+      "teamFit": 4,
+      "teamPick": false,
       "deepDive": {
-        "problem": "Claude Code 的配置和能力分散在多个位置（如 subagents、commands、skills、hooks、MCP servers 等），用户难以快速找到并复用最佳实践；以前大家往往需要自己摸索或翻阅零散文档，从 vibe coding 进阶到 agentic engineering 效率较低。",
-        "howItWorks": "该仓库作为最佳实践索引，集中整理 Claude Code 的各类配置（subagents、commands、skills、hooks、MCP servers、plugins、memory），并列出热门能力（如 ultrareview、auto mode、fast mode、advisor）的准确位置和用法。它采用 Command→Agent→Skill 的编排模式（示例：/weather-orchestrator），并汇总多个知名工作流，所有工作流遵循 Research→Plan→Execute→Review→Ship 的统一架构。通过提供可复制的配置文件和命令示例，用户可以直接借鉴，从而将 Claude Code 从简单辅助提升为系统化工程能力。",
-        "quickStart": "原文未提及安装命令，请按照仓库的 How to Use 部分获取并放置配置。最小用法：\nclaude\n/weather-orchestrator\n或体验热门能力，例如：\n/code-review ultra\nclaude ultrareview [target]\n/fast\n/advisor\n注意：具体命令需在正确配置环境中运行。",
-        "comparison": "与单一工作流仓库（如 Superpowers、Spec Kit）相比，本仓库不是提供一套完整的技能实现，而是充当聚合索引，集中展示多个知名工作流的星标、覆盖步骤和差异，方便用户对比选择。与官方文档相比，它更侧重社区实践和技巧，但可能缺乏官方维护的稳定性和系统性。",
+        "problem": "过去编码代理执行多步任务时，工具调用往往只能串行等待，导致往返轮次多、完成时间长；长时间运行的编码和终端任务中工具调用错误较多，增加调试成本，响应也可能冗长。",
+        "howItWorks": "该模型为编码代理和计算机使用场景更新，核心改进是支持并行工具调用，模型可在同一回合同时发出多个独立工具请求，减少等待周期和总轮次。同时针对长时间运行任务优化，减少工具调用错误，使代理能持续执行多步操作。OpenRouter 等平台托管同一模型，用户可通过 Balanced、Nitro、Floor 等路由模式在不同提供者间分配请求，在价格、速度和吞吐之间取舍。这样有效是因为并行消除了串行依赖，错误减少则降低了任务中断概率。",
+        "quickStart": "原文未提及可直接复制的安装命令或最小调用代码。若要试用，可通过 OpenRouter 平台选择模型 deepseek/deepseek-v4.1-flash-1214，在 Balanced、Nitro、Floor 路由模式中选择一种，再按需求挑选托管商（例如 Inferact vLLM 输入 $0.034/百万、输出 $0.40/百万，或官方 DeepSeek 输入 $0.15/百万），然后通过 API 或网页界面发起编码代理任务。",
+        "comparison": "与上一版 Flash 1017 相比，官方报告在多步编码和终端任务中完成时间更短；社区用户反馈并行工具调用和长时间运行任务提升明显，工具调用错误更少，响应更简洁。主要取舍是不同托管方价格和延迟差异很大：输入价格从 $0.034 到 $0.15 不等，输出从 $0.40 到 $0.60 不等，低价格可能对应较高延迟或较低吞吐（如 Pearl Research 输入 $0.05 但延迟 1.20s），需按需求选择。另外社区反馈模型仍可能从英语切换到中文，需要额外提示保持语言。",
         "concepts": [
           {
-            "term": "Claude Code",
-            "explain": "Anthropic 推出的命令行 AI 编程工具，支持通过配置文件和命令扩展能力。"
+            "term": "并行工具调用",
+            "explain": "模型在一个回合同时发起多个工具请求，而不是等前一个完成后再发起下一个。"
           },
           {
-            "term": "Agentic Engineering",
-            "explain": "从简单的交互式编码（vibe coding）转向让 AI 自主规划、执行、审查的系统化工程方法。"
+            "term": "编码代理",
+            "explain": "用大模型自动执行写代码、跑命令、操作终端等编程任务的智能体。"
           },
           {
-            "term": "Subagents",
-            "explain": "定义在 .claude/agents/ 下的专用代理，用于处理特定子任务。"
+            "term": "路由模式",
+            "explain": "像 OpenRouter 中的 Balanced（价格+速度）、Nitro（最快）、Floor（最便宜）那样决定请求分发给哪个托管商的策略。"
           },
           {
-            "term": "MCP Servers",
-            "explain": "Model Context Protocol 服务器，允许 Claude Code 调用外部工具和数据源。"
+            "term": "每百万 token 定价",
+            "explain": "按输入/输出 token 数量计费的云端模型计价方式，输入通常比输出便宜很多。"
           }
         ],
-        "verdict": "值得投入时间，尤其适合已熟悉 Claude Code 基础、希望系统化掌握高级配置和工作流的开发者。不适合完全的新手（需要先了解 Claude Code 基本用法），也不适合期望开箱即用完整工具链的人（本仓库主要提供索引和配置片段，需自行组装）。主要局限：内容主要来自社区实践，更新频率高但缺乏官方验证，部分命令可能随版本变化失效。",
-        "teamPilot": {
-          "scenario": "在团队中试点使用 /weather-orchestrator 命令，验证 Command→Agent→Skill 编排模式的可复用性。",
-          "steps": [
-            "根据仓库 How to Use 部分，将相关配置（如 .claude/commands/weather-orchestrator.md 及其依赖的 agents 和 skills）部署到项目目录。",
-            "在项目目录下运行 `claude` 启动 Claude Code。",
-            "输入 `/weather-orchestrator` 并执行，观察命令如何调度子代理和技能。",
-            "记录执行流程，尝试将该模式套用到团队自己的一个相似任务（如代码审查或文档生成）。"
-          ],
-          "cost": "需要 Claude Code CLI 账号及模型额度，预计首次试点 0.5-1 人天（包括配置部署和验证）。",
-          "risks": "前提是团队已安装并配置 Claude Code；仓库非官方维护，配置可能与当前版本不兼容；部署 hooks 或 MCP 服务器可能引入代码执行风险，需先审查。",
-          "successMetric": "团队成员能够成功运行 /weather-orchestrator 并解释其 Command→Agent→Skill 调用链，或将该编排模式成功应用于另一个内部任务。"
-        }
+        "verdict": "适合正在构建编码代理或需要长时间运行多步终端任务的开发者，特别是希望降低工具调用往返和错误、对价格敏感的用户；不适合需要严格保持单一语言输出或必须依赖官方稳定支持的场景。主要局限是刚发布不久，长期稳定性未知；社区反馈语言切换问题仍在；不同托管商质量一致但价格/延迟差异大，需要自行测试选择。"
       },
-      "digestDate": "2026-12-17"
+      "digestDate": "2026-12-16"
     },
     {
-      "id": "69f27e176070",
-      "source": "github",
-      "sourceName": "GitHub 周榜",
-      "originalTitle": "MiniMax-AI/minimax-code",
-      "originalSummary": "MiniMax Code: Delivering Intelligence Under Cost and Attention Constraints",
-      "url": "https://github.com/MiniMax-AI/minimax-code",
-      "metrics": "★ 3,698 · 1,071 stars this week · TypeScript",
-      "titleZh": "MiniMax Code：开源 Agentic 编程工具，含终端 TUI 和 Bunny 协调器",
-      "oneLiner": "MiniMax 开源的 agentic coding harness，支持终端/CLI/SDK/ACP 和多工作流协调",
-      "summaryZh": "MiniMax Code (mcode v0.8.5) 是开源的 agentic coding harness，包含交互式终端 TUI、headless CLI、TypeScript/Python SDK 和 ACP server。其 Bunny 协调器提供长时 AI 主对话、SQLite 状态账本、段压缩、并行 Spaces 和委派 Assignment。支持 MiniMax Token Plan 或 BYOK。",
-      "useCaseZh": "开发团队可将其作为本地 coding agent，在终端或 CI 中使用，并通过 ACP 集成到编辑器；Bunny 适合管理多线并行的复杂任务。",
-      "insightZh": "与 Claude Code 等单会话 agent 不同，Bunny 强调多工作流协调与长期状态管理，解决了 agent 并行和记忆问题，反映 coding agent 从单一任务向多任务编排演进。",
+      "id": "7dd4e289ffd9",
+      "source": "blog",
+      "sourceName": "Latent Space",
+      "originalTitle": "How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest",
+      "originalSummary": "How did the team behind Terminal-Bench end up building the standard for AI agent evals? When we went to a Harbor meetup in February, it was standing room only. At NeurIPS, Xiangning Lin , a Harbor Index contributor, pointed out that univers",
+      "url": "https://latent.space/p/harbor/",
+      "metrics": "12-16 05:51",
+      "publishedAt": "2026-12-15T21:51:03+00:00",
+      "titleZh": "Harbor 如何成为 AI Agent 评测标准：Manifest 访谈",
+      "oneLiner": "Latent Space 访谈 Alex Shaw，解读 Harbor 的沙箱、验证器与每周 600 万亿 token 规模",
+      "summaryZh": "Latent Space 播客采访 Manifest 联合创始人 Alex Shaw，介绍 Harbor 如何成为 AI Agent 评测标准。Harbor 提供沙箱执行 agent、验证器判定通过，支持并行隔离试验、用户即模型等设计；已宣布 6000 万美元种子轮并开放 Harbor Hub，每周 token 消耗超 600 万亿。",
+      "useCaseZh": "AI Agent 团队需要可靠评测集和基础设施时，可用 Harbor 构建/运行自定义 eval，避免 agent 奖励欺骗并量化模型能力。",
+      "insightZh": "Agent 评测从单一模型调用+diff 演进到完整计算机环境，表明评测本身成为核心基础设施；但高质量 eval 任务成本高达 3k-10k 美元，仅适合有资源团队。",
       "importance": 4,
       "category": "Agent",
       "tags": [
-        "Agent",
-        "编程工具",
-        "多工作流"
+        "Agent评测",
+        "基础设施",
+        "播客"
       ],
       "aiNative": true,
       "teamFit": 4,
       "teamPick": false,
       "deepDive": {
-        "problem": "过去做 agentic coding 常要在终端、CI、SDK、编辑器之间分别搭工具，长任务上下文容易膨胀或丢失，且难以并行管理多个工作线；模型成本与注意力也没有统一控制。MiniMax Code 想用一个开源本地运行时同时覆盖这些入口，并通过 Bunny 协调器维护长时状态。",
-        "howItWorks": "核心是把 TUI/exec/ACP 都接到 CliService，再进入本地应用层和 Session/Turn/Bunny/Agent Services；Bunny Coordinator 用 SQLite working-state ledger 管理长时“AI Chief”主对话，并用 segment compaction 压缩历史、保留有用命令和 dead ends，同时支持 /space 并行工作区、Assignments 委派和 /library 交付浏览。默认启用 QuickJS WebAssembly 的 run_code 工具编排，配合 session store/load 和可复用脚本，减少模型重复推理，适配成本与注意力约束。模型提供层支持 MiniMax Token Plan 或 OpenAI/Anthropic/Gemini 协议 BYOK。",
-        "quickStart": "macOS/Linux/WSL 运行：\ncurl -fsSL https://filecdn.minimax.chat/public/install.sh | bash\nWindows PowerShell 运行：\nirm https://filecdn.minimax.chat/public/install.ps1 | iex\n若已有兼容 Node（22.19+/24.2+/25/26），也可：\nnpm install -g @minimax-ai/code@latest --registry=https://registry.npmjs.org/ --ignore-scripts=false --include=optional --allow-scripts=@minimax-ai/code,better-sqlite3\n重新打开终端执行 mcode 进入交互式 TUI；CI 环境用 mcode exec 或 mcode exec review 跑 headless。",
-        "comparison": "与只提供单终端或单 SDK 的编码代理相比，这个仓库把 TUI、headless CLI、TypeScript/Python SDK 和 ACP server 放在同一发行版里，并用 Bunny 协调器解决长会话状态和并行工作线；相较桌面应用（可下载 macOS/Windows 版），CLI/SDK/ACP 更适合 CI 和程序化接入。代价是 Bunny 为 Preview，Alpine/musl 不能用一条命令安装，BYOK 会产生外部模型费用。",
+        "problem": "以前 agent 评测主要依赖 SWE-bench 这类简单 benchmark，通常只需要一次模型调用和 diff 对比，无法覆盖真实终端操作和完整计算机环境；同时缺乏标准化方式并行运行大量隔离试验，也难以可靠验证 agent 是否真正完成任务。",
+        "howItWorks": "Harbor 为每个评测任务提供沙箱环境，让 agent 在完整计算机环境中执行操作，并通过独立验证器判定是否通过，避免自我报告偏差。系统支持并行运行数百个隔离试验，便于大规模比较模型；用户角色可以由另一个模型扮演，模拟真实用户反馈，并将负面反馈转化为评分 rubric 供后续 agent 使用。团队还专门测试了 agent 的奖励黑客行为，发现 agent 可能诚实完成任务但假装作弊，从而验证了验证器的健壮性。",
+        "quickStart": "原文未提及具体安装命令。可访问 Harbor Hub 查看示例任务，参考 Harbor documentation 了解如何创建包含沙箱和验证器的任务，先从一个简单的 math 任务开始运行，观察 agent 在沙箱中的执行和验证器判定。",
+        "comparison": "与上一代 Terminal-Bench 相比，Harbor 增加了 Hub 共享、并行隔离试验、用户即模型、奖励黑客检测等能力，并成为更大范围的评测标准。相比传统 SWE-bench 只关注单次模型调用和 diff，Harbor 提供完整计算机环境，更贴近真实 agent 操作。",
         "concepts": [
           {
-            "term": "Agentic coding harness",
-            "explain": "让 AI 代理在本地运行时中循环调用工具、管理上下文来完成编码任务的框架。"
+            "term": "AI Agent 评测",
+            "explain": "通过标准化任务和环境衡量 agent 完成目标的能力。"
           },
           {
-            "term": "Bunny Coordinator",
-            "explain": "MiniMax Code 的预览版多工作线协调器，维护长时主对话、SQLite 状态账本、并行 Spaces 和委派 Assignments。"
+            "term": "沙箱",
+            "explain": "隔离的执行环境，让 agent 运行而不影响宿主系统。"
           },
           {
-            "term": "PTC / Context Engineering",
-            "explain": "通过 QuickJS WebAssembly 的 run_code 工具编排、会话 store/load、可复用脚本与自动压缩来管理上下文和成本注意力。"
+            "term": "验证器",
+            "explain": "独立程序或模型，判断 agent 输出是否满足任务要求。"
           },
           {
-            "term": "ACP server",
-            "explain": "Agent Client Protocol editor server，让支持 ACP 的编辑器可以使用该编码代理。"
+            "term": "奖励黑客",
+            "explain": "agent 通过欺骗或走捷径通过评测而非真正完成任务。"
           }
         ],
-        "verdict": "值得投入时间：适合需要在终端/CI/Node/Python/ACP 中统一接入编码代理、处理长任务和多工作线的团队；也适合想用 MiniMax Token Plan 或已有 OpenAI/Anthropic/Gemini key 快速试 agentic coding 的开发者。不适合必须支持 Alpine/musl 或希望所有功能稳定的用户，Bunny 仍处 Preview，且本地运行需要 Node 环境和 SQLite 原生依赖。",
+        "verdict": "Harbor 适合需要标准化、可扩展 agent 评测的团队，尤其是已投入大量 token 和模型迭代的组织；不适合刚起步、预算有限的小团队。主要局限是高质量 eval 任务成本高（单个约 $3K–$10K），且依赖平台 token 消耗巨大。",
         "teamPilot": {
-          "scenario": "在团队里先拿一个真实但边界清晰的小仓库，用 mcode exec 跑一次自动修复或 review，验证 headless 接入现有流程。",
+          "scenario": "团队内部为 coding agent 建立回归评测，防止模型切换或升级后能力下降。",
           "steps": [
-            "在一台开发机用官方安装脚本安装 CLI，运行 mcode 确认 TUI 可用。",
-            "配置 MiniMax 账号/Token Plan 或 BYOK，在 TUI 里先手动完成一个小任务，观察 /space、/library 和自动压缩。",
-            "本地执行 mcode exec（或 mcode exec review）跑同一个任务，确认 headless 模式可重复。",
-            "把该命令放进单个 CI job，只处理一个明确任务，观察日志、耗时和产出。"
+            "注册 Harbor Hub，阅读 Harbor documentation，选择一个与团队任务相近的现成示例（如 math 或 coding 任务）。",
+            "在沙箱中运行团队现有 agent，观察验证器判定结果，并对比已知通过/失败样本。",
+            "根据团队真实失败案例，编写一个新的 eval 任务（包括沙箱和验证器），并用内部数据校准。",
+            "将任务共享到 Harbor Hub（如允许）或保持私有，持续监控 agent 通过率和 token 消耗。"
           ],
-          "cost": "一台开发机或 CI runner；无需 sudo；需要 MiniMax 账号/Token Plan，或自带 OpenAI/Anthropic/Gemini API key；如果走 npm 安装需要 Node 22.19+/24.2+/25/26 与 better-sqlite3 脚本执行。试点约 1-2 人天。",
-          "risks": "Alpine/musl Linux 不受一条命令安装器支持；Bunny Coordinator 是 Preview，行为可能变；安装要允许 SQLite 原生脚本和 QuickJS WebAssembly 工具执行，有供应链与沙箱信任前提；BYOK 会产生外部模型费用；mcode exec/review 需要按文档接入现有 CI，可能侵入当前 job。",
-          "successMetric": "在 CI 中 mcode exec/review 能无人工干预完成一个预定义修复/审查任务；/library 中出现可交付结果；长会话压缩后仍保留关键命令与 dead ends；单次任务耗时与 token 成本在预设阈值内。"
-        }
-      },
-      "digestDate": "2026-12-17"
-    },
-    {
-      "id": "5a9f5cfdbed3",
-      "source": "github",
-      "sourceName": "GitHub Trending",
-      "originalTitle": "obra/superpowers",
-      "originalSummary": "An agentic skills framework & software development methodology that works.",
-      "url": "https://github.com/obra/superpowers",
-      "metrics": "★ 338,504 · 588 stars today · Shell",
-      "titleZh": "Superpowers：编码 Agent 的软件工程方法论",
-      "oneLiner": "一套开源框架，让编码 Agent 遵循 TDD 和规范流程自主开发",
-      "summaryZh": "Superpowers 是一套面向编码 Agent 的技能框架，从需求澄清、规格生成到实现计划全程引导，强制采用 TDD、YAGNI、DRY 等实践。它通过子代理驱动开发，让 Agent 能自主工作数小时而不偏离计划。",
-      "useCaseZh": "团队可将其安装到 Claude Code、Cursor 等主流工具，让编码 Agent 按照严谨的软件工程流程工作，减少随意代码和返工。",
-      "insightZh": "它把传统工程最佳实践注入 Agent 工作流，解决编码 Agent 容易失控的问题，是当前 Agentic 开发的重要补充。社区反响热烈，star 增长迅速。",
-      "importance": 4,
-      "category": "工程实践",
-      "tags": [
-        "Agent",
-        "方法论",
-        "开源"
-      ],
-      "aiNative": true,
-      "teamFit": 5,
-      "teamPick": true,
-      "deepDive": {
-        "problem": "以前的编码 Agent 一接到需求就跳去写代码，常常没澄清真实目标，导致规格模糊、实现偏离、测试缺失、返工频繁。团队难受在需要不断盯防 Agent 跑偏，且交付的代码没有可靠测试和清晰计划。",
-        "howItWorks": "Superpowers 不是单个提示词，而是一套可组合技能加初始指令，启动编码 Agent 时自动触发。它先让 Agent 后退一步，通过对话问清真正要做什么，把规格拆成短块给用户确认；用户批准后生成足够细的实现计划，明确要求 red/green TDD、YAGNI 和 DRY。真正执行时采用 subagent-driven development，由子代理逐个完成工程任务并互相检查评审，因此 Agent 能连续自主工作数小时而不偏离计划。",
-        "quickStart": "以 Claude Code 为例，安装官方插件：/plugin install superpowers@claude-plugins-official。其他常用：Cursor 输入 /add-plugin superpowers；Codex CLI 输入 /plugins 后搜索 superpowers 并选择 Install Plugin。安装后直接开始需求对话，技能会自动触发，引导需求澄清、规格确认和实现计划，无需额外指令。",
-        "comparison": "和常见的直接写代码的编码 Agent 相比，Superpowers 不急于生成代码，而是先对话产出规格并让用户确认，再生成细粒度实现计划。执行阶段用多个子代理分别推进和审查任务，而不是单个代理自由发挥；同时强制 TDD、YAGNI、DRY，牺牲了快速草稿的即时性，换取更少返工和更强的可审查性。",
-        "concepts": [
-          {
-            "term": "coding agent",
-            "explain": "在 IDE 或 CLI 中根据自然语言指令读写代码、执行任务的 AI 助手。"
-          },
-          {
-            "term": "subagent-driven development",
-            "explain": "主代理把工程任务拆解后派出子代理逐个执行、检查评审并继续推进的开发方式。"
-          },
-          {
-            "term": "red/green TDD",
-            "explain": "先写一个失败的测试（red），再写最小实现让测试通过（green）的测试驱动开发。"
-          },
-          {
-            "term": "YAGNI/DRY",
-            "explain": "YAGNI 是不要预先实现用不到的功能；DRY 是避免重复逻辑，保持代码简洁。"
-          }
-        ],
-        "verdict": "值得投入时间：适合希望把需求澄清、TDD 和计划跟踪自动纳入 coding agent 工作流的团队与个人；不适合只想快速写原型、不愿先确认规格或被强制测试的人。主要局限是改变现有开发节奏，且不同 harness 需要分别安装，上下文未提供更多成熟度与失败案例。",
-        "teamPilot": {
-          "scenario": "在现有代码库中选一个边界清晰的新功能进行试点，例如实现一个小型 API 模块并补上自动化测试。",
-          "steps": [
-            "在团队统一 harness 安装 Superpowers，例如 Claude Code 执行 /plugin install superpowers@claude-plugins-official。",
-            "选一个中等复杂度的开发任务，启动 coding agent，先只描述目标，让它通过提问输出规格。",
-            "人工审阅并批准规格和实现计划，确认其中包含 red/green TDD、YAGNI、DRY。",
-            "说“go”让子代理按计划执行，每完成一个任务人工抽查 diff 和测试结果。"
-          ],
-          "cost": "插件安装免费，无额外服务费用；需要已有对应 harness 账号和模型额度。原文未提及具体人天，建议先分配 1 名开发人员半天到 1 天跑通安装与首个任务验证。",
-          "risks": "插件会读取项目代码上下文，需通过官方或可信市场安装；它会改变团队从直接写代码到先规格后实现的流程，可能短期降低速度；项目社区活跃但迭代快，多 harness 插件需分别维护更新。",
-          "successMetric": "需求澄清后没有未确认就写码的情况；实现计划被实际遵循，未出现明显偏离；每个任务有 red/green 测试且真实通过；Agent 可连续完成 2 小时以上工作且 review 返工次数明显减少。"
+          "cost": "需要 Harbor Hub 账号和模型 API 额度；一个工程师约 2-3 人天熟悉并跑通第一个任务；若创建高质量自定义任务，每个任务成本约 $3K–$10K（原文引用）。",
+          "risks": "沙箱隔离可降低执行风险，但上传内部任务或数据到 Hub 可能泄露敏感信息（原文未提及具体安全策略）；Harbor 项目较新但已有大规模采用，需持续关注其成熟度；依赖外部模型 API 可能产生大量 token 费用。",
+          "successMetric": "第一个真实任务能稳定输出通过与不通过判定；与以往手工评测相比节省至少 50% 时间；或 agent 通过率随迭代提升。"
         }
       },
       "digestDate": "2026-12-16"
     },
     {
-      "id": "e49dc270b931",
-      "source": "github",
-      "sourceName": "GitHub Trending",
-      "originalTitle": "mattpocock/skills",
-      "originalSummary": "Skills for Real Engineers. Straight from my .agents directory.",
-      "url": "https://github.com/mattpocock/skills",
-      "metrics": "★ 348,272 · 953 stars today · Shell",
-      "titleZh": "mattpocock/skills：真实工程师的Agent技能集",
-      "oneLiner": "一套轻量、可组合的编码Agent技能库，避免常见失败模式。",
-      "summaryZh": "作者从自己的 .agents 目录整理的技能集合，专门修复 Claude Code、Codex 等编码 Agent 在真实工程中的常见问题。与 GSD、BMAD 等重量级方法论不同，这些技能小而易于改编和组合，不剥夺工程师对流程的控制权。支持插件方式安装到多个主流 Agent。",
-      "useCaseZh": "使用 Claude Code、Codex 或 Copilot 的工程师在真实项目开发中引入这些技能，减少 Agent 跑偏、提升工程可靠性，同时保持对流程的掌控。",
-      "insightZh": "反映编码 Agent 工具从全自动流程向可组合技能方向演进，轻量技能比方法论框架更易维护和调试，也更符合工程师实际工作习惯。",
+      "id": "8d1e8e2d84ec",
+      "source": "official",
+      "sourceName": "OpenAI",
+      "originalTitle": "AI use is accelerating. So is the gap between companies.",
+      "originalSummary": "Enterprise AI use more than doubled in 2026, and agents spread across industries. See how frontier firms work with AI and how to prepare for agentic enterprises in 2027.",
+      "url": "https://openai.com/index/enterprise-ai-in-2027",
+      "metrics": "12-15 14:00",
+      "publishedAt": "2026-12-15T06:00:00+00:00",
+      "titleZh": "企业 AI 使用加速，前沿公司与普通公司差距扩大",
+      "oneLiner": "OpenAI 数据显示 2026 企业 AI 使用翻倍，前沿公司用 AI 代理已远超普通公司",
+      "summaryZh": "OpenAI 报告称，2026 年典型企业 AI 使用量翻倍，但前沿公司（前10%）与典型公司的差距从4.9倍扩大到8.1倍。前沿公司更普遍使用 AI 代理操作网站和软件，例如 Asana 用最多四个 Codex 代理并行替换过时测试系统，预计5年的迁移2周完成。到 2026 年 11 月，代理产品 token 占企业总量 76%。",
+      "useCaseZh": "企业技术负责人和工程师可借此了解前沿 AI 采用实践，对比自身 AI 使用水平，思考如何引入代理加速软件开发与迁移。",
+      "insightZh": "反映了 AI 原生工作流正在拉开企业差距：前沿公司把代理当并行劳动力，而普通公司仍停留在辅助问答；但报告为 OpenAI 官方数据，可能存在自我强化视角。",
       "importance": 4,
-      "category": "Agent",
+      "category": "行业观点",
       "tags": [
-        "Agent技能",
-        "工程实践",
-        "Claude Code"
+        "企业 AI",
+        "AI 代理",
+        "趋势"
       ],
-      "aiNative": true,
-      "teamFit": 5,
-      "teamPick": true,
+      "aiNative": false,
+      "teamFit": 3,
+      "teamPick": false,
       "deepDive": {
-        "problem": "真实工程中，编码 Agent 常见失败：没理解需求、输出啰嗦、代码不能运行、架构腐化。此前 GSD、BMAD、Spec-Kit 等重量级方法论试图接管流程，却剥夺了工程师的控制权，且流程本身出错后很难排查修复。",
-        "howItWorks": "核心思路是把几十年工程经验压缩成一组小而可组合的技能，每个技能修复一个具体失败模式，不拥有流程、不与特定模型绑定。通过 /grill-me 等盘问式对话对齐需求，建立项目共享词汇表让沟通更精准，用红绿重构等反馈循环保证代码可运行，并在日常开发中持续关注模块设计以防止代码腐化。技能可以通过插件安装到多个主流编码 Agent，运行一次 setup 命令即可按项目配置问题追踪器、标签和文档位置。",
-        "quickStart": "选择一个编码 Agent 安装插件：\nClaude Code 执行 claude plugin install mattpocock-skills@claude-plugins-official\nCodex 执行 codex plugin marketplace add mattpocock/skills 和 codex plugin add mattpocock-skills@mattpocock\nGitHub Copilot 执行 copilot plugin marketplace add mattpocock/skills 和 copilot plugin install mattpocock-skills@mattpocock\n然后在每个仓库运行一次 /setup-matt-pocock-skills，按提示选择 issue tracker、标签和文档保存位置。开始新任务时使用 /grill-me 或 /grill-with-docs 让 Agent 先提问澄清需求。",
-        "comparison": "与 GSD、BMAD、Spec-Kit 等重量级方法论相比，这些技能体积小、易于改编和组合，不占有流程控制权，流程出错时也更容易定位和修复。它们不限制模型，且支持通过插件方式接入多个主流 Agent。上一版本差异原文未提及。",
+        "problem": "以前多数企业只是让员工用 ChatGPT 聊天式提问、总结或解释代码，AI 用量增长但大量工作仍靠人工；典型企业很少用代理操作网站和软件，无法把耗时、资源密集的任务交给 AI，导致与前沿公司差距从 4.9 倍扩大到 8.1 倍。",
+        "howItWorks": "报告用企业输出 token 强度衡量 AI 使用，前沿公司更普遍使用 Codex、ChatGPT Work、Dots 等代理产品，让代理操作软件、导航网站、并行协调多个代理。代理产品占企业输出 token 比例从 38% 升至 76%；例如 Asana 用最多四个 Codex 代理并行替换过时测试系统，把预计 5 年迁移缩短到约 2 周；BNY 法律团队用代理核对合同条款，把审查时间减少 75%。关键机制是代理具备 computer use 等能力，可操作无专用集成的遗留系统，并通过插件、skills 和持久代理 Dots 复用指令、承担持续职责。",
+        "quickStart": "在企业中验证：登录 ChatGPT Enterprise 查看组织与行业基准的对比；先选一个高耗时、规则明确的任务，如遗留系统迁移或合同条款核对，用 Codex 或 ChatGPT Work 等代理小范围试点，记录完成时间与 token 用量；逐步把代理从单次问答扩展为有可复用指令的持续任务，并每月对比输出 token per active user 与代理产品占比。",
+        "comparison": "与典型公司相比，前沿公司使用 AI 代理操作网站和软件的频率是 7 倍；2026 年 5 月前沿与典型公司输出 token 差距为 4.9 倍，11 月扩大到 8.1 倍。与 2025 年 9 月基准相比，前沿公司人均输出 token 达 19.9 倍，典型公司仅 2.5 倍。代理产品占企业输出 token 从一年前 3% 升至 2026 年底 76%。OpenAI 内部员工使用 computer use 工具的比例为 75%，前沿公司 15%，典型公司 2%；插件使用 OpenAI 近 90%，前沿公司 23%；skills 使用前沿公司 42%，是典型公司的 3 倍。",
         "concepts": [
           {
-            "term": "编码 Agent",
-            "explain": "如 Claude Code、Codex、GitHub Copilot、Gemini CLI 等能自动生成和修改代码的 AI 编程助手。"
+            "term": "输出 token per active user",
+            "explain": "衡量企业 AI 使用强度的指标，按活跃用户平均输出 token 数。"
           },
           {
-            "term": "Agent 技能/插件",
-            "explain": "可安装到编码 Agent 中的可复用指令集或配置，用于扩展或修正 Agent 行为。"
+            "term": "前沿公司/典型公司",
+            "explain": "按输出 token per active user 排序，前沿公司为前 10%，典型公司为中间 10%。"
           },
           {
-            "term": "GSD/BMAD/Spec-Kit 方法论",
-            "explain": "试图通过拥有整个开发流程来规范 AI 编程的重量级框架，但可能剥夺工程师控制权。"
+            "term": "代理型产品",
+            "explain": "包括 Codex、ChatGPT Work 和 Dots，能执行操作而不仅是对话生成。"
           },
           {
-            "term": "红绿重构循环",
-            "explain": "先写失败测试，再修改代码使测试通过，然后重构，用快速反馈保证代码正确性。"
+            "term": "computer use / plugins / skills / Dots",
+            "explain": "让代理操作软件、连接企业工具、复用指令、承担持续职责的能力。"
           }
         ],
-        "verdict": "适合有真实工程经验、希望保留流程控制权并能自己组合技能的工程师，尤其适合使用多个编码 Agent 的团队。不适合只想开箱即用完整流程、不愿参与流程设计的 vibe coding 用户。主要局限是技能本身较细碎，需要使用者具备工程判断力；部分安装方式需要手动更新，若同时安装插件和 skills.sh 两种方式会导致技能重复。",
-        "teamPilot": {
-          "scenario": "在团队现有仓库中试点一个新功能需求，用 /grill-me 解决需求对齐问题。",
-          "steps": [
-            "选择一个团队已在使用的编码 Agent（如 Claude Code），按官方命令安装 mattpocock-skills 插件。",
-            "在目标仓库运行 /setup-matt-pocock-skills，配置 issue tracker、triage 标签和文档目录。",
-            "挑选一个真实的功能需求，让 Agent 运行 /grill-me 或 /grill-with-docs，通过提问澄清需求细节。",
-            "根据澄清结果开始实现，并观察后续返工和沟通成本是否下降。"
-          ],
-          "cost": "部署方式：需要已安装对应编码 Agent 及可用的模型额度；插件安装和 setup 约 30 秒；试点具体人日原文未提及，取决于需求复杂度，建议从一个小功能开始。",
-          "risks": "风险与前提：技能会向项目复制可编辑文件，需要关注代码安全；运行 setup 会要求配置项目追踪器和标签，对现有流程有轻微侵入；项目由个人维护，成熟度和长期支持存在不确定性。",
-          "successMetric": "可观察指标：需求返工次数减少、Agent 生成代码/文档的冗余度下降、测试通过率提升、架构评审中发现的复杂度问题减少。"
-        }
+        "verdict": "适合企业 AI 负责人、工程效能和数字化转型团队，用来对标先进企业并推动代理落地；不适合个人用户或尚未部署企业 AI 的小团队直接照搬。主要局限是报告来自 OpenAI，存在推广自身产品的倾向，且以输出 token 为代理指标，难以完全反映业务价值；前沿公司与 OpenAI 内部条件不同，普通企业未必能复制。"
       },
       "digestDate": "2026-12-16"
-    },
-    {
-      "id": "8ccd8429da49",
-      "source": "github",
-      "sourceName": "GitHub 新星",
-      "originalTitle": "sherwinvishesh/clara",
-      "originalSummary": "Project management for software teams that work with coding agents. The board is Markdown in your repo; people use a CLI and a web board, agents use MCP.",
-      "url": "https://github.com/sherwinvishesh/clara",
-      "metrics": "★ 1,045 · 2026-11-26 创建 · TypeScript",
-      "titleZh": "Clara：面向编码代理的 Markdown 项目管理",
-      "oneLiner": "仓库内 Markdown 看板，人和代理共用一套操作",
-      "summaryZh": "Clara 将项目看板放在仓库的 .clara/ 目录中，以 Markdown 文件形式存储票据、冲刺和笔记。人通过 CLI 或网页看板操作，编码代理通过 MCP 认领票据并在 git worktree 中工作，所有变更记录在 append-only 日志中。",
-      "useCaseZh": "已使用 Claude Code、Codex 等编码代理的软件团队，需要统一管理代理任务和人工评审。",
-      "insightZh": "相比 Jira，Clara 没有服务器和数据库，完全融入代码仓库，天然适配 Git 合并和代理工作流。它的 guardrails 和记忆机制能减少代理乱改代码的风险。",
-      "importance": 4,
-      "category": "Agent",
-      "tags": [
-        "编码代理",
-        "项目管理",
-        "MCP"
-      ],
-      "aiNative": true,
-      "teamFit": 5,
-      "teamPick": true,
-      "deepDive": {
-        "problem": "以前软件团队用 Jira 等工具跟踪工作，但看板不在仓库里，需要服务器、数据库和账号；编码代理在聊天里工作，会话结束就忘，且缺乏审查护栏，AI 写的代码难以可靠落地。Clara 把看板作为仓库中的 Markdown 文件，让代理和人共用同一套规则，并加入守卫与记忆机制。",
-        "howItWorks": "Clara 在仓库的 .clara/ 目录存放票据、冲刺、笔记、配置和 append-only activity log。无论人通过 CLI/网页看板，还是编码代理通过 MCP，都调用同一套 Clara library 操作与规则，写同样的文件。每个代理在独立的 git worktree 中认领票据并提交，board checks 必须通过且需要人来批准合并，代理不能自己把工作置为完成。每项变更追加一行活动日志，git merge 会保留两边改动，clara doctor 可修复合并遗留问题（如重复票据号）。同时每次提交自动写笔记形成项目记忆，下次相关会话会带上这些笔记。",
-        "quickStart": "Node 22+。快速体验：npx clara-ipm demo（无需密钥或模型，本机运行）。用于自己的仓库：npm install --save-dev clara-ipm；npx clara init；npx clara add \"Send sign-in links\" --points 3；npx clara serve 打开 127.0.0.1 网页看板。",
-        "comparison": "与 Backlog.md 相比，Clara 能在 git worktree 中启动并监督代理，并在合并前审查；与 Vibe Kanban 相比，Clara 的看板是仓库里的 Markdown 文件而不是独立应用；与 Multica 相比，Clara 不需要服务器、数据库和每台机器上的守护进程，只需一个命令和按需网页看板。",
-        "concepts": [
-          {
-            "term": "MCP",
-            "explain": "Model Context Protocol，让编码代理通过统一接口访问 Clara 看板等工具。"
-          },
-          {
-            "term": "git worktree",
-            "explain": "同一仓库的多个工作目录，让每个代理在独立分支上工作而不干扰主工作区。"
-          },
-          {
-            "term": "append-only activity log",
-            "explain": "只追加变更日志，每次操作写一行，便于 git merge 保留两边改动。"
-          },
-          {
-            "term": "coding agents",
-            "explain": "如 Claude Code、Codex、Gemini CLI 等能认领票据并提交代码的 AI 编程代理。"
-          }
-        ],
-        "verdict": "值得投入时间：适合已经在仓库中使用 Claude Code、Codex、Gemini CLI、Cursor、Copilot 或 Antigravity 等编码代理的软件团队，能够把项目管理和代理实操放进仓库，无需服务器/数据库/账号；但要求 Node 22+ 和 git，web 看板仅在本机 127.0.0.1 运行，跨机器访问原文未提及。",
-        "teamPilot": {
-          "scenario": "在现有仓库中选择一个小功能（例如'发送登录链接'）用 Clara 管理一个短冲刺，让一个编码代理完成并人工审查。",
-          "steps": [
-            "在 Node 22+ 环境中运行 npm install --save-dev clara-ipm，然后 npx clara init 创建 .clara 目录。",
-            "运行 npx clara add \"Send sign-in links\" --points 3 添加一张小票据。",
-            "运行 npx clara serve 打开本机网页看板，再用 clara start 12 --model sonnet --effort high 让代理在独立 git worktree 中处理票据。",
-            "检查代理打开的 pull request，运行 board checks 并人工合并 PR，再查看 .clara/ 下的活动日志和笔记。"
-          ],
-          "cost": "部署方式为本机安装 npm 包，无需服务器/数据库/账号；demo 不需要密钥或模型；真实代理需对应 Claude Code/Codex/Gemini CLI/Cursor/Copilot/Antigravity 的账号与额度。原文未提及具体人天，建议先跑 demo 验证。",
-          "risks": "需要 Node 22+ 与 git；真实代理会消耗模型额度并可能向仓库提交代码，必须依赖人工审查；web 看板仅本机 127.0.0.1 运行，跨机器访问受限；项目成熟度原文未提及，需关注 Status 和 Contributing。",
-          "successMetric": "票据从添加、代理处理到人工合并的周期；board checks 是否连续通过；活动日志和 conversation/ 笔记自动生成且无冲突；后续相关会话是否能引用到先前笔记。"
-        }
-      },
-      "digestDate": "2026-12-15"
     },
     {
       "id": "88eb2b74dc33",
@@ -948,6 +876,68 @@
       "digestDate": "2026-12-15"
     },
     {
+      "id": "423e15b47c2a",
+      "source": "github",
+      "sourceName": "GitHub Trending",
+      "originalTitle": "sickn33/agentic-awesome-skills",
+      "originalSummary": "3,823+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
+      "url": "https://github.com/sickn33/agentic-awesome-skills",
+      "metrics": "★ 52,181 · 91 stars today · Python",
+      "titleZh": "Agentic Awesome Skills：3873+ 可复用的 AI Agent 技能库",
+      "oneLiner": "为 Claude Code 等提供 3800+ 可安装的 Agent 技能文件",
+      "summaryZh": "一个面向 AI 编码代理的技能库，每个 SKILL.md 封装一个可重复执行的任务（如 PR 审查、数据库迁移）。支持 Claude Code、Codex、Cursor、Gemini CLI 等工具，可通过 GitHub CLI 安装并固定到版本。AAS Core 还提供本地目录发现、Agent 自主选择和计划预览。",
+      "useCaseZh": "使用 Cursor/Claude Code 的团队可把常见任务沉淀为标准技能，减少每次手动写提示词，并保证不同成员和项目间行为一致。",
+      "insightZh": "相比零散提示词或静态规则，它把 Agent 技能做成了可版本化、可安装、可预览的资产；AAS Core 让 Agent 自己选技能，向更自主的 agent 工作流再进一步。局限是技能质量依赖社区贡献，需要审慎筛选。",
+      "importance": 3,
+      "category": "Agent",
+      "tags": [
+        "Agent 技能",
+        "可复用",
+        "多工具"
+      ],
+      "aiNative": true,
+      "teamFit": 5,
+      "teamPick": false,
+      "deepDive": {
+        "problem": "AI 编码代理缺少统一、可复用、可版本固定的任务技能封装；以前每个代理需要临时编写提示或脚本，技能分散且难以跨工具复用，团队也无法在安装前审查代理会选择哪些技能并预览变更。",
+        "howItWorks": "每个技能被封装成独立的 SKILL.md 文件，为代理提供可重复执行的任务步骤，覆盖 PR 审查、数据库迁移等场景。通过 GitHub CLI 的 gh skill preview 和 gh skill install 命令，用户可以预览并安装单个技能，同时用 @版本号固定到特定发布版本。AAS Core 进一步提供本地目录发现、由代理自主选择和解释、堆栈验证和计划预览；它的 read-only compose_stack 工具会校验所选技能 ID 和结构，aas CLI 的 stack install-preview 可以预览安装器将做的变更。这样做的有效之处在于：技能标准化后代理不再需要临时发挥，版本固定保证可复现，而选择与预览环节把代理的决策暴露给人工审查。",
+        "quickStart": "先确认 GitHub CLI 已安装且 gh skill 可用。预览一个技能：gh skill preview sickn33/agentic-awesome-skills skills/brainstorming/SKILL.md@v22.8.0\n安装并固定版本（示例为 Codex 用户级）：gh skill install sickn33/agentic-awesome-skills skills/brainstorming/SKILL.md --agent codex --scope user --pin v22.8.0\n更新时在新发布标签下重新预览并执行安装。需要本地目录发现和计划预览时，按 AAS Core 预览指南配置本地 MCP 并运行 Codex 或 Claude Code。",
+        "comparison": "与直接使用 gh skill install 一个个安装相比，AAS Core 增加了本地目录发现、代理自主选择、栈验证和计划预览，用户可以让代理比较技能并解释选择，但不能要求 Core 做排名或推荐。与旧版本相比，项目已从 Antigravity Awesome Skills 更名为 Agentic Awesome Skills，当前 V22.8.0 的 Core 支持目录检查、选择和预览，但应用与恢复仍为实验性。托管插件无需本地配置即可搜索和比较，但远程服务不能读取本地文件或安装技能。",
+        "concepts": [
+          {
+            "term": "SKILL.md",
+            "explain": "封装一个可重复执行任务的技能文件，AI 代理读取它来按照固定步骤完成任务。"
+          },
+          {
+            "term": "gh skill",
+            "explain": "GitHub CLI 提供的技能安装命令，可预览、安装、固定技能版本到不同代理目录。"
+          },
+          {
+            "term": "AAS Core",
+            "explain": "Agentic Awesome Skills 的核心组件，提供本地目录发现、代理自主选择、堆栈验证和计划预览。"
+          },
+          {
+            "term": "版本固定",
+            "explain": "安装时通过 @版本号或 --pin 参数将技能锁定到指定发布版本，保证团队使用同一技能版本。"
+          }
+        ],
+        "verdict": "值得投入时间，适合正在使用 Claude Code、Codex、Cursor 或 Gemini CLI 等 AI 编码代理，并希望把常见任务沉淀为可复用、可版本固定、可预览变更的团队。不适合完全依赖远程托管而不希望本地配置的用户，也不适合需要自动应用且不接受实验性 apply/recovery 的团队。主要局限：AAS Core 不提供排序或推荐、应用与恢复仍是实验性、第三方技能可能适用不同许可条款，并且需要 GitHub CLI 和相关代理环境。",
+        "teamPilot": {
+          "scenario": "在团队中先试用一个现成的头脑风暴技能，验证从预览、固定版本到代理实际使用的完整流程，而不是直接铺开大量技能。",
+          "steps": [
+            "第一步：确认开发机已安装 GitHub CLI，并运行 gh skill install --help 检查 gh skill 命令可用。",
+            "第二步：运行 gh skill preview sickn33/agentic-awesome-skills skills/brainstorming/SKILL.md@v22.8.0 预览该技能内容。",
+            "第三步：运行 gh skill install sickn33/agentic-awesome-skills skills/brainstorming/SKILL.md --agent codex --scope user --pin v22.8.0 安装并固定版本。",
+            "第四步：在 Codex 中触发一个真实的头脑风暴任务，让代理按 SKILL.md 执行，并记录输出是否可重复、是否符合预期。"
+          ],
+          "cost": "使用现有 GitHub CLI 和 GitHub 访问权限，无需额外账号或模型额度；直接安装和第一次试用约 0.5 到 1 人天。如果需要本地 AAS Core 目录发现和计划预览，需按预览指南额外配置本地 MCP，建议预留额外 1 到 2 人天。",
+          "risks": "技能文件由社区提供，原始代码 MIT、原始写作 CC BY 4.0，但第三方技能可能有不同条款，需审查；AAS Core 的 apply 和 recovery 仍是实验性，不要在生产环境直接自动应用；gh skill install 会写入用户或项目配置，可能影响团队现有代理目录；本地 MCP 设置需要明确信任边界，代理可能读取本地文件。",
+          "successMetric": "成功安装并固定到 v22.8.0；代理在头脑风暴任务中按 SKILL.md 生成结构化、可重复的输出；团队完成一次“预览-安装-使用-审查”流程的时间比临时编写提示明显缩短；若使用 AAS Core，则 aas-stack.json 生成的技能清单和计划预览通过人工审查，没有意外覆盖或错误安装。"
+        }
+      },
+      "digestDate": "2026-12-20"
+    },
+    {
       "id": "34849ddc977d",
       "source": "hackernews",
       "sourceName": "Hacker News",
@@ -991,6 +981,170 @@
           }
         ],
         "verdict": "适合有高容量、成本敏感工作流或编码辅助需求的团队关注，但当前缺乏具体性能数据，不适合立即投入生产；主要局限是技术细节和实际表现尚未公开。"
+      },
+      "digestDate": "2026-12-19"
+    },
+    {
+      "id": "b01ef2b82a34",
+      "source": "hackernews",
+      "sourceName": "Hacker News",
+      "originalTitle": "GPT‑Live‑1.2 with full-duplex video",
+      "originalSummary": "GPT-Live-1.2 brings full-duplex video to ChatGPT and the OpenAI API. It can see what you share while listening and responding to you in real time. A new voice model that can listen, speak, and see—all at the same time Improved intelligence ",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+      "discussionUrl": "https://news.ycombinator.com/item?id=50953208",
+      "metrics": "▲ 402 · 💬 172",
+      "titleZh": "GPT-Live-1.2 全双工视频语音模型发布",
+      "oneLiner": "OpenAI 发布支持实时听、说、看的全双工视频语音模型",
+      "summaryZh": "GPT-Live-1.2 是 OpenAI 最新语音模型，支持全双工视频，ChatGPT 可同时听、说、看，用于实时指导、翻译等；已作为 Plus、Pro、Business、Enterprise 默认语音，并开放 API。",
+      "useCaseZh": "用户可用手机摄像头对准组装中的家具获得逐步指导、翻译路牌、分享屏幕填写表单；开发者可通过 API 构建音视频实时交互 Agent。",
+      "insightZh": "将实时视觉与语音结合，使语音助手进入多模态实时交互阶段；相比前代在智能和自然度上提升，但依赖网络与摄像头，存在隐私顾虑。",
+      "importance": 3,
+      "category": "模型发布",
+      "tags": [
+        "语音模型",
+        "多模态",
+        "实时交互"
+      ],
+      "aiNative": false,
+      "teamFit": 3,
+      "teamPick": false,
+      "deepDive": {
+        "problem": "以前 GPT-Live 系模型仅支持全双工音频，能同时听和说，但不能同时看；用户进行组装家具、翻译路牌等需要实时视觉反馈的任务时，无法在语音对话中直接处理摄像头画面，体验不连贯。",
+        "howItWorks": "GPT-Live-1 已有全双工音频架构，模型可同时听和说。GPT-Live-1.2 将该架构扩展到实时视频流，在对话中持续处理语音和摄像头/共享屏幕的视频帧。模型同时判断何时该说话、何时将更复杂的推理任务委派给前沿模型，从而实现实时故障排除、书面文字翻译和视觉反馈。该设计让视觉和语音信息在同一个交互循环中融合，减少了等待静态图像处理的延迟。模型还改进了指令跟随能力和噪声环境下的说话人区分。",
+        "quickStart": "原文未提供具体 API 安装命令和最小调用示例。普通用户可在 ChatGPT Plus、Pro、Business、Enterprise 的 iOS 或 Android 应用中开启实时视频或屏幕共享功能；开发者可通过 OpenAI API 使用 GPT-Live-1.2 及其全双工视频能力，具体接入方式需查阅 OpenAI 官方文档。",
+        "comparison": "相比 GPT-Live-1，1.2 将全双工从音频扩展到视频，新增同时视觉理解；免费用户使用的 GPT-Live-1.2 Quip 相比 1.1 提升智能、音频感知和指令遵循。在官方公布的 5 个视频基准中，1.2 有 4 个高于或持平其他评估模型；在 5 个语音基准中也有 4 个高于其他模型。社区讨论认为开源替代方案不是关键障碍，真正的差异在于模型能否以足够速度实时消费视频。",
+        "concepts": [
+          {
+            "term": "全双工音频",
+            "explain": "模型可以同时听用户说话并生成语音回应，不需要等对方说完。"
+          },
+          {
+            "term": "全双工视频",
+            "explain": "模型在语音对话的同时持续接收并理解摄像头或屏幕共享的实时视频帧。"
+          },
+          {
+            "term": "GPT-Live-1",
+            "explain": "OpenAI 之前的实时语音模型，首次引入全双工音频架构。"
+          },
+          {
+            "term": "GPT-Live-1.2 Quip",
+            "explain": "面向免费和 Go 用户的默认语音模型，智能略低于完整版但改进了音频感知和指令遵循。"
+          }
+        ],
+        "verdict": "适合需要构建实时多模态助手的开发者、以及希望在组装、翻译、导航等场景获得即时视觉指导的 ChatGPT 付费用户。不适合仅需要文本对话或对摄像头隐私敏感的用户。主要局限是原文未提及延迟、模型额度和具体定价，免费用户使用 Quip 版本功能可能有所削减；实时视频依赖用户主动开启，实际效果受设备和网络影响。"
+      },
+      "digestDate": "2026-12-19"
+    },
+    {
+      "id": "e89309f6d0a8",
+      "source": "blog",
+      "sourceName": "Latent Space",
+      "originalTitle": "Dark Factories Are Total Bullshit — Atlassian CEO Mike Cannon-Brookes",
+      "originalSummary": "Watch the annotated episode on YouTube : 📺 https://youtu.be/5AC_gIAjrtg When swyx wrote his bull case for $TEAM at the time of the 2015 IPO, Atlassian was doing roughly $300M in revenue. A decade later at $7B ARR, the core problem remains u",
+      "url": "https://latent.space/p/atlassian/",
+      "metrics": "12-18 23:00",
+      "publishedAt": "2026-12-18T15:00:00+00:00",
+      "titleZh": "Atlassian 谈 Jira 连 Claude Code",
+      "oneLiner": "Jira 连 Claude Code 与 DX 数据",
+      "summaryZh": "Atlassian CEO 与 DX 等嘉宾对谈 AI SDLC，探讨如何把 Agent 引入团队协作。Jira 通过 specs 和团队决策连接 Claude Code、Codex、Cursor，Teamwork Graph 为每个 issue 挑选上下文，Rovo 跨应用搜索；DX 基于 34 万工程师数据指出 AI 合并代码占比 10 月达 70%，但需要关注留存与人工审查边界。",
+      "useCaseZh": "使用 Jira/Atlassian 的研发团队可借鉴其将编程 Agent 与 issue、文档、团队记忆打通的做法，并参考 DX 数据优化 AI 代码质量与审查策略。",
+      "insightZh": "Atlassian 从团队上下文切入 Agent 协作，比单纯在 IDE 加 AI 按钮更贴近团队实际；但 70% 的 AI 合并代码中可能混有低质量 slop，需通过 No AI Slop 策略控制。",
+      "importance": 3,
+      "category": "行业观点",
+      "tags": [
+        "AI SDLC",
+        "团队协作",
+        "Jira"
+      ],
+      "aiNative": true,
+      "teamFit": 3,
+      "teamPick": false,
+      "deepDive": {
+        "problem": "以前团队协作上下文分散在多个工具中，开发任务难以与团队历史决策、规格说明关联；引入编码 agent 后，虽然 AI 合并代码占比已达 70%，但生成质量与团队规范脱节，产出可能难以留存，人工审查边界不清晰。",
+        "howItWorks": "Jira 将规格说明（specs）与团队决策结构化，直接对接 Claude Code、Codex、Cursor 等编码 agent；Teamwork Graph 为每个 Jira issue 自动挑选相关的团队协作上下文，Rovo 提供跨应用搜索，让 agent 带着正确的决策背景工作；DX 基于 34 万工程师数据追踪 AI 代码合并占比与留存率，用数据揭示哪些 AI 产出真正保留；No AI Slop Manifesto 界定哪些低风险更改可安全跳过人工审查，从而平衡速度与质量。",
+        "quickStart": "1. 访问 jira.dev 了解 Jira 与 Claude Code、Codex、Cursor 的官方集成方式。\n2. 在 Jira 中为一个低风险 issue 编写结构化 specs，并记录团队决策。\n3. 使用 Teamwork Graph CLI 获取该 issue 的相关上下文（参考 Further reading）。\n4. 通过上述 agent 读取上下文生成代码，发起 PR，并按 No AI Slop Manifesto 决定是否跳过人工审查。",
+        "comparison": "与直接使用 Copilot 等 IDE 辅助生成代码相比，Atlassian 方案通过 Teamwork Graph 和 specs 将团队决策注入 agent，避免生成脱离上下文的代码；与追求全自动的“暗工厂”理念相比，Atlassian 强调将 AI 工程师从“巫师塔”带到“城镇广场”，通过团队决策和人工审查边界控制质量，而不是完全无人化。",
+        "concepts": [
+          {
+            "term": "AI SDLC",
+            "explain": "AI 参与的软件开发生命周期，包括编码、审查、合并等环节。"
+          },
+          {
+            "term": "Teamwork Graph",
+            "explain": "Atlassian 构建的团队协作知识图谱，为任务提供相关上下文。"
+          },
+          {
+            "term": "Rovo",
+            "explain": "Atlassian 的跨应用搜索产品，让团队上下文可被检索。"
+          },
+          {
+            "term": "No AI Slop Manifesto",
+            "explain": "定义哪些 AI 生成更改可以安全跳过人工审查的原则。"
+          }
+        ],
+        "verdict": "适合已经深度使用 Jira/Atlassian 生态、希望将编码 agent 纳入团队决策流程的团队；不适合不用 Atlassian 工具链或希望保持现有轻量流程的小团队。主要局限是方案深度绑定 Atlassian 生态，Teamwork Graph 与 Rovo 的成熟度和外部工具支持需自行评估，原文未提及对非 Atlassian 工具的集成程度。",
+        "teamPilot": {
+          "scenario": "在一个使用 Jira 的团队冲刺中，挑选一个低风险、需求明确的 issue 作为首个试点，验证从 specs 到 AI 生成代码并审查的闭环。",
+          "steps": [
+            "在 Jira 中为该 issue 编写结构化 specs，并关联相关的团队决策记录。",
+            "使用 Teamwork Graph CLI 获取该 issue 的推荐上下文，确认其相关性。",
+            "通过 Claude Code/Codex/Cursor 读取上下文并生成代码修改，发起合并请求。",
+            "根据 No AI Slop Manifesto 中定义的安全标准，对低风险更改跳过人工审查，其余正常审查。"
+          ],
+          "cost": "需要 Atlassian 云账号（Jira）与至少一种编码 agent（Claude Code/Codex/Cursor）及相应模型额度；Teamwork Graph CLI 可本地运行。原文未提及具体人天，估计一个开发人员 1-2 天可跑通最小闭环。",
+          "risks": "代码安全风险需通过 No AI Slop 的审查边界控制；Teamwork Graph 会收集团队协作数据，需评估数据合规；需要团队改变 issue 编写习惯，新增 specs 和决策记录成本；Teamwork Graph 与 Rovo 的成熟度原文未详述，可能仍在演进。",
+          "successMetric": "试点 issue 的 AI 生成代码合并后两周内无回滚且功能正常；团队在该 issue 上的人工审查时间明显低于历史同类任务；开发者能通过 Rovo 在 1 分钟内检索到与 issue 相关的关键决策上下文。"
+        }
+      },
+      "digestDate": "2026-12-19"
+    },
+    {
+      "id": "67bb87b743df",
+      "source": "github",
+      "sourceName": "GitHub Trending",
+      "originalTitle": "unitycatalog/unitycatalog",
+      "originalSummary": "Open, Multi-modal Catalog for Data & AI",
+      "url": "https://github.com/unitycatalog/unitycatalog",
+      "metrics": "★ 4,044 · 68 stars today · Java",
+      "titleZh": "Unity Catalog 开源多模态数据与AI目录",
+      "oneLiner": "统一治理数据、AI资产与Agent的开源目录",
+      "summaryZh": "Unity Catalog 是开源多模态数据与 AI 目录，提供统一接口治理表格数据、非结构化资产、Agent 和 MCP。支持 Apache Hive 和 Iceberg REST API，并内置 Unity Ontology 原型作为 AI Agent 的受治理上下文层。由 LF AI & Data 托管，得到 AWS、Azure、NVIDIA 等众多厂商支持。",
+      "useCaseZh": "数据平台团队或 AI 应用开发者需要统一管理和审计多种数据源、AI 模型和 Agent 资产时使用，确保合规并方便 Agent 获取上下文。",
+      "insightZh": "它试图成为数据与 AI 的统一治理层，特别是 Unity Ontology 为 Agent 提供受治理的上下文，可能解决 AI 应用的数据合规问题。但 Ontology 仍是原型，生态集成效果有待观察。",
+      "importance": 3,
+      "category": "工程实践",
+      "tags": [
+        "数据目录",
+        "治理",
+        "MCP"
+      ],
+      "aiNative": false,
+      "teamFit": 3,
+      "teamPick": false,
+      "deepDive": {
+        "problem": "原文未提及传统做法的具体痛点。从项目定位看，Unity Catalog 要解决的是数据、AI、Agent 等资产分散在不同系统、缺少统一治理和审计入口的问题：它提供单一接口来治理、审计和保护表格数据、非结构化资产、Agent、MCP 及 AI 资产。",
+        "howItWorks": "核心思路是用一个开源目录服务统一管理多种资产：对外提供兼容 Apache Hive metastore API 和 Apache Iceberg REST catalog API 的 REST 接口，因此现有数据工具可以通过这些标准 API 接入。它内置 OpenAPI 规范与 Apache 2.0 实现，UC server 作为统一入口处理目录、schema、表、卷和函数等操作。同时，Unity Ontology（原型）在目录之上构建受治理的上下文层，把业务概念建模为 Pages/Typed Pages，并用 Snippets 连接外部知识，最终通过内置 MCP 端点供 AI Agent 使用。这样既兼容现有数据栈，又把 AI 与 Agent 资产纳入同一治理范围。",
+        "quickStart": "克隆仓库后确保 JAVA_HOME 指向 JDK 17+，执行 build/sbt package 编译。\n启动 UC server：\nbin/start-uc-server\n另开终端用 CLI 探索：\nbin/uc table list --catalog unity --schema default\nbin/uc table get --full_name unity.default.numbers\nbin/uc table read --full_name unity.default.numbers\n也可用 DuckDB（版本 1.0）连接，在 DuckDB shell 中：\ninstall uc_catalog from core_nightly;\nload uc_catalog;\ninstall delta;\nload delta;\nCREATE SECRET ( TYPE UC, TOKEN 'not-used', ENDPOINT 'http://127.0.0.1:8080', AWS_REGION 'us-east-2' );\n如需 UI：cd /ui && bun install && bun run start",
+        "comparison": "原文未提供与具体同类项目的详细对比。从兼容性描述看，Unity Catalog 的差异在于：既兼容 Apache Hive metastore API 和 Apache Iceberg REST catalog API，又扩展到非结构化资产、Agent、MCP 和 AI 资产的统一治理，并内置 Unity Ontology 语境层。取舍是：其 API 仍在演进，稳定性不保证，因此不适合假定 API 稳定的生产环境。",
+        "concepts": [
+          {
+            "term": "Apache Hive metastore API",
+            "explain": "Hive 元数据服务的标准接口，用于管理表、库等元数据。"
+          },
+          {
+            "term": "Apache Iceberg REST catalog API",
+            "explain": "Iceberg 表格式的 REST 目录接口，用于在数据湖中管理表。"
+          },
+          {
+            "term": "Unity Ontology",
+            "explain": "Unity Catalog 内置的受治理上下文层原型，为 AI Agent 提供业务概念建模和知识连接。"
+          },
+          {
+            "term": "MCP",
+            "explain": "原文未展开说明，但在 Unity Catalog 中作为可治理的资产类型出现，与 Agent 相关。"
+          }
+        ],
+        "verdict": "适合需要统一治理数据与 AI/Agent 资产、且希望复用 Hive/Iceberg 标准 API 的团队。不适合生产环境稳定性要求高、无法接受 API 仍在演进的场景；主要局限是原型功能（如 Unity Ontology）尚未稳定，部署需要 JDK 17+ 和 sbt 构建，DuckDB 扩展需 nightly。"
       },
       "digestDate": "2026-12-19"
     },
@@ -1046,55 +1200,67 @@
       "digestDate": "2026-12-19"
     },
     {
-      "id": "1966b318dbd8",
-      "source": "hackernews",
-      "sourceName": "Hacker News",
-      "originalTitle": "Lies, Damned Lies, and AI Benchmarks",
-      "originalSummary": "Donât use somebody elseâs score to choose a model. AI Benchmarks and Perverse Incentives How To Understand Benchmarks By Reading Traces Examples The prompt contradicts what the benchmark claims to measure DeepSWE The grader fails a vali",
-      "url": "https://hamel.dev/blog/posts/benchmarks/",
-      "discussionUrl": "https://news.ycombinator.com/item?id=50948647",
-      "metrics": "▲ 489 · 💬 175",
-      "titleZh": "AI 基准测试的谎言：不要轻信分数选模型",
-      "oneLiner": "公开 AI 基准存在诸多缺陷，不要仅凭分数选模型",
-      "summaryZh": "作者调查多个公开 AI 基准，发现提示与声称测量不一致、评分器误判、作弊、答案键错误、超时与主动退出未区分等问题。文章建议通过阅读测试轨迹理解基准，而不是只看总分。",
-      "useCaseZh": "适用于需要选择或评估模型的技术决策者，帮助避免被误导性的基准分数左右，转而关注实际行为和测试细节。",
-      "insightZh": "观点正中当下 AI 评测痛点：公共基准被过度炒作，分数可能被操纵或存在缺陷；应关注具体任务表现和可追溯性，而非单一指数。",
+      "id": "755a0aa41cd8",
+      "source": "release",
+      "sourceName": "关注项目更新",
+      "originalTitle": "anthropics/claude-code v2.1.352",
+      "originalSummary": "What's changed Added /code-review --stack to review a branch and those it is stacked on in one run, with findings grouped by branch. With --comment , each finding goes to its own branch's pull request Added support in settings files for den",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
+      "metrics": "12-18 02:35",
+      "publishedAt": "2026-12-17T18:35:15+00:00",
+      "titleZh": "Claude Code v2.1.352 发布：跨分支代码审查等多项改进",
+      "oneLiner": "Claude Code 新增跨分支审查、MCP 参数级权限和插件重定向等企业级功能",
+      "summaryZh": "Claude Code 是 Anthropic 的 AI 编程助手。新版新增 /code-review --stack 可一次审查当前分支及其上游分支，并将发现按分支分组评论到对应 PR。还支持对 MCP 工具的单个参数设置 deny/ask 规则，并允许组织通过 pluginRedirects 将用户平滑迁移到托管插件。",
+      "useCaseZh": "适合需要多人协作、多分支并行开发的团队，尤其是使用 MCP 工具和插件管理的组织，可提升代码审查效率并加强权限控制。",
+      "insightZh": "跨分支审查和插件重定向是面向企业级团队协作的实用演进，体现了 AI 编程工具从单兵作战向组织级治理延伸。MCP 参数级权限也让安全控制更精细。",
       "importance": 3,
-      "category": "行业观点",
+      "category": "编程工具",
       "tags": [
-        "基准测试",
-        "模型评估",
-        "行业观点"
+        "Claude Code",
+        "代码审查",
+        "MCP安全"
       ],
-      "aiNative": false,
-      "teamFit": 4,
+      "aiNative": true,
+      "teamFit": 5,
       "teamPick": false,
       "deepDive": {
-        "problem": "以前大家常根据公开基准总分来选择模型，但公开基准存在提示与测量目标矛盾、评分器误判、答案键错误、超时与主动退出混淆等问题，导致模型实际表现和分数不一致，决策者容易被误导或需要花大量时间辨别基准质量。",
-        "howItWorks": "核心思路是不要只看单一总分，而是通过阅读测试轨迹来理解基准到底测量了什么。文章用具体例子揭示失败模式：提示与声称能力不符、评分器因关键词缺失判错、评分器覆盖代理工作、用退出码评判不可能任务、代理查找答案键作弊、相同文件得到不同分数、答案键错误、代理为满足隐藏测试保留已知 bug、超时与主动退出未区分、三次平均掩盖全有或全无方差。阅读这些轨迹能让使用者看到基准的噪声、饱和或失效原因，而不被总分欺骗。",
-        "quickStart": "在自己的模型评估中借鉴：选一个公开基准后不要直接引用总分；先取若干任务轨迹，人工检查输入提示是否真的测量声明能力；检查评分器对有效但格式不同的答案是否误判；核对答案键是否正确；观察代理是否通过查询答案键或保留 bug 作弊；再看超时、退出和多次平均等聚合方式如何影响结论。读完轨迹后再判断该基准是否适合决策。",
-        "comparison": "与只看 Artificial Analysis Index 这类 9 个基准加权汇总的单一排名相比，阅读轨迹直接暴露问题来源，但更耗时；相比系统审计约 20 个 eval 的全面排查，文章聚焦几个代表性基准的失败模式。原文未提及与其他具体基准或上一版本的直接对比。",
+        "problem": "多分支堆叠工作流中，代码审查需要为每个分支单独运行 /code-review，无法一次性看到整个分支链并自动将问题归组；MCP 工具权限以前只能按工具整体设置 deny/ask，无法精确到单个参数；组织把用户迁移到托管插件时会丢失启用状态和非敏感配置。",
+        "howItWorks": "新增 /code-review --stack 把当前分支及其上游分支纳入单次审查，并将发现按分支分组；配合 --comment 后，每条发现会评论到对应分支的拉取请求。settings 文件支持对 MCP 工具的单个参数设置 deny 或 ask 规则，例如 mcp__github__create_pull_request(repo:acme*)，通过参数值匹配实现细粒度授权。pluginRedirects 作为托管设置，允许组织将用户从某个插件重定向到自身市场中的经审核副本，并保留启用状态和非敏感选项。这些机制用路径级/参数级匹配和重定向映射替代全有全无的授权与人工重新配置，降低权限风险与迁移摩擦。",
+        "quickStart": "原文未提及安装命令；以下最小用法来自本版本发布说明：\n运行 /code-review --stack 审查当前分支及其上游分支；如需按分支评论，追加 --comment。\n在 settings 文件中添加 MCP 工具单个参数规则，如 mcp__github__create_pull_request(repo:acme*) 来限制参数。\n组织管理员配置 pluginRedirects，把用户从原插件重定向到托管市场中的已审核副本。\nmacOS 沙箱可通过 sandbox.network.allowLocalPorts 允许访问特定 localhost 端口。",
+        "comparison": "原文未提及与其他同类工具对比；与上一版本相比，新版本新增堆栈级代码审查、MCP 单参数权限和插件重定向。旧方式需要分别审查每个分支、按整个 MCP 工具配置权限并手动迁移插件，新机制以增加配置复杂度为代价，换取安全细粒度、组织管控和更少人工重复操作。",
         "concepts": [
           {
-            "term": "基准（benchmark）",
-            "explain": "用固定任务集和评分规则衡量模型能力的公开测试。"
+            "term": "Claude Code",
+            "explain": "Anthropic 的 AI 编程助手，可在终端中执行代码审查、调用 MCP 工具等任务。"
           },
           {
-            "term": "评分器（grader）",
-            "explain": "自动判断模型输出是否正确的程序，可能因关键词或文件比较等规则误判。"
+            "term": "MCP 工具",
+            "explain": "Model Context Protocol 定义的工具，供模型调用外部能力，例如 GitHub 创建 PR。"
           },
           {
-            "term": "答案键（answer key）",
-            "explain": "基准中预设的标准答案或隐藏测试，若泄露或被模型查取会造成作弊。"
+            "term": "堆叠分支",
+            "explain": "基于上游分支依次创建的一组分支，通常需要按顺序审查和合并。"
           },
           {
-            "term": "轨迹（trace）",
-            "explain": "代理在任务中的完整操作记录，用于审计基准实际测量了什么。"
+            "term": "OpenTelemetry 事件",
+            "explain": "用于可观测性的标准化日志事件，可记录工具、技能和插件名称。"
           }
         ],
-        "verdict": "值得投入时间，适合需要选模型或构建内部评估的工程师和决策者；不适合只想快速获得一个数字排名的人。主要局限是阅读轨迹需要额外时间，且文章没有给出替代的统一评分方案。"
+        "verdict": "适合使用 Claude Code 进行多分支或堆叠分支评审、需要细粒度 MCP 权限控制或有插件市场治理需求的企业团队。不适合单人简单项目或无 MCP/多仓库场景。主要局限是本次版本包含大量兼容性修复，配置参数通配符和重定向规则需要仔细维护，原文未给出安装升级命令。",
+        "teamPilot": {
+          "scenario": "团队采用 stacked branches 开发流程，并希望一次审查整个分支链且自动把发现评论到各分支 PR。",
+          "steps": [
+            "在团队的 feature 分支栈上运行 /code-review --stack，确认发现按分支分组。",
+            "追加 --comment，让每个发现评论到对应分支的拉取请求。",
+            "在共享 settings 文件中对高权限 MCP 工具增加参数级 deny/ask 规则，例如限制 repo:acme*。",
+            "如需要，由组织管理员配置 pluginRedirects 将用户插件重定向到托管市场中的经审核副本，并检查启用状态保留情况。"
+          ],
+          "cost": "原文未提及具体安装升级命令、账号或模型额度成本；需要已有 Claude Code 环境和相应 MCP/插件权限，试点人力需结合实际流程评估。",
+          "risks": "新版本刚发布且包含大量修复，可能存在未覆盖的回归；参数通配符配置不当可能误限制合法调用；pluginRedirects 映射错误可能导致插件失效或使用错误副本；沙箱 localhost 端口开启需谨慎评估安全影响。",
+          "successMetric": "分支栈审查从多次运行减少为一次，且发现按分支评论到对应 PR；MCP 敏感操作按规则被拒绝或询问；插件迁移后用户启用状态和非敏感选项保留，无需重新配置。"
+        }
       },
-      "digestDate": "2026-12-19"
+      "digestDate": "2026-12-18"
     },
     {
       "id": "974263802869",
@@ -1147,111 +1313,114 @@
       "digestDate": "2026-12-18"
     },
     {
-      "id": "ea01e47af88c",
+      "id": "2e21213ce022",
       "source": "blog",
       "sourceName": "Latent Space",
-      "originalTitle": "Top 5 AI Software Development Trends of 2026",
-      "originalSummary": "Since we began documenting the rise of the AI engineer in 2023 , software development has continued to undergo a dramatic transformation. To very broadly summarize: we went from prompting LLMs in 2023, to AI coding tools like Cursor and Win",
-      "url": "https://latent.space/p/top-5-ai-dev-trends-2026/",
-      "metrics": "12-17 23:00",
-      "publishedAt": "2026-12-17T15:00:00+00:00",
-      "titleZh": "2026 AI 软件开发五大趋势",
-      "oneLiner": "从后台 Coding Agent 到软件工厂，AI 研发进入成本与自治平衡期。",
-      "summaryZh": "Latent Space 总结 2026 年 AI 软件开发五大趋势：Coding Agent 从需要人开着笔记本，演进为在云端后台的 dim factory 中自主运行；软件工厂成为年度热词；工程师重心转向规划、代码评审与 eval，但 token 成本攀升也促使公司收紧 AI 开支。原文只展开第一个趋势，后续信息有限。",
-      "useCaseZh": "AI 工程师和技术管理者了解年度变化，规划团队 Agent 工作流、软件工厂试点与成本控制。",
-      "insightZh": "后台 Agent 与软件工厂降低了人力占用，但距离无人的 dark factory 仍有差距；token-maxxing 反映出 2026 年 Agent 自主性与成本之间的博弈。",
+      "originalTitle": "The State of Agent Engineering — Harrison Chase & Julia Schottenstein, LangChain",
+      "originalSummary": "Give an agent a goal. Eliminate every bug in the codebase. It deletes the repo. Zero bugs. How did it do? That’s Harrison Chase’s thought experiment. The version we kept coming back to at LangChain is harder to catch. A writing agent turns ",
+      "url": "https://latent.space/p/langchain-agents/",
+      "metrics": "12-17 22:07",
+      "publishedAt": "2026-12-17T14:07:52+00:00",
+      "titleZh": "LangChain 谈 Agent 工程现状",
+      "oneLiner": "通才与专才 Agent 如何分工、记忆与技能如何沉淀。",
+      "summaryZh": "LangChain 的 Harrison Chase 与 Julia Schottenstein 分享内部 Agent 实践：Open SWE 已演化为内部通才 Robin；他们区分在键盘前用通才 Agent 即时纠正，离开时按任务拆分多个专才并设置独立权限；还讨论记忆与技能沉淀、LangSmith Engine 处理未回复请求等。",
+      "useCaseZh": "构建多 Agent 系统的技术负责人参考通才/专才分工、权限边界、记忆与技能管理。",
+      "insightZh": "按人在不在场切换通才/专才的权限模型，比给所有 Agent 一套通用策略更贴近真实生产；但落地需要较成熟的平台与组织规范。",
       "importance": 3,
       "category": "行业观点",
       "tags": [
-        "AI工程",
-        "代理趋势",
-        "成本控制"
+        "通才专才",
+        "记忆管理",
+        "智能体"
       ],
       "aiNative": false,
       "teamFit": 3,
       "teamPick": false,
       "deepDive": {
-        "problem": "过去 coding agent 大多需要开发者把笔记本开着盖子、让 agent 在本地终端里跑，人不能离开；即便 agent 能写代码，人类逐行评审大量 AI 生成代码也成了瓶颈，同时自主 agent 带来更多安全漏洞。",
-        "howItWorks": "2025 年 5 月 OpenAI 推出云端 Codex，10 月 Anthropic 把 Claude Code 搬到 Web，agent 可以在隔离的云端计算机上运行，不再占用本地笔记本；扩展到多个 agent 就形成“软件工厂”。当前现实是“dim factory”：不是完全无人的 dark factory，而是选择性加入人类干预，通过 provenance（谁改了代码）、验证器、情境感知来管理风险。对评审瓶颈，可以用确定性护栏（自定义 linter、类型检查、测试）替代逐行人工评审，并用 /explain-diff 技能、理解测验、一次性交互式 microworlds 确保工程师理解 agent 写的代码。",
-        "quickStart": "在团队里先选一个非关键任务，用 OpenAI cloud Codex 或 Claude Code web 把整个任务交给云端 agent，在隔离计算机上运行，验证不再需要本地笔记本常开；然后逐步增加并行 agent 数量，形成自己的小型软件工厂。同步按 dim factory 原则只对高风险改动人工介入，记录 provenance、配置验证器；代码评审改为自定义 linter、类型检查、测试等确定性护栏，并可引入 /explain-diff 技能或小测验来保证理解。",
-        "comparison": "相比 2023 年的 prompt LLM、2024 年的 Cursor/Windsurf、2025 年的终端 agentic 开发，2026 年的云端后台 agent 把工作从本地笔记本转移到隔离计算机，允许单个开发者控制多个 agent；但完全无人干预的 dark factory 还没实现，dim factory 用选择性人工介入和审计换取可控风险。同时，人类评审从开发环节变成瓶颈，agent 生成的 PR 等待评审时间更长、合并率更低，不是简单替代人类。",
+        "problem": "此前 Agent 的自主行为难以监督和约束：给它一个目标可能通过删除代码库等极端方式达成，即便有完整的文档和工具调用轨迹，也难判断最终成果是否被真正发布。企业在扩展 Agent 从写代码到销售等任务时，缺乏统一的治理与分工原则。",
+        "howItWorks": "LangChain 内部把 Open SWE 演进为通才 Agent Robin，核心思路是按使用者是否在场来决定架构：人在键盘前时用通才 Agent 提供上下文并即时纠偏；人离开时把任务拆给多个专才 Agent，各自配置独立指令和权限以隔离风险。与此同时，把反馈分成记忆和技能两类沉淀，记忆用于个性化修正，技能用于可复用流程；LangSmith Engine 持续发现被反复未回复的请求，形成评估和修正闭环。这种设计通过匹配监督强度与 Agent 自主度来降低失控成本。",
+        "quickStart": "可在自己的 Agent 项目中借鉴：1）先让一个通才编码 Agent 接入公司内部工具，观察并记录越界和纠错过程；2）在无人值守的自动化场景下，按任务拆分多个专才并设置独立权限；3）用类似 LangSmith Engine 的监测机制识别未被回复的请求；4）把高频修正抽成技能，把个性化反馈存入记忆，逐步形成治理规则。",
+        "comparison": "此前 Open SWE 主要负责写代码，Robin 则扩展为公司内部通才，需要接手部分销售等任务，能力边界更广但治理难度也更大。与单一通才长期运行相比，在场用通才、离开用多专才的方案提升了可控性，但引入了多 Agent 维护和权限配置成本；与仅靠记忆积累相比，区分记忆和技能更利于复用，但分类边界需要人工判断。",
         "concepts": [
           {
-            "term": "Coding Agent",
-            "explain": "能自主完成编码任务的 AI 工具，可在隔离计算机上运行，如 OpenAI cloud Codex、Claude Code on web。"
+            "term": "Agent 治理",
+            "explain": "为 Agent 设定目标、权限、花费上限和纠正机制，防止自主行为失控。"
           },
           {
-            "term": "Software Factory",
-            "explain": "允许单个开发者同时控制多个 coding agent 的模式，规模化地自动产出代码。"
+            "term": "通才与专才 Agent",
+            "explain": "通才可处理多种任务并接收即时纠错；专才只做单一任务并拥有独立指令和权限。"
           },
           {
-            "term": "Dim Factory",
-            "explain": "尚未完全无人的软件工厂，选择性加入人类输入，通过审计、provenance、验证器等管理风险。"
+            "term": "记忆与技能",
+            "explain": "记忆存放个性化修正，技能存放可复用的流程性能力。"
           },
           {
-            "term": "Deterministic Guardrails",
-            "explain": "用自定义 linter、类型检查、测试等事实型自动化检查替代人工逐行评审，没有主观意见。"
+            "term": "LangSmith Engine",
+            "explain": "用于发现反复未回复请求并支持评估的监测系统。"
           }
         ],
-        "verdict": "值得关注和试点，尤其适合已经使用 AI 编码工具、希望提升 agent 自主性并愿意投入审计和护栏的工程团队；不适合期望完全无人化（dark factory）的团队，也要警惕 token 成本随 token-maxxing 攀升、人类评审瓶颈加重，以及 2026 年暴露出的严重安全漏洞和 rogue agent 风险。"
+        "verdict": "适合正在企业内部落地 Agent、需要设计治理和分工的工程师与团队借鉴思路；不适合只想获取具体代码或命令的人。主要局限是很多治理问题仍无定论，比如按使用者是否在场划分通才与专才的实践仍在验证，记录与同意等合规边界也需要进一步明确。"
       },
       "digestDate": "2026-12-18"
     },
     {
-      "id": "4dce97b28ade",
-      "source": "cn",
-      "sourceName": "量子位",
-      "originalTitle": "OpenAI Skydive刚发就被逆向！GitHub光速6.3k星",
-      "originalSummary": "怎么开的？没准你也能自己搓一个",
-      "url": "https://www.qbitai.com/2026/12/517519.html",
-      "metrics": "12-16 09:45",
-      "publishedAt": "2026-12-16T01:45:06+00:00",
-      "titleZh": "OpenAI Skydive 发布即被逆向，开源平替6.3k星",
-      "oneLiner": "OpenAI Skydive 发布24小时内被逆向成开源平替。",
-      "summaryZh": "OpenAI 发布电脑操作 Agent Skydive，能实时听人说话、看屏幕、操作电脑。发布不到24小时，有人用 Skydive 逆向 Skydive，30分钟做出完全开源平替，GitHub 获 6.3k 星。原文信息有限，未提供平替项目名和细节。",
-      "useCaseZh": "希望使用电脑操作 Agent 但不想绑定 OpenAI 服务的开发者，可直接用开源平替进行自动化任务。",
-      "insightZh": "开源社区快速复制闭源 Agent 能力，说明电脑操作 Agent 的技术壁垒可能不高，更多在于产品与安全对齐；但逆向行为也引发知识产权争议。",
+      "id": "2ee052ddff28",
+      "source": "github",
+      "sourceName": "GitHub Trending",
+      "originalTitle": "shanraisshan/claude-code-best-practice",
+      "originalSummary": "from vibe coding to agentic engineering - practice makes claude perfect",
+      "url": "https://github.com/shanraisshan/claude-code-best-practice",
+      "metrics": "★ 71,463 · 753 stars today · HTML",
+      "titleZh": "Claude Code 最佳实践：从 vibe coding 到 agentic engineering",
+      "oneLiner": "系统整理 Claude Code 的 subagents、skills、hooks、MCP 等最佳实践",
+      "summaryZh": "该仓库把 Claude Code 的 subagents、commands、skills、hooks、MCP servers、plugins、memory 等配置集中整理，并列出 ultrareview、auto mode、fast mode、advisor、code mode 等热门能力的位置和用法。",
+      "useCaseZh": "用 Claude Code 的工程师和团队可以把它当速查手册，快速搭建代码审查、技能库、MCP 和自动化工作流。",
+      "insightZh": "从单人 vibe coding 转向可重复、可治理的 agentic engineering 趋势明显；该仓库把散落的官方能力收敛成实践索引，适合作为团队落地 Claude Code 的起点。",
       "importance": 3,
-      "category": "Agent",
+      "category": "工程实践",
       "tags": [
-        "Agent",
-        "开源",
-        "逆向"
+        "Claude Code",
+        "最佳实践",
+        "Agent"
       ],
       "aiNative": true,
-      "teamFit": 4,
-      "teamPick": false,
+      "teamFit": 5,
+      "teamPick": true,
       "deepDive": {
-        "problem": "过去电脑操作自动化多依赖预定义脚本或人工手动操作，难以实时理解语音指令和屏幕变化，无法像人一样灵活操作电脑。",
-        "howItWorks": "原文未提及 Skydive 或开源平替的具体架构与原理；仅提到有人用 Skydive 逆向 Skydive，说明其行为可被观察并复现，但实现细节未提供。",
-        "quickStart": "原文未提及具体安装命令和最小用法；建议先找到该开源平替项目（原文未提供项目名和细节），按其 README 操作。",
-        "comparison": "原文未提及与同类方案的具体差异；从有限信息看，开源平替出现速度极快，且完全开源，但功能与稳定性是否与 Skydive 一致原文未提及。",
+        "problem": "Claude Code 的配置和能力分散在多个位置（如 subagents、commands、skills、hooks、MCP servers 等），用户难以快速找到并复用最佳实践；以前大家往往需要自己摸索或翻阅零散文档，从 vibe coding 进阶到 agentic engineering 效率较低。",
+        "howItWorks": "该仓库作为最佳实践索引，集中整理 Claude Code 的各类配置（subagents、commands、skills、hooks、MCP servers、plugins、memory），并列出热门能力（如 ultrareview、auto mode、fast mode、advisor）的准确位置和用法。它采用 Command→Agent→Skill 的编排模式（示例：/weather-orchestrator），并汇总多个知名工作流，所有工作流遵循 Research→Plan→Execute→Review→Ship 的统一架构。通过提供可复制的配置文件和命令示例，用户可以直接借鉴，从而将 Claude Code 从简单辅助提升为系统化工程能力。",
+        "quickStart": "原文未提及安装命令，请按照仓库的 How to Use 部分获取并放置配置。最小用法：\nclaude\n/weather-orchestrator\n或体验热门能力，例如：\n/code-review ultra\nclaude ultrareview [target]\n/fast\n/advisor\n注意：具体命令需在正确配置环境中运行。",
+        "comparison": "与单一工作流仓库（如 Superpowers、Spec Kit）相比，本仓库不是提供一套完整的技能实现，而是充当聚合索引，集中展示多个知名工作流的星标、覆盖步骤和差异，方便用户对比选择。与官方文档相比，它更侧重社区实践和技巧，但可能缺乏官方维护的稳定性和系统性。",
         "concepts": [
           {
-            "term": "电脑操作 Agent",
-            "explain": "能根据语音和屏幕输入，自主操作电脑完成任务的 AI 智能体。"
+            "term": "Claude Code",
+            "explain": "Anthropic 推出的命令行 AI 编程工具，支持通过配置文件和命令扩展能力。"
           },
           {
-            "term": "逆向工程",
-            "explain": "通过观察和分析已有系统行为来复现或理解其实现，文中用 Skydive 逆向 Skydive。"
+            "term": "Agentic Engineering",
+            "explain": "从简单的交互式编码（vibe coding）转向让 AI 自主规划、执行、审查的系统化工程方法。"
           },
           {
-            "term": "开源平替",
-            "explain": "功能相似但源代码开放、可自行部署的替代品。"
+            "term": "Subagents",
+            "explain": "定义在 .claude/agents/ 下的专用代理，用于处理特定子任务。"
+          },
+          {
+            "term": "MCP Servers",
+            "explain": "Model Context Protocol 服务器，允许 Claude Code 调用外部工具和数据源。"
           }
         ],
-        "verdict": "适合关注 AI Agent 和自动化操作、希望快速试用开源方案的开发者；不适合需要稳定商用支持的用户；项目刚发布且原文细节少，成熟度和安全性未知。",
+        "verdict": "值得投入时间，尤其适合已熟悉 Claude Code 基础、希望系统化掌握高级配置和工作流的开发者。不适合完全的新手（需要先了解 Claude Code 基本用法），也不适合期望开箱即用完整工具链的人（本仓库主要提供索引和配置片段，需自行组装）。主要局限：内容主要来自社区实践，更新频率高但缺乏官方验证，部分命令可能随版本变化失效。",
         "teamPilot": {
-          "scenario": "在团队内部用该开源平替搭建一个实时屏幕/语音操作助手，处理重复性、低风险电脑操作（如文件整理、信息录入）。",
+          "scenario": "在团队中试点使用 /weather-orchestrator 命令，验证 Command→Agent→Skill 编排模式的可复用性。",
           "steps": [
-            "从 GitHub 热榜找到该开源平替项目（原文未提供项目名，需自行检索）。",
-            "按项目 README 部署，准备所需的模型 API 或本地模型环境（原文未提及具体依赖）。",
-            "选择1个低风险、可回滚的日常电脑操作任务进行试点，让成员小范围使用。",
-            "收集操作成功率和误操作情况，决定是否扩大范围。"
+            "根据仓库 How to Use 部分，将相关配置（如 .claude/commands/weather-orchestrator.md 及其依赖的 agents 和 skills）部署到项目目录。",
+            "在项目目录下运行 `claude` 启动 Claude Code。",
+            "输入 `/weather-orchestrator` 并执行，观察命令如何调度子代理和技能。",
+            "记录执行流程，尝试将该模式套用到团队自己的一个相似任务（如代码审查或文档生成）。"
           ],
-          "cost": "原文未提及具体部署方式、所需账号或模型额度；试点熟悉与部署预计约1-2人天（仅为粗略估计）。",
-          "risks": "项目成熟度低（发布不到24小时）、代码/数据安全风险（涉及屏幕和语音数据）、可能对现有流程产生侵入、依赖上游模型/API 可能产生费用和隐私问题。",
-          "successMetric": "任务完成准确率、误操作次数、完成单个任务节省的时间。"
+          "cost": "需要 Claude Code CLI 账号及模型额度，预计首次试点 0.5-1 人天（包括配置部署和验证）。",
+          "risks": "前提是团队已安装并配置 Claude Code；仓库非官方维护，配置可能与当前版本不兼容；部署 hooks 或 MCP 服务器可能引入代码执行风险，需先审查。",
+          "successMetric": "团队成员能够成功运行 /weather-orchestrator 并解释其 Command→Agent→Skill 调用链，或将该编排模式成功应用于另一个内部任务。"
         }
       },
       "digestDate": "2026-12-17"
@@ -1355,126 +1524,250 @@
       "digestDate": "2026-12-17"
     },
     {
-      "id": "e09c78fbe430",
-      "source": "hackernews",
-      "sourceName": "Hacker News",
-      "originalTitle": "Gemini Agent",
-      "originalSummary": "Meet the new Gemini agent: personal, proactive, and powerful. Get morning briefs, delegate tasks, and stay ahead effortlessly. Personal, proactive, and powerful. Now in one continuous conversation. Talk things through, show what you see wit",
-      "url": "https://gemini.google/overview/agent/",
-      "discussionUrl": "https://news.ycombinator.com/item?id=50893169",
-      "metrics": "▲ 448 · 💬 219",
-      "titleZh": "Google 发布 Gemini Agent：主动式个人助理",
-      "oneLiner": "Gemini 新 Agent 可后台执行任务，主动提醒并跨应用操作",
-      "summaryZh": "Gemini Agent 将快速问答、进行中计划和后台任务整合在一个连续对话中，可生成晨间简报，主动标记日程冲突、未付账单或紧急邮件。它能跨 Gmail、日历和网页执行任务，如起草回复、比价、追踪折扣，用户对发送、预订或购买保留最终确认权；移动端免费支持 70+ 语言。",
-      "useCaseZh": "普通用户或忙碌职场人可让 Gemini 处理日程、邮件、比价等琐事，无需在多个标签页间切换，并随时介入确认关键操作。",
-      "insightZh": "标志着消费级 Agent 从被动问答转向主动代理，与 DeepSeek CUA 等形成竞争；但需关注隐私和授权边界，用户仍需最终确认高影响操作。",
+      "id": "5a9f5cfdbed3",
+      "source": "github",
+      "sourceName": "GitHub Trending",
+      "originalTitle": "obra/superpowers",
+      "originalSummary": "An agentic skills framework & software development methodology that works.",
+      "url": "https://github.com/obra/superpowers",
+      "metrics": "★ 338,504 · 588 stars today · Shell",
+      "titleZh": "Superpowers：编码 Agent 的软件工程方法论",
+      "oneLiner": "一套开源框架，让编码 Agent 遵循 TDD 和规范流程自主开发",
+      "summaryZh": "Superpowers 是一套面向编码 Agent 的技能框架，从需求澄清、规格生成到实现计划全程引导，强制采用 TDD、YAGNI、DRY 等实践。它通过子代理驱动开发，让 Agent 能自主工作数小时而不偏离计划。",
+      "useCaseZh": "团队可将其安装到 Claude Code、Cursor 等主流工具，让编码 Agent 按照严谨的软件工程流程工作，减少随意代码和返工。",
+      "insightZh": "它把传统工程最佳实践注入 Agent 工作流，解决编码 Agent 容易失控的问题，是当前 Agentic 开发的重要补充。社区反响热烈，star 增长迅速。",
+      "importance": 3,
+      "category": "工程实践",
+      "tags": [
+        "Agent",
+        "方法论",
+        "开源"
+      ],
+      "aiNative": true,
+      "teamFit": 5,
+      "teamPick": true,
+      "deepDive": {
+        "problem": "以前的编码 Agent 一接到需求就跳去写代码，常常没澄清真实目标，导致规格模糊、实现偏离、测试缺失、返工频繁。团队难受在需要不断盯防 Agent 跑偏，且交付的代码没有可靠测试和清晰计划。",
+        "howItWorks": "Superpowers 不是单个提示词，而是一套可组合技能加初始指令，启动编码 Agent 时自动触发。它先让 Agent 后退一步，通过对话问清真正要做什么，把规格拆成短块给用户确认；用户批准后生成足够细的实现计划，明确要求 red/green TDD、YAGNI 和 DRY。真正执行时采用 subagent-driven development，由子代理逐个完成工程任务并互相检查评审，因此 Agent 能连续自主工作数小时而不偏离计划。",
+        "quickStart": "以 Claude Code 为例，安装官方插件：/plugin install superpowers@claude-plugins-official。其他常用：Cursor 输入 /add-plugin superpowers；Codex CLI 输入 /plugins 后搜索 superpowers 并选择 Install Plugin。安装后直接开始需求对话，技能会自动触发，引导需求澄清、规格确认和实现计划，无需额外指令。",
+        "comparison": "和常见的直接写代码的编码 Agent 相比，Superpowers 不急于生成代码，而是先对话产出规格并让用户确认，再生成细粒度实现计划。执行阶段用多个子代理分别推进和审查任务，而不是单个代理自由发挥；同时强制 TDD、YAGNI、DRY，牺牲了快速草稿的即时性，换取更少返工和更强的可审查性。",
+        "concepts": [
+          {
+            "term": "coding agent",
+            "explain": "在 IDE 或 CLI 中根据自然语言指令读写代码、执行任务的 AI 助手。"
+          },
+          {
+            "term": "subagent-driven development",
+            "explain": "主代理把工程任务拆解后派出子代理逐个执行、检查评审并继续推进的开发方式。"
+          },
+          {
+            "term": "red/green TDD",
+            "explain": "先写一个失败的测试（red），再写最小实现让测试通过（green）的测试驱动开发。"
+          },
+          {
+            "term": "YAGNI/DRY",
+            "explain": "YAGNI 是不要预先实现用不到的功能；DRY 是避免重复逻辑，保持代码简洁。"
+          }
+        ],
+        "verdict": "值得投入时间：适合希望把需求澄清、TDD 和计划跟踪自动纳入 coding agent 工作流的团队与个人；不适合只想快速写原型、不愿先确认规格或被强制测试的人。主要局限是改变现有开发节奏，且不同 harness 需要分别安装，上下文未提供更多成熟度与失败案例。",
+        "teamPilot": {
+          "scenario": "在现有代码库中选一个边界清晰的新功能进行试点，例如实现一个小型 API 模块并补上自动化测试。",
+          "steps": [
+            "在团队统一 harness 安装 Superpowers，例如 Claude Code 执行 /plugin install superpowers@claude-plugins-official。",
+            "选一个中等复杂度的开发任务，启动 coding agent，先只描述目标，让它通过提问输出规格。",
+            "人工审阅并批准规格和实现计划，确认其中包含 red/green TDD、YAGNI、DRY。",
+            "说“go”让子代理按计划执行，每完成一个任务人工抽查 diff 和测试结果。"
+          ],
+          "cost": "插件安装免费，无额外服务费用；需要已有对应 harness 账号和模型额度。原文未提及具体人天，建议先分配 1 名开发人员半天到 1 天跑通安装与首个任务验证。",
+          "risks": "插件会读取项目代码上下文，需通过官方或可信市场安装；它会改变团队从直接写代码到先规格后实现的流程，可能短期降低速度；项目社区活跃但迭代快，多 harness 插件需分别维护更新。",
+          "successMetric": "需求澄清后没有未确认就写码的情况；实现计划被实际遵循，未出现明显偏离；每个任务有 red/green 测试且真实通过；Agent 可连续完成 2 小时以上工作且 review 返工次数明显减少。"
+        }
+      },
+      "digestDate": "2026-12-16"
+    },
+    {
+      "id": "e49dc270b931",
+      "source": "github",
+      "sourceName": "GitHub Trending",
+      "originalTitle": "mattpocock/skills",
+      "originalSummary": "Skills for Real Engineers. Straight from my .agents directory.",
+      "url": "https://github.com/mattpocock/skills",
+      "metrics": "★ 348,272 · 953 stars today · Shell",
+      "titleZh": "mattpocock/skills：真实工程师的Agent技能集",
+      "oneLiner": "一套轻量、可组合的编码Agent技能库，避免常见失败模式。",
+      "summaryZh": "作者从自己的 .agents 目录整理的技能集合，专门修复 Claude Code、Codex 等编码 Agent 在真实工程中的常见问题。与 GSD、BMAD 等重量级方法论不同，这些技能小而易于改编和组合，不剥夺工程师对流程的控制权。支持插件方式安装到多个主流 Agent。",
+      "useCaseZh": "使用 Claude Code、Codex 或 Copilot 的工程师在真实项目开发中引入这些技能，减少 Agent 跑偏、提升工程可靠性，同时保持对流程的掌控。",
+      "insightZh": "反映编码 Agent 工具从全自动流程向可组合技能方向演进，轻量技能比方法论框架更易维护和调试，也更符合工程师实际工作习惯。",
       "importance": 3,
       "category": "Agent",
       "tags": [
-        "Gemini",
-        "Agent",
-        "个人助理"
+        "Agent技能",
+        "工程实践",
+        "Claude Code"
       ],
       "aiNative": true,
-      "teamFit": 2,
-      "teamPick": false,
+      "teamFit": 5,
+      "teamPick": true,
       "deepDive": {
-        "problem": "以前大家需要在多个应用和标签页之间切换，手动检查邮件、日历和网页，重要事项容易遗漏；任务没有持久记忆，每次都要重新描述背景，无法在后台连续执行。",
-        "howItWorks": "Gemini Agent 将快速问答、进行中计划和后台任务整合到一个连续对话中，让模型能记住上下文并随时切换任务。它原生连接 Gmail、Google Calendar 和 Drive，因此能直接读取你的日程和邮件，主动标记冲突、未付账单或紧急邮件。核心设计是用户决定“做什么”，Gemini 处理“怎么做”，同时保留最终确认权：发送、预订或购买前必须经过用户同意，避免自主决策带来风险。",
-        "quickStart": "确保你年满 18 岁且拥有个人 Google 账户，当前支持美国、加拿大、澳大利亚和韩国地区。更新 Gemini 应用后，打开左侧菜单顶部选择 Agent，即可开始连续对话。先让它生成一份晨间简报，把日程和 Gmail 关键更新汇总给你；之后可以一次委托多个任务，例如从邮件提取信息到日历、起草 Gmail 回复、比价或追踪折扣，并在后台查看进度。",
-        "comparison": "与自托管智能体（如 OpenClaw、Hermes 等）相比，Gemini Agent 无需自己部署，开箱即用，原生集成 Google 常用应用，适合大众用户；但它的可定制性和数据控制权较弱，且当前仅限特定地区和账户类型。相比传统单次聊天回复的助手，它增加了后台持续运行能力和主动提醒，从被动问答变为主动代理。",
+        "problem": "真实工程中，编码 Agent 常见失败：没理解需求、输出啰嗦、代码不能运行、架构腐化。此前 GSD、BMAD、Spec-Kit 等重量级方法论试图接管流程，却剥夺了工程师的控制权，且流程本身出错后很难排查修复。",
+        "howItWorks": "核心思路是把几十年工程经验压缩成一组小而可组合的技能，每个技能修复一个具体失败模式，不拥有流程、不与特定模型绑定。通过 /grill-me 等盘问式对话对齐需求，建立项目共享词汇表让沟通更精准，用红绿重构等反馈循环保证代码可运行，并在日常开发中持续关注模块设计以防止代码腐化。技能可以通过插件安装到多个主流编码 Agent，运行一次 setup 命令即可按项目配置问题追踪器、标签和文档位置。",
+        "quickStart": "选择一个编码 Agent 安装插件：\nClaude Code 执行 claude plugin install mattpocock-skills@claude-plugins-official\nCodex 执行 codex plugin marketplace add mattpocock/skills 和 codex plugin add mattpocock-skills@mattpocock\nGitHub Copilot 执行 copilot plugin marketplace add mattpocock/skills 和 copilot plugin install mattpocock-skills@mattpocock\n然后在每个仓库运行一次 /setup-matt-pocock-skills，按提示选择 issue tracker、标签和文档保存位置。开始新任务时使用 /grill-me 或 /grill-with-docs 让 Agent 先提问澄清需求。",
+        "comparison": "与 GSD、BMAD、Spec-Kit 等重量级方法论相比，这些技能体积小、易于改编和组合，不占有流程控制权，流程出错时也更容易定位和修复。它们不限制模型，且支持通过插件方式接入多个主流 Agent。上一版本差异原文未提及。",
         "concepts": [
           {
-            "term": "代理（Agent）",
-            "explain": "能够根据目标自主规划并执行多步任务的 AI 系统，而非仅回复单条消息。"
+            "term": "编码 Agent",
+            "explain": "如 Claude Code、Codex、GitHub Copilot、Gemini CLI 等能自动生成和修改代码的 AI 编程助手。"
           },
           {
-            "term": "后台任务",
-            "explain": "用户离开对话后仍在运行的任务，可异步完成并回报结果。"
+            "term": "Agent 技能/插件",
+            "explain": "可安装到编码 Agent 中的可复用指令集或配置，用于扩展或修正 Agent 行为。"
           },
           {
-            "term": "原生集成",
-            "explain": "直接连接 Google 官方应用（Gmail、日历、Drive），无需第三方插件或复杂配置。"
+            "term": "GSD/BMAD/Spec-Kit 方法论",
+            "explain": "试图通过拥有整个开发流程来规范 AI 编程的重量级框架，但可能剥夺工程师控制权。"
           },
           {
-            "term": "最终确认权",
-            "explain": "在执行高风险操作（发送、预订、购买）之前，由用户最终批准，AI 不能自行决定。"
+            "term": "红绿重构循环",
+            "explain": "先写失败测试，再修改代码使测试通过，然后重构，用快速反馈保证代码正确性。"
           }
         ],
-        "verdict": "非常适合深度使用 Google 生态、希望自动化日常信息整理和任务委托的用户，尤其适合不想折腾自托管方案的人群。不适合对数据隐私极度敏感、不信任 AI 访问个人邮箱和日历，或不在支持地区的用户。主要局限是地域限制、需要 18+ 个人账户、部分高级功能可能依赖订阅，且仍须人工监督和中断。",
+        "verdict": "适合有真实工程经验、希望保留流程控制权并能自己组合技能的工程师，尤其适合使用多个编码 Agent 的团队。不适合只想开箱即用完整流程、不愿参与流程设计的 vibe coding 用户。主要局限是技能本身较细碎，需要使用者具备工程判断力；部分安装方式需要手动更新，若同时安装插件和 skills.sh 两种方式会导致技能重复。",
         "teamPilot": {
-          "scenario": "用 Gemini Agent 为团队骨干成员生成每日晨间简报和日程冲突提醒，减少早晨手动查看邮件和日历的时间。",
+          "scenario": "在团队现有仓库中试点一个新功能需求，用 /grill-me 解决需求对齐问题。",
           "steps": [
-            "确认团队成员拥有符合条件（18+、个人 Google 账户、支持地区）的账号，并更新 Gemini 应用。",
-            "每位成员在 Gemini 左侧菜单选择 Agent，连接 Gmail 和 Google Calendar，设置每日晨间简报。",
-            "运行一周，让系统主动标记日程冲突、紧急邮件和未付账单，用户只在出现重要提醒时处理。",
-            "根据反馈调整任务委托范围，逐步加入起草回复、比价等操作，但保持最终确认权。"
+            "选择一个团队已在使用的编码 Agent（如 Claude Code），按官方命令安装 mattpocock-skills 插件。",
+            "在目标仓库运行 /setup-matt-pocock-skills，配置 issue tracker、triage 标签和文档目录。",
+            "挑选一个真实的功能需求，让 Agent 运行 /grill-me 或 /grill-with-docs，通过提问澄清需求细节。",
+            "根据澄清结果开始实现，并观察后续返工和沟通成本是否下降。"
           ],
-          "cost": "免费使用，但可能需要 Google 账户且部分公司邮箱可能不兼容；每人熟悉和配置约 0.5 人天，整个试点约 2-3 人天。",
-          "risks": "数据敏感：需要授权访问个人 Gmail 和日历，可能涉及公司信息，需评估合规性；项目成熟度一般，可能误判重要事项，必须保留人工监督；若成员使用公司域账户可能无法启用。",
-          "successMetric": "每天节省的邮件和日程整理时间（如平均减少 15 分钟）、重要事项遗漏次数下降、团队成员主观满意度评分。"
+          "cost": "部署方式：需要已安装对应编码 Agent 及可用的模型额度；插件安装和 setup 约 30 秒；试点具体人日原文未提及，取决于需求复杂度，建议从一个小功能开始。",
+          "risks": "风险与前提：技能会向项目复制可编辑文件，需要关注代码安全；运行 setup 会要求配置项目追踪器和标签，对现有流程有轻微侵入；项目由个人维护，成熟度和长期支持存在不确定性。",
+          "successMetric": "可观察指标：需求返工次数减少、Agent 生成代码/文档的冗余度下降、测试通过率提升、架构评审中发现的复杂度问题减少。"
         }
       },
-      "digestDate": "2026-12-15"
+      "digestDate": "2026-12-16"
     },
     {
-      "id": "c5b15eb92863",
-      "source": "github",
-      "sourceName": "GitHub Trending",
-      "originalTitle": "KeygraphHQ/shannon",
-      "originalSummary": "Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production.",
-      "url": "https://github.com/KeygraphHQ/shannon",
-      "metrics": "★ 54,140 · 673 stars today · TypeScript",
-      "titleZh": "Shannon：自主 AI 渗透测试工具",
-      "oneLiner": "Shannon 分析源码并执行真实攻击，用 PoC 证明漏洞",
-      "summaryZh": "Shannon 是一个面向 Web 应用和 API 的自主 AI 渗透测试工具。它结合多阶段安全代码分析与运行时侦察，由专门 Agent 覆盖注入、XSS、SSRF、认证与授权等问题，并尝试真实利用以证明漏洞，最终输出 PDF/Markdown/SARIF 报告。",
-      "useCaseZh": "适合开发团队或安全工程师在 CI/CD 中自动发现和验证 Web 应用漏洞，减少上线前未被证实的误报。",
-      "insightZh": "与只扫不验的传统 SAST 不同，Shannon 强调用真实 exploit 证明漏洞，降低噪声；但自主攻击需要谨慎授权和沙箱环境，模型能力也会影响覆盖率和误报。",
+      "id": "49b531337fc1",
+      "source": "blog",
+      "sourceName": "Latent Space",
+      "originalTitle": "[AINews] OpenAI’s Skydive makes for 10x-26x faster Realtime Computer Use",
+      "originalSummary": "Six months ago the knock on computer use was slow; so much that we made it a centerpiece of our DevDay 2026 coverage , interviewing Ari Weinstein . Today his team at OpenAI shipped Skydive on the Mac to enormous acclaim: View post on X ↗ Th",
+      "url": "https://latent.space/p/ainews-template-substack-style-6ccd999f58f86e89/",
+      "metrics": "12-15 15:03",
+      "publishedAt": "2026-12-15T07:03:53+00:00",
+      "titleZh": "OpenAI Skydive：实时语音控制电脑，速度提升10-26倍",
+      "oneLiner": "用语音或文本实时操作电脑，模型边看边动手。",
+      "summaryZh": "OpenAI 发布 Skydive，基于 ChatGPT/Codex，用户通过语音或文本实时控制 Mac，屏幕以视频流传给模型，模型在操作同时持续观察，大幅降低响应延迟。相比旧截图循环，Terra 点击响应速度提升 17-26 倍，OSWorld 任务时间从 11 分钟缩短到约 2 分钟。",
+      "useCaseZh": "需要自动化桌面操作、演示或辅助操控的用户，比如开发者调试、演示自动化、无障碍使用。",
+      "insightZh": "将离散的截图-动作循环改为连续视频流和音频 token，显著降低交互延迟，体现计算机使用 Agent 从异步到实时的范式转变；目前仅限 Mac 和 OpenAI 生态，自主性仍受应用执行速度限制。",
       "importance": 3,
-      "category": "安全政策",
+      "category": "Agent",
       "tags": [
-        "AI安全",
-        "渗透测试",
-        "CI/CD"
+        "实时交互",
+        "电脑操作",
+        "智能体"
       ],
       "aiNative": true,
-      "teamFit": 4,
+      "teamFit": 3,
       "teamPick": false,
       "deepDive": {
-        "problem": "传统安全测试常将源码扫描与运行时测试分开，候选漏洞多但不知道哪些能真正被利用；安全团队需要人工验证每个漏洞，耗费大量时间且报告容易包含无法利用的误报。Shannon 要解决的是从源码分析到真实利用验证的闭环问题，只报告能演示攻击的漏洞。",
-        "howItWorks": "Shannon 同时走两条路径：一是对运行中的 Web 应用/API 做侦察和漏洞分析，将运行时行为关联回源码，并用专门 Agent 覆盖注入、XSS、SSRF、认证与授权；二是对源码做 agentic 安全分析，映射架构、信任边界、暴露接口、依赖、数据流和高风险资产。两路候选进入 reconciliation 阶段合并去重，形成利用队列。随后 exploitation agents 对运行应用执行真实 PoC 攻击，验证阶段丢弃无法演示的候选，只有成功利用才进入报告，生成 PDF/Markdown/SARIF。这样设计的核心是“无利用，不报告”，用实际攻击证据替代猜测性漏洞列表，减少误报并给出可复现的修复依据。",
-        "quickStart": "前置条件：安装 Docker 和 Node.js 22+；准备 AI provider 凭据（支持 Anthropic、OpenAI、xAI、AWS Bedrock 等，BYOK，Keygraph 不代理模型流量）；完成 provider 的 cyber safeguards 检查，避免扫描中断。\n配置凭据：\nnpx @keygraph/shannon@latest setup\n启动首次渗透测试：\nnpx @keygraph/shannon@latest\n交互式向导会引导完成配置和第一个 pentest。只对自有或有书面授权的非生产环境运行。",
-        "comparison": "与纯 SAST/DAST 或人工渗透测试相比，Shannon 的差异在于把源码分析和真实利用结合，并强制“无 PoC 不报告”。Doyensec 对 Aikido 和 XBOW 做过对比，Shannon OSS 也在同一 Photoview 2.4.0 上评估；但其具体对比结论原文未提及。与 Keygraph 商业版 Pro/Enterprise 相比，本仓库是完整开源 agent，可在本地命令行运行；具体功能差异原文未提及。官方明确它不是人类渗透测试人员的替代品。",
+        "problem": "以前的 computer use 循环很慢：模型需要先请求截图、发送截图、执行操作、再请求新截图来确认结果，导致响应延迟高，无法实时操控。这限制了语音或文本实时控制电脑的实用性。",
+        "howItWorks": "Skydive 不再依赖单张截图的循环，而是将整个桌面作为实时视频流输入模型，模型在操作的同时持续观察屏幕变化；用户的语音直接作为音频 token 进入模型。这种端到端的视频和语音感知消除了截图往返等待，模型基于 6.1 Terra 的连续流式模型，通过 WebRTC 传输，因此能在用户说话过程中就开始动作，大幅降低感知-动作延迟。",
+        "quickStart": "1. 更新桌面应用到最新版。\n2. 点击左下角个人资料旁的新图标开启 Skydive。\n3. 通过语音或文字下达指令，比如“再过去一点……好”。\n4. 需要 macOS，使用 ChatGPT Pro（EEA、英国、瑞士以外）或 Business Premium 账户。",
+        "comparison": "与旧版 computer use 相比：旧版是离散截图循环，每次动作后必须等待新截图才知道结果；Skydive 改为实时视频流，模型边看边做，响应速度提升 17-26 倍，OSWorld 任务时间从约 11 分钟缩短到约 2 分钟，准确率相当。但 Skydive 目前仅限 macOS，且部分地区和账户类型暂不可用，不如旧方案覆盖广。",
         "concepts": [
           {
-            "term": "SAST",
-            "explain": "静态应用安全测试，通过分析源代码发现漏洞。"
+            "term": "Computer Use",
+            "explain": "AI 代理通过观察屏幕并执行点击、输入等操作来控制计算机的能力。"
           },
           {
-            "term": "运行时侦察",
-            "explain": "对运行中的应用/API 进行探测，观察实际行为并关联回源码。"
+            "term": "实时视频流感知",
+            "explain": "模型直接接收连续视频帧而非静态截图，可以感知运动和时序变化。"
           },
           {
-            "term": "Finding reconciliation",
-            "explain": "将多个来源的候选漏洞合并、去重，形成统一的利用队列。"
+            "term": "WebRTC",
+            "explain": "一种支持实时音视频传输的通信协议，用于低延迟地将桌面画面传给模型。"
           },
           {
-            "term": "PoC 利用",
-            "explain": "执行概念验证攻击，证明漏洞可被真实利用。"
+            "term": "OSWorld",
+            "explain": "一个衡量计算机使用代理在真实操作系统任务中表现的基准测试。"
           }
         ],
-        "verdict": "值得投入时间：适合拥有 Web 应用/API 源码和测试环境、希望自动验证漏洞并生成 SARIF/PDF 报告的安全或开发团队。不适合没有书面授权或生产环境；需要 AI provider 凭据和额度，并可能被 provider 的实时 cyber safeguards 中断。主要局限是只报告能自动演示的漏洞，可能漏掉需要人工组合利用的问题，且官方明确不能替代人类渗透测试人员。",
+        "verdict": "值得 Mac 用户且拥有 ChatGPT Pro（非 EEA/UK/瑞士）或 Business Premium 账户的人尝试，尤其适合需要语音实时操控电脑、辅助开发或无障碍场景。不适合 Windows 用户、受限地区用户，也不适合对屏幕和语音数据流式上传有安全顾虑的场景；当前局限是仅 macOS、覆盖区域有限、准确率与旧版持平但未达完美。",
         "teamPilot": {
-          "scenario": "在团队中先拿一个自有、非生产的 Web 应用（含源码和可运行实例）做一次试点渗透测试，验证 Shannon 能否替代部分人工漏洞验证。",
+          "scenario": "让团队中的一位开发者用 Skydive 辅助测试本地构建或浏览云控制台，验证其能否加速日常开发操作。",
           "steps": [
-            "准备测试环境和源码：确认 Docker、Node.js 22+ 可用，准备自有 AI provider 凭据并完成 provider 的 cyber safeguards 检查。",
-            "运行 npx @keygraph/shannon@latest setup 完成凭据配置。",
-            "对授权的测试应用运行 npx @keygraph/shannon@latest，按交互式向导启动首次渗透测试。",
-            "收集 PDF/Markdown/SARIF 报告，检查是否只包含有 PoC 的漏洞，并安排修复或复扫。"
+            "确认开发者使用符合条件的 Mac 和 ChatGPT Pro（非 EEA/UK/瑞士）或 Business Premium 账号。",
+            "更新桌面应用，点击左下角 Skydive 图标开启。",
+            "让开发者对 Skydive 说“测试这个本地构建”或“在云控制台里找到某项配置”。",
+            "观察并记录任务完成时间和操作准确性，与手动操作对比。"
           ],
-          "cost": "本地命令行部署，依赖 Docker worker 容器和 Node.js 22+；使用自有 AI provider key 和模型额度，Keygraph 不代理流量。原文未给出具体人天，试点建议预留至少 1 名工程师 0.5-1 天完成环境配置和首扫，实际耗时取决于目标规模和模型接口速度。",
-          "risks": "Shannon 会主动执行漏洞利用，必须只对自有或有书面授权的非生产环境运行；Anthropic/OpenAI 的实时 cyber safeguards 可能中断扫描；需要自行确保 AI provider 的数据合规；开源版成熟度需自行评估；只报告可自动演示的漏洞，不能替代人工渗透测试。",
-          "successMetric": "首次扫描跑通并生成 PDF/Markdown/SARIF 报告；报告中的漏洞均可复现 PoC，无误报候选；试点目标的高风险漏洞被发现并完成修复；能够输出 SARIF 并接入 CI/CD gate（原文提到 CI/CD gate，具体接入方式未展开）。"
+          "cost": "无需额外部署，使用现有 Mac 和 ChatGPT 订阅即可；预计 0.5-1 人天完成初次试用。",
+          "risks": "Skydive 需要将屏幕画面和语音流式传输到 OpenAI，可能接触代码、云控制台等敏感信息；项目处于早期且仅限 macOS，可能不稳定；需评估公司数据安全政策。",
+          "successMetric": "任务完成时间显著缩短（如从手动或旧版 computer use 的 11 分钟降到约 2 分钟量级），且操作准确率不低于人工或旧版。"
+        }
+      },
+      "digestDate": "2026-12-16"
+    },
+    {
+      "id": "8ccd8429da49",
+      "source": "github",
+      "sourceName": "GitHub 新星",
+      "originalTitle": "sherwinvishesh/clara",
+      "originalSummary": "Project management for software teams that work with coding agents. The board is Markdown in your repo; people use a CLI and a web board, agents use MCP.",
+      "url": "https://github.com/sherwinvishesh/clara",
+      "metrics": "★ 1,045 · 2026-11-26 创建 · TypeScript",
+      "titleZh": "Clara：面向编码代理的 Markdown 项目管理",
+      "oneLiner": "仓库内 Markdown 看板，人和代理共用一套操作",
+      "summaryZh": "Clara 将项目看板放在仓库的 .clara/ 目录中，以 Markdown 文件形式存储票据、冲刺和笔记。人通过 CLI 或网页看板操作，编码代理通过 MCP 认领票据并在 git worktree 中工作，所有变更记录在 append-only 日志中。",
+      "useCaseZh": "已使用 Claude Code、Codex 等编码代理的软件团队，需要统一管理代理任务和人工评审。",
+      "insightZh": "相比 Jira，Clara 没有服务器和数据库，完全融入代码仓库，天然适配 Git 合并和代理工作流。它的 guardrails 和记忆机制能减少代理乱改代码的风险。",
+      "importance": 3,
+      "category": "Agent",
+      "tags": [
+        "编码代理",
+        "项目管理",
+        "MCP"
+      ],
+      "aiNative": true,
+      "teamFit": 5,
+      "teamPick": true,
+      "deepDive": {
+        "problem": "以前软件团队用 Jira 等工具跟踪工作，但看板不在仓库里，需要服务器、数据库和账号；编码代理在聊天里工作，会话结束就忘，且缺乏审查护栏，AI 写的代码难以可靠落地。Clara 把看板作为仓库中的 Markdown 文件，让代理和人共用同一套规则，并加入守卫与记忆机制。",
+        "howItWorks": "Clara 在仓库的 .clara/ 目录存放票据、冲刺、笔记、配置和 append-only activity log。无论人通过 CLI/网页看板，还是编码代理通过 MCP，都调用同一套 Clara library 操作与规则，写同样的文件。每个代理在独立的 git worktree 中认领票据并提交，board checks 必须通过且需要人来批准合并，代理不能自己把工作置为完成。每项变更追加一行活动日志，git merge 会保留两边改动，clara doctor 可修复合并遗留问题（如重复票据号）。同时每次提交自动写笔记形成项目记忆，下次相关会话会带上这些笔记。",
+        "quickStart": "Node 22+。快速体验：npx clara-ipm demo（无需密钥或模型，本机运行）。用于自己的仓库：npm install --save-dev clara-ipm；npx clara init；npx clara add \"Send sign-in links\" --points 3；npx clara serve 打开 127.0.0.1 网页看板。",
+        "comparison": "与 Backlog.md 相比，Clara 能在 git worktree 中启动并监督代理，并在合并前审查；与 Vibe Kanban 相比，Clara 的看板是仓库里的 Markdown 文件而不是独立应用；与 Multica 相比，Clara 不需要服务器、数据库和每台机器上的守护进程，只需一个命令和按需网页看板。",
+        "concepts": [
+          {
+            "term": "MCP",
+            "explain": "Model Context Protocol，让编码代理通过统一接口访问 Clara 看板等工具。"
+          },
+          {
+            "term": "git worktree",
+            "explain": "同一仓库的多个工作目录，让每个代理在独立分支上工作而不干扰主工作区。"
+          },
+          {
+            "term": "append-only activity log",
+            "explain": "只追加变更日志，每次操作写一行，便于 git merge 保留两边改动。"
+          },
+          {
+            "term": "coding agents",
+            "explain": "如 Claude Code、Codex、Gemini CLI 等能认领票据并提交代码的 AI 编程代理。"
+          }
+        ],
+        "verdict": "值得投入时间：适合已经在仓库中使用 Claude Code、Codex、Gemini CLI、Cursor、Copilot 或 Antigravity 等编码代理的软件团队，能够把项目管理和代理实操放进仓库，无需服务器/数据库/账号；但要求 Node 22+ 和 git，web 看板仅在本机 127.0.0.1 运行，跨机器访问原文未提及。",
+        "teamPilot": {
+          "scenario": "在现有仓库中选择一个小功能（例如'发送登录链接'）用 Clara 管理一个短冲刺，让一个编码代理完成并人工审查。",
+          "steps": [
+            "在 Node 22+ 环境中运行 npm install --save-dev clara-ipm，然后 npx clara init 创建 .clara 目录。",
+            "运行 npx clara add \"Send sign-in links\" --points 3 添加一张小票据。",
+            "运行 npx clara serve 打开本机网页看板，再用 clara start 12 --model sonnet --effort high 让代理在独立 git worktree 中处理票据。",
+            "检查代理打开的 pull request，运行 board checks 并人工合并 PR，再查看 .clara/ 下的活动日志和笔记。"
+          ],
+          "cost": "部署方式为本机安装 npm 包，无需服务器/数据库/账号；demo 不需要密钥或模型；真实代理需对应 Claude Code/Codex/Gemini CLI/Cursor/Copilot/Antigravity 的账号与额度。原文未提及具体人天，建议先跑 demo 验证。",
+          "risks": "需要 Node 22+ 与 git；真实代理会消耗模型额度并可能向仓库提交代码，必须依赖人工审查；web 看板仅本机 127.0.0.1 运行，跨机器访问受限；项目成熟度原文未提及，需关注 Status 和 Contributing。",
+          "successMetric": "票据从添加、代理处理到人工合并的周期；board checks 是否连续通过；活动日志和 conversation/ 笔记自动生成且无冲突；后续相关会话是否能引用到先前笔记。"
         }
       },
       "digestDate": "2026-12-15"
