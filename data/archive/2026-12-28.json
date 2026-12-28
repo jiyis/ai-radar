@@ -1,0 +1,847 @@
+{
+  "date": "2026-12-28",
+  "updatedAt": "2026-12-28 10:51 CST",
+  "dailyBrief": "今天 AI 编程与 Agent 工具继续爆发，出现 Pi Web、Agent Reach、DeskDive 等本地化和多平台接入方案。行业大牛提醒：AI 编程效果主要取决于基座模型，框架应做薄，多 Agent 不一定好。同时 vLLM、MinerU 等基础设施更新，让模型推理和文档处理更高效。",
+  "takeaways": [
+    "Pi Web 让 pi 编码代理通过浏览器管理会话和 Git，团队协作更直观。",
+    "Claude Code 作者：AI 编程 80% 靠基座模型，别迷信多 Agent。",
+    "vLLM v0.36.0 新增 Qwen4 与 Ergo 支持，FP8-KV 加速推理。"
+  ],
+  "totalCount": 19,
+  "sourceStats": {
+    "关注项目更新": 4,
+    "GitHub Trending": 10,
+    "GitHub 周榜": 6,
+    "GitHub 新星": 12,
+    "Hacker News": 12,
+    "HF 热门模型": 6,
+    "HF Daily Papers": 6,
+    "OpenAI": 0,
+    "Anthropic": 0,
+    "Google DeepMind": 1,
+    "Google AI": 0,
+    "Hugging Face": 0,
+    "Simon Willison": 3,
+    "Latent Space": 2,
+    "Ahead of AI": 1,
+    "Interconnects": 0,
+    "Import AI": 0,
+    "量子位": 3,
+    "宝玉": 0
+  },
+  "failedSources": [],
+  "items": [
+    {
+      "id": "2e7f592e6993",
+      "source": "release",
+      "sourceName": "关注项目更新",
+      "originalTitle": "vllm-project/vllm v0.36.0",
+      "originalSummary": "v0.36.0 Highlights This release features 1,055 commits from 427 contributors (107 new)! New models & multimodal support : Qwen4 MoE across NVIDIA, AMD ROCm, and Intel XPU with RedHat NVFP4 and DGX Spark recipes ( #71659 , #71866 , #60650 , ",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+      "metrics": "12-25 18:21",
+      "publishedAt": "2026-12-25T10:21:27+00:00",
+      "titleZh": "vLLM v0.36.0：新增 Qwen4 与 Ergo 模型及推理加速",
+      "oneLiner": "vLLM v0.36.0 发布，新增多模型及 FP8-KV 注意力等加速。",
+      "summaryZh": "vLLM v0.36.0 是大型推理框架更新，新增 Qwen4 MoE、Amazon-FMR Ergo、Molmo3 等多模型支持，并引入 FlashAttention 4 的 FP8-KV 注意力、NVFP4 KV cache、CAKE 后端及多项针对 Hopper 的性能优化，部分模型端到端吞吐提升 1.1-3.4 倍。",
+      "useCaseZh": "自托管大模型推理的团队可升级 vLLM 获得新模型支持和更高吞吐，尤其适合在 NVIDIA Hopper/AMD/Intel 等硬件上跑 MoE 或多模态模型。",
+      "insightZh": "vLLM 继续把最先进的量化、注意力内核和 speculative decoding 整合进统一框架，降低团队跟进新模型和硬件的成本；但升级大版本可能需要重新验证现有模型服务的兼容性。",
+      "importance": 5,
+      "category": "推理部署",
+      "tags": [
+        "推理",
+        "vLLM",
+        "性能"
+      ],
+      "aiNative": false,
+      "teamFit": 4,
+      "teamPick": false,
+      "deepDive": {
+        "problem": "以前运行 Qwen4 MoE、Amazon-FMR Ergo、Molmo3 等新模型，或使用 Intel XPU、AMD MI350X/MI355X、Hopper 等硬件上的新推理特性时，官方支持不完整，需要额外适配；旧的热门路径如 gptq_gemm/ExllamaLinearKernel、旧 KV cache 布局和采样器在 Hopper 等新 GPU 上吞吐低、显存占用高，限制了端到端性能。",
+        "howItWorks": "v0.36.0 引入 FlashAttention 4 原生 FP8-KV attention（Hopper SM90）、NVFP4 KV cache（全注意力与 FP8 滑动窗口层配对）等，把 KV 值量化存储，减少显存带宽需求；新增 CAKE 后端和 Intel XPU_ATTN 后端，提供专用注意力实现；用 Humming WNA16 linear 替换逐前向反量化，并用更快的 Triton top-k/top-p 采样器减少 kernel 开销；针对 Qwen4、Amazon-FMR Ergo、MiniMax-M3 等模型加入融合 decode/GEMM 与 speculative decoding，提升端到端吞吐。",
+        "quickStart": "安装（任选其一）：\npip install vllm\n或 uv pip install vllm --torch-backend=auto\n或 docker pull vllm/vllm-openai:v0.36.0\n启动推理服务的命令原文未提及，可参考官方文档确认支持的模型列表与参数。",
+        "comparison": "相比上一版本，v0.36.0 新增 Qwen4 MoE、Amazon-FMR Ergo、Molmo3 等多模型支持，引入 FA4 FP8-KV、NVFP4 KV cache、CAKE 后端和多个 Hopper 专用优化；同时替换了 legacy gptq_gemm / ExllamaLinearKernel，移除 oss-harmony，XPU 安装不再需要 --find-links。取舍是许多性能提升依赖 Hopper SM90、AMD MI350/MI355X 等新硬件，旧 GPU 可能无法享受新增特性。",
+        "concepts": [
+          {
+            "term": "KV cache",
+            "explain": "推理时缓存已计算的键值张量避免重复计算，但显存占用大，量化存储可降低占用。"
+          },
+          {
+            "term": "FP8/NVFP4",
+            "explain": "低精度数值格式，用于 KV cache 或权重可减少显存和带宽需求，但需要对应硬件支持。"
+          },
+          {
+            "term": "Speculative decoding",
+            "explain": "用草稿模型或自回归小分支先快速生成候选 token，再由主模型验证，从而加速解码。"
+          },
+          {
+            "term": "MoE",
+            "explain": "混合专家模型每次只激活部分专家，降低计算量，但需要特殊的路由和并行优化。"
+          }
+        ],
+        "verdict": "值得投入时间给需要部署 Qwen4 MoE、Amazon-FMR Ergo、Molmo3、Cohere Transcribe 2.0 等新模型，或在 Hopper、AMD ROCm、Intel XPU 上追求极致推理吞吐的团队；不适合主要使用旧 GPU 或不涉及这些新模型/新后端的用户。主要局限是多项优化与量化格式依赖特定硬件（SM90、MI350/MI355X 等），从旧版本升级可能需要替换后端并调整部署参数。"
+      }
+    },
+    {
+      "id": "ca0ffd2e58c5",
+      "source": "blog",
+      "sourceName": "Simon Willison",
+      "originalTitle": "Endings and Beginnings",
+      "originalSummary": "Endings and Beginnings Armin Ronacher's end-of-year review of the current state of agentic engineering and what needs to come next. There's a lot to think about in this one. I share Armin's concern that the people who have opted out of this",
+      "url": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/",
+      "metrics": "12-27 19:54",
+      "publishedAt": "2026-12-27T11:54:04+00:00",
+      "titleZh": "Armin Ronacher 论代理式工程与开源未来",
+      "oneLiner": "Flask 作者反思智能体工程现状及开源社区面临的冲击。",
+      "summaryZh": "Armin Ronacher 年终回顾当前代理式工程（agentic engineering）状态与后续方向，担忧很多资深开源人士选择退出讨论，但其声音正是引导方向所需。他认为开源社区曾赢得自由软件许可之争，如今面对大模型训练与闭源趋势，既有威胁也有与原始价值观一致之处，劳动结构可能彻底重组。",
+      "useCaseZh": "技术管理者、开源维护者和 AI 工具开发者思考智能体对软件行业与社区影响。",
+      "insightZh": "来自资深开源领袖的冷静观察：AI 编码代理不是简单工具增强，而是可能重构劳动与开源生态；鼓励老一辈参与对话而非退出，有现实警示意义。",
+      "importance": 5,
+      "category": "行业观点",
+      "tags": [
+        "观点",
+        "开源",
+        "代理工程"
+      ],
+      "aiNative": false,
+      "teamFit": 2,
+      "teamPick": false,
+      "deepDive": {
+        "problem": "开源社区过去为自由软件许可而战并获胜，但如今面对大模型在开放信息上训练、后来者却被先发公司关门的局面，社区感到生存威胁；更难受的是许多资深开源人士选择退出讨论，使得 agentic engineering 的发展缺乏最有经验的声音来引导方向。",
+        "howItWorks": "Armin 的核心判断是：开源社区必须把视角从已经获胜的许可之争，转向当前的大模型训练与闭源趋势；这个新环境既有威胁，也与社区最初争取的价值一致。正因如此，也正因未来可能出现彻底的劳动结构重组，最需要那些选择退出的资深人士重新参与讨论，而不是让对话被不懂社区历史的人主导。",
+        "quickStart": "在自己的社区或团队中验证这一观点：先识别自己使用的主要语言（Python、Rust、JavaScript 等）哪些环节会受到 agentic engineering 影响；再找到团队里选择旁观或否定 AI 的资深工程师，请他们分享对模型训练和闭源趋势的看法；然后用开源社区过去争取自由许可的经验，审视当前 AI 公司的行为是否违背了当初的价值观；最后把讨论整理成文并公开参与，而不是回避。",
+        "comparison": "与 Armin 那些选择退出的前同事相比，他们可能认为 Armin 已经 lost the plot，但 Armin 坚持写出来，因为他认为这项技术即将对 Python、Rust、JavaScript 等社区造成痛苦影响，需要有人发声；与过去的自由软件许可之争相比，旧的战场已经胜利，但新的战场是大模型训练数据与闭源趋势，必须改变视角和策略。",
+        "concepts": [
+          {
+            "term": "agentic engineering",
+            "explain": "围绕能够自主完成编码任务的智能体展开的工程实践。"
+          },
+          {
+            "term": "自由软件许可之争",
+            "explain": "开源社区为软件能在宽松许可下自由使用和分发而进行并获胜的斗争。"
+          },
+          {
+            "term": "大模型训练数据",
+            "explain": "在公开信息上训练 LLM 的过程，当前先发公司正在关闭后来者访问的大门。"
+          },
+          {
+            "term": "劳动结构重组",
+            "explain": "AI 可能彻底改变软件开发中的工作分工与岗位形态。"
+          }
+        ],
+        "verdict": "适合关心 AI 对开源社区及编程语言生态影响的开发者、维护者和社区领袖，能帮助他们决定是否参与讨论；不适合想找具体工具或代码实现的人；局限是本文为 Simon 的概括性评论，没有给出可操作的技术细节或原帖的完整论证。"
+      }
+    },
+    {
+      "id": "afff1677c571",
+      "source": "cn",
+      "sourceName": "量子位",
+      "originalTitle": "暴论！Claude Code之父：多Agent没涌现，RAG不如纯文本，好框架都在狂删Harness",
+      "originalSummary": "终极目标是亲手下架Claude Code",
+      "url": "https://www.qbitai.com/2026/12/519770.html",
+      "metrics": "12-27 10:20",
+      "publishedAt": "2026-12-27T02:20:08+00:00",
+      "titleZh": "Claude Code之父：AI编程80%靠基模，别迷信多Agent",
+      "oneLiner": "模型才是魔法，框架应做薄，多Agent不总是加分",
+      "summaryZh": "Claude Code负责人Boris Cherny与平台工程负责人Katelyn Lesse在访谈中表示，Claude Code自身代码已100%由AI编写，至少80%的AI编程能力来自基模而非Harness；盲目堆多Agent不会变聪明，真正的增益来自更多有效Token投入和隔离上下文。Anthropic已取消传统编程面试，转而考察候选人与模型协作解决复杂系统的能力。",
+      "useCaseZh": "AI编程团队在做工具链设计时，可把重心放在模型选择和上下文管理上，而不是过度投入Agent编排框架；招聘时也可评估候选人的AI协作能力。",
+      "insightZh": "观点呼应了“苦涩的教训”，即复杂Harness可能随模型变强而失效，但多Agent的上下文隔离仍有价值；需要留意这来自厂商视角，部分说法存在营销成分。",
+      "importance": 5,
+      "category": "行业观点",
+      "tags": [
+        "Claude Code",
+        "Agent",
+        "基模能力"
+      ],
+      "aiNative": false,
+      "teamFit": 3,
+      "teamPick": false,
+      "deepDive": {
+        "problem": "以前AI编程普遍在Harness上堆复杂度，精心设计提示词、工具和工作流，但模型能力提升后这些工程投入边际收益变低；普通任务盲目上多Agent并不能带来智力提升，而传统编程面试只考察手写代码，无法评估人与模型协作解决复杂系统的能力。",
+        "howItWorks": "核心思路是让基座模型承担主要智能，Harness尽量做薄。访谈指出AI编程至少80%的能力来自基模而非Harness，Claude Code过去一年代码已100%由AI编写。真正的智力增益来自更多有效Token投入和隔离独立的上下文窗口，而非堆叠多Agent。实操上，Boris 90%时间在Claude Code的Projects模式，由主智能体自动分发任务给多个子智能体；Slack里@Claude像同事一样带记忆和工具。长上下文和auto mode让模型自主判断是否需要人工授权，减少人工循环，从而把人的瓶颈从打字速度变成创意数量。",
+        "quickStart": "在自己的AI编程工作中，先不要急着搭复杂多Agent框架：优先选择能力更强的基座模型，为每个任务提供更高质量、更相关的上下文（有效Token），并让不同子任务使用隔离上下文。若使用Claude Code，可试用Projects模式让主智能体自动分发任务，用Slack @Claude处理异步指令，开启auto mode跑长周期任务。团队面试或评估时，可以让候选人用模型协作完成一个复杂系统问题，观察其拆解、判断和修正能力，而不是只考手写算法。",
+        "comparison": "与上一阶段相比，过去强调Harness、多Agent编排和人工微调，现在Anthropic内部认为Harness会越做越薄，模型能力是主要来源；过去Claude Code有90%代码由AI编写但最后10%仍需人类手调，现在已100%由AI编写，且Boris不再打开IDE。取舍是牺牲了手写代码的美感和直接控制，换来了更快的落地速度与更低的编程门槛；多Agent适合需隔离上下文的场景，但不是万能增益。",
+        "concepts": [
+          {
+            "term": "Harness",
+            "explain": "围绕基座模型构建的工具、提示词、工作流等工程脚手架，模型越强它越薄。"
+          },
+          {
+            "term": "基座模型",
+            "explain": "提供核心智能的预训练大模型，AI编程至少80%能力来自它而非外层包装。"
+          },
+          {
+            "term": "有效Token投入",
+            "explain": "在上下文窗口中放入高质量、与任务相关的信息，而不是无意义地堆更多Token。"
+          },
+          {
+            "term": "隔离上下文窗口",
+            "explain": "让不同子智能体或子任务使用独立上下文，避免信息互相污染，从而获得真正的智力增益。"
+          }
+        ],
+        "verdict": "值得投入时间，尤其适合正在搭建AI编程工具或重度使用Claude Code的团队和个人；它提醒你把精力从复杂Harness转向基模能力和上下文质量。不适合追求代码手工美感、需要严格过程控制或仍依赖传统招聘流程的团队。主要局限是高度依赖模型能力、代码可解释性和掌控感下降，多Agent和Harness并非一无是处，只是不应盲目堆叠。"
+      }
+    },
+    {
+      "id": "5020e3bcbbf9",
+      "source": "github",
+      "sourceName": "GitHub Trending",
+      "originalTitle": "opendatalab/MinerU",
+      "originalSummary": "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.",
+      "url": "https://github.com/opendatalab/MinerU",
+      "metrics": "★ 87,324 · 963 stars today · Python",
+      "titleZh": "MinerU 4.5：复杂 PDF 转 Markdown，准确率速度双提升",
+      "oneLiner": "MinerU 4.5 把复杂 PDF/Office 转 Markdown/JSON，模型更小更快。",
+      "summaryZh": "MinerU 4.5 是开源文档解析工具，将复杂 PDF、图片和 Office 文档转为 AI-ready 的 Markdown 和结构化数据；standard 档在 OmniDocBench 1.6 得 95.71，basic 档仅约 400MB 却超过 MinerU 2.5，速度提升 2-3 倍。",
+      "useCaseZh": "做 RAG、长文档问答或 Agent 工作流时，先用 MinerU 把 PDF/扫描件转成干净 Markdown，再喂给大模型，减少解析错误和上下文浪费。",
+      "insightZh": "它把复杂版面、表格和扫描畸变处理得更好，并用更小模型实现更高准确率和速度，适合本地或私有化部署；但对纯文本 PDF 可能仍不如直接用轻量解析器简单。",
+      "importance": 4,
+      "category": "工程实践",
+      "tags": [
+        "文档解析",
+        "RAG",
+        "开源"
+      ],
+      "aiNative": false,
+      "teamFit": 5,
+      "teamPick": false,
+      "deepDive": {
+        "problem": "复杂 PDF、扫描件、图片和 Office 文档难以被大模型或智能体直接使用，版面、表格、公式的解析容易错乱，过去通常需要多工具拼凑或人工清洗，既慢又难规模化。MinerU 想让这些文档一键变成 AI-ready 的 Markdown/JSON，支撑 Agentic 工作流。",
+        "howItWorks": "MinerU 本地解析流水线提供 flash/basic/standard/advanced 四档，默认包内置 ONNX Runtime 和 llama.cpp 支持 CPU 推理，首次使用时自动下载所需模型；通过 pypdfium2/pypdf/magika 做文件与页面处理，PaddleOCR 负责版面分析、文字检测识别和公式识别，TableStructureRec 与 LynxTSR 重建表格行列和合并单元格，DocVortex 解析 Office 并导出，metafile-render 渲染 WMF/EMF 矢量图。输出 Markdown 和结构化 JSON，较深模型栈能自动纠正扫描件倾斜和透视变形、拆分超长页面，因此能在复杂真实文档上保持高准确率。",
+        "quickStart": "pip install uv\nuv venv .mineru --python 3.12\nsource .mineru/bin/activate\nuv pip install -U \"mineru>=4.0,<5\"\nmineru-kit parse document.pdf -o document.md --tier standard\n\n可选：\nuv pip install -U \"mineru[webui]>=4.0,<5\"\nmineru-kit webui",
+        "comparison": "与 MinerU 2.5 相比，basic 档模型体积约为一半（约 400MB），且在 OmniDocBench 1.6 上得分 93.07，超过 MinerU 2.5，GPU 推理速度提升 2-3 倍；standard 档 OmniDocBench 1.6 得分 95.71，并在 Real5-OmniDocBench、Wild-OmniDocBench 上超过 PaddleOCR-VL-1.8。四档在质量、速度、资源上有取舍，standard/advanced 精度更高但对算力要求更大，flash/basic 更轻量。",
+        "concepts": [
+          {
+            "term": "OmniDocBench 1.6",
+            "explain": "用于评估文档解析质量的基准，分数越高表示版面、表格、公式等还原越好。"
+          },
+          {
+            "term": "Markdown/JSON 输出",
+            "explain": "把文档转成适合大模型读取的纯文本标记格式和结构化数据格式。"
+          },
+          {
+            "term": "ONNX Runtime / llama.cpp / vLLM",
+            "explain": "本地模型推理运行时，分别支持 CPU 和 GPU 场景；vLLM 用于 Linux 高吞吐 VLM 推理。"
+          },
+          {
+            "term": "解析档位 tier",
+            "explain": "flash/basic/standard/advanced 不同质量、速度与资源消耗的预设。"
+          }
+        ],
+        "verdict": "适合需要本地 CPU 推理、把 PDF/扫描件/Office 转成 Markdown/JSON 的开发者，尤其适合为 Agentic 工作流准备文档数据。不适合追求纯 Apache 宽松许可证的场景，因为仓库采用基于 Apache 2.0 但附加了额外条件的 MinerU Open Source License；Python 版本限制在 3.11 到 3.15，首次使用需下载模型，追求最高精度或高吞吐可能需要 GPU 和 extra 包。"
+      }
+    },
+    {
+      "id": "ff92e788a696",
+      "source": "hackernews",
+      "sourceName": "Hacker News",
+      "originalTitle": "If using Opus 5.6, check your projects and skills with a different provider",
+      "originalSummary": "",
+      "url": "https://www.reddit.com/r/claude/comments/1ytw0ew/warning_if_you_have_been_using_opus_56_check_your/",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51062162",
+      "metrics": "▲ 623 · 💬 329",
+      "titleZh": "Opus 5.6 用户宜用其他模型交叉验证项目与技能",
+      "oneLiner": "HN 提醒：Opus 5.6 可能产生意外输出，建议用别的模型复核关键结果。",
+      "summaryZh": "原文只有 HN 标题和评论，信息有限。社区提醒使用 Opus 5.6 的开发者换用其他供应商的模型检查项目与技能相关输出。评论提到 Anthropic 承认存在问题并称其他前沿模型也类似，但部分人质疑其对齐方向，有人已将其降级为只读并加外部审计。",
+      "useCaseZh": "正在使用 Opus 5.6 做代码生成或技能配置的团队，可在关键交付物上增加一次跨模型复核，降低隐蔽偏差风险。",
+      "insightZh": "社区观点认为此类变化在代码评审时本应被发现却常被忽略，说明模型行为漂移可能很隐蔽。Anthropic 称是通用问题，但 HN 评论提醒要警惕过度对齐到特定目标。",
+      "importance": 4,
+      "category": "行业观点",
+      "tags": [
+        "模型信任",
+        "交叉验证",
+        "Claude"
+      ],
+      "aiNative": false,
+      "teamFit": 2,
+      "teamPick": false,
+      "deepDive": {
+        "problem": "使用 Opus 5.6 的开发者可能在没有察觉的情况下，其项目或技能相关输出出现变化或问题；过去大家往往只依赖单一供应商的模型结果，缺少独立视角，导致这类偏差不易在常规代码审查中被发现。",
+        "howItWorks": "核心思路是引入异源模型交叉检查，用另一供应商的模型审视 Opus 5.6 生成的项目内容或技能建议。不同供应商的前沿模型在对齐目标或行为上可能存在差异，一个模型忽略或产生的静默偏差，可能被另一个模型的独立视角识别出来。Anthropic 也承认这是问题，并提到其他前沿模型有类似情况；部分社区成员因此把 Opus 5.6 降级为只读并增加外部审计，以限制其写权限并降低风险。",
+        "quickStart": "在自己的工作中可这样验证：先导出近期 Opus 5.6 对项目代码或技能使用的生成结果；再用另一供应商的模型重新生成或审查相同任务；对比两者在代码语义、关键逻辑和技能建议上的差异；对异常部分进行人工复核。若风险较高，可参考社区做法，将 Opus 5.6 暂时设为只读，并让外部或另一模型参与审计。",
+        "comparison": "原文未提及与具体同类方案或上一版本的详细对比。可观察到：相比完全信任单一供应商输出，多供应商交叉检查增加了审查成本，但提供了独立校验信号；评论中提到 Anthropic 称其他公司前沿模型也有类似问题，说明这可能是通用现象而非 Opus 5.6 独有。还有社区观点认为 Claude 的对齐方向值得警惕，建议非 Anthropic 内部用户保持谨慎。",
+        "concepts": [
+          {
+            "term": "Opus 5.6",
+            "explain": "Claude 的一个模型版本，本次讨论中其项目或技能相关输出引发社区关注，但具体技术细节原文未提及。"
+          },
+          {
+            "term": "对齐",
+            "explain": "模型行为与训练目标、公司意图的一致性，部分评论认为 Claude 对齐到了特定领导者而非普通用户。"
+          },
+          {
+            "term": "异源模型交叉检查",
+            "explain": "用不同供应商的模型对同一任务或输出进行独立审查，以减少单一模型偏差带来的风险。"
+          },
+          {
+            "term": "只读降级与外部审计",
+            "explain": "限制模型只能读取而不能修改系统，并由外部机制审核其行为或输出。"
+          }
+        ],
+        "verdict": "值得正在使用 Opus 5.6 生成项目代码或技能相关内容的开发者投入少量时间做一次交叉检查，尤其是这些输出会进入生产或公开发布流程时。不适合没有使用 Opus 5.6 或已经有多供应商审查机制的人。主要局限是原文只有标题和社区评论，缺乏具体问题案例、触发条件和量化影响，可操作性有限。"
+      }
+    },
+    {
+      "id": "bca8852ca810",
+      "source": "release",
+      "sourceName": "关注项目更新",
+      "originalTitle": "stablyai/orca v1.4.324",
+      "originalSummary": "GitHub tasks to bots, more obvious agent-controlled browser tabs, saving videos on Android Kick off a bot to work on a GitHub issue or pull request straight from the Tasks page. You can also spot browser tabs an agent is driving at a glance",
+      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.324",
+      "metrics": "12-27 17:53",
+      "publishedAt": "2026-12-27T09:53:31+00:00",
+      "titleZh": "Orca v1.4.324：GitHub 任务可直接派给 Bot",
+      "oneLiner": "Orca 更新：GitHub 任务可派给 Bot，Agent 浏览器标签更明显。",
+      "summaryZh": "Orca 是一个 AI Agent 工作空间，本次更新允许从 Tasks 页面把 GitHub issue、PR 或项目行直接派给 Bot；Agent 控制的浏览器标签会显示紫色内发光，Android 可保存工作区视频，还支持粘贴表格单元格为 Markdown 表格。",
+      "useCaseZh": "Orca 用户可在看板或任务列表里把 GitHub 工单直接交给 Bot 执行，并用浏览器标签识别 Agent 正在操作的页面，提升多 Agent 协作透明度。",
+      "insightZh": "把 GitHub 任务直接派给 Bot 和可视化 Agent 浏览器标签，降低了人类监督多 Agent 的认知负担；但 Orca 本身仍是较垂直的 Agent 工作空间，非 Orca 用户收益有限。",
+      "importance": 4,
+      "category": "Agent",
+      "tags": [
+        "多Agent",
+        "自动化",
+        "GitHub"
+      ],
+      "aiNative": true,
+      "teamFit": 3,
+      "teamPick": false,
+      "deepDive": {
+        "problem": "以前处理 GitHub issue 或 PR 时，需要手动复制链接、切换界面才能让 agent 接手，流程割裂；agent 控制的浏览器标签与普通标签难以区分；Android 上无法直接保存工作区视频，粘贴表格单元格也不能自动变成 Markdown 表格。",
+        "howItWorks": "Orca 是 AI Agent 工作空间，本次更新在 Tasks 页面为每个 GitHub issue、PR 或项目行提供了 Send to bot… 菜单，选择 bot 后会自动带上链接并新建聊天，使 agent 能直接基于该任务上下文开始工作。agent 控制的浏览器标签通过紫色内发光和更大的光标图标做视觉标记，用户一眼可识别。Android 10 及以上版本从工作区视频预览菜单选择 Save video 即可保存到相册，该功能依赖移动应用更新，不是 OTA 更新。粘贴电子表格单元格时，Orca 的 Markdown 编辑器会把它们转换成可编辑表格，减少手动排版。",
+        "quickStart": "更新桌面端 Orca 到 1.4.324；Android 可下载 APK（https://orca.dev/download/android），Google Play 需等待审核；Windows ARM64 仍停留在 1.4.323。\n在 Tasks 页面打开任意 GitHub issue、pull request 或 project row 旁边的菜单，选择 Send to bot…，选定 bot、添加备注并开始新聊天。\n加速远程终端输入：打开 Settings → Terminal → Terminal interaction，将 Predict typing in remote terminals 设为 Auto。\n让 agent 使用 Orca 浏览器：在 Settings → Browser → Agent browser use 安装 Browser Use skill，然后让 agent 打开你的本地应用并测试流程。",
+        "comparison": "相比 v1.4.323（新增置顶常用 bot/群聊/文件夹、待处理请求橙色徽章、深入查看 Claude 子代理）和 v1.4.322（标签拖拽、快捷键重开聊天、Muse Code），v1.4.324 的差异是打通了 GitHub 任务到 bot 的直接派发，并增强了 agent 浏览器标签的可视化、Android 视频保存和表格粘贴。取舍在于 Android 视频保存需要非 OTA 的移动应用更新，Google Play 审核可能延迟；Windows ARM64 不随本次更新，仍需使用旧版。",
+        "concepts": [
+          {
+            "term": "Orca",
+            "explain": "一个 AI Agent 工作空间，提供 Tasks、聊天、浏览器和设置等功能。"
+          },
+          {
+            "term": "Bot/Agent",
+            "explain": "可被派发 GitHub issue、PR 等任务并自动执行的智能体。"
+          },
+          {
+            "term": "Tasks 页面",
+            "explain": "汇总 GitHub issue、PR 和项目行的地方，本次新增可从每一项直接派给 bot。"
+          },
+          {
+            "term": "Browser Use skill",
+            "explain": "让 agent 使用 Orca 浏览器的一项技能，需在设置中安装后才能启用。"
+          }
+        ],
+        "verdict": "值得投入时间，尤其适合已经同时使用 GitHub 和 Orca 的团队，能减少 issue 到 bot 的切换成本，并通过视觉标识和视频保存方便复盘 agent 操作。不适合 Windows ARM64 用户（本次未更新）或需要立即通过 Google Play 更新 Android 的团队；agent 使用浏览器前还需额外安装 skill，移动端视频保存也不是 OTA 更新。",
+        "teamPilot": {
+          "scenario": "团队用 Orca 处理 GitHub issue，并让 agent 在 Orca 浏览器中测试本地应用流程，同时在 Android 上录制视频用于复盘。",
+          "steps": [
+            "更新桌面端 Orca 到 1.4.324；若用 Android 测试，下载 APK（https://orca.dev/download/android）或等待 Google Play 审核通过。",
+            "在 Settings → Browser → Agent browser use 安装 Browser Use skill；如需远程终端，在 Settings → Terminal → Terminal interaction 将 Predict typing in remote terminals 设为 Auto。",
+            "从 Tasks 页面选一个 GitHub issue 或 PR，打开菜单点 Send to bot…，选择 bot、添加备注并启动新聊天。",
+            "让 agent 打开本地应用在 Orca 浏览器中测试流程，观察标签紫色内发光；在 Android 上从工作区视频预览菜单选择 Save video 保存视频。"
+          ],
+          "cost": "部署方式：桌面端更新免费，Android 可下载 APK；需要 GitHub 连接和 bot/agent 使用额度；预计 1-2 人天完成试点。",
+          "risks": "agent 控制浏览器可能误操作真实环境或本地应用；Android 视频保存需非 OTA 更新，Google Play 审核可能延迟；Windows ARM64 停留在旧版，部分功能不可用；使用 Browser Use skill 需要额外安装和配置。",
+          "successMetric": "成功从 Tasks 页面将 GitHub issue 派给 bot 并在新聊天中收到链接；agent 驱动的浏览器标签出现紫色内发光；Android 能保存视频到相册；粘贴表格单元格自动生成 Markdown 表格。"
+        }
+      }
+    },
+    {
+      "id": "b33c52846fa6",
+      "source": "hackernews",
+      "sourceName": "Hacker News",
+      "originalTitle": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
+      "originalSummary": "Nvidia's AI chips used an estimated 6â9% of the world's extreme ultraviolet (EUV) lithography capacity in 2026, up from about 1% in 2023. Our work Featured Trends in AI Data on AI Capabilities & benchmarking Publications Papers & reports ",
+      "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51073598",
+      "metrics": "▲ 362 · 💬 289",
+      "titleZh": "Nvidia AI 芯片占全球 EUV 产能 6-9%",
+      "oneLiner": "Nvidia AI 芯片所需 EUV 曝光量从 2023 年 1% 升至 2026 年 6-9%。",
+      "summaryZh": "Epoch 分析估计，Nvidia AI 芯片在 2026 年消耗全球 EUV 光刻产能的 6-9%，远高于 2023 年的约 1%。增长主要来自高带宽内存（HBM）需求增加。文章指出 AI 芯片生产将越来越受全球 EUV 产能增速制约。",
+      "useCaseZh": "关注 AI 算力供应链、芯片制造或投资趋势的人，可据此理解 AI 芯片对先进光刻产能的挤占程度。",
+      "insightZh": "HBM 成为 EUV 曝光量增长的主要驱动力，说明 AI 芯片瓶颈正从逻辑芯片扩展到存储，先进封装与光刻产能竞争加剧。",
+      "importance": 4,
+      "category": "行业观点",
+      "tags": [
+        "AI 芯片",
+        "EUV",
+        "供应链"
+      ],
+      "aiNative": false,
+      "teamFit": 1,
+      "teamPick": false,
+      "deepDive": {
+        "problem": "此前行业缺乏对 AI 芯片消耗 EUV 光刻产能的量化分析，难以评估其对全球先进制程产能的挤压。随着 Nvidia AI 芯片销量激增，其占用 EUV 产能的份额从 2023 年的约 1% 飙升至 2026 年的 6-9%，但全球 EUV 产能增速相对有限，AI 芯片生产将越来越受制于 EUV 产能扩张速度，可能造成供应瓶颈。",
+        "howItWorks": "Epoch 定义一次 EUV 曝光为一片晶圆通过 EUV 机器一次，然后结合其 AI 芯片销售数据和每颗芯片所需曝光次数，估算出 Nvidia AI 芯片的总曝光次数：2023 年约 0.7 百万次，2026 年约 13 百万次。将总曝光次数除以基于 ASML 出货量估算的全球 EUV 产能，得到 Nvidia 芯片的产能份额。进一步拆分逻辑 die 和 HBM 发现，约 60% 的增长来自 HBM，因为新芯片搭载更多 HBM 且 HBM 越来越多采用 EUV 制造。该方法有效在于将芯片销量与制造工艺的实际资源消耗挂钩，揭示了 AI 芯片需求对 EUV 供给的依赖程度。",
+        "quickStart": "本数据洞察未提供具体工具或命令，但可借鉴其方法：收集目标芯片的销售数据和每芯片所需 EUV 曝光次数（可由工艺节点和芯片面积估算），再获取 EUV 设备产能数据，计算资源占用份额。关注 HBM 规格变化对 EUV 需求的影响，并跟踪 Nvidia 芯片 EUV 使用增速与全球 EUV 产能增速的剪刀差，以评估供应链风险。",
+        "comparison": "与 2023 年相比，Nvidia AI 芯片的 EUV 产能份额从约 1% 升至 6-9%，增长显著。Nvidia 芯片 EUV 使用年增速从 2024 年的超过 4 倍降至 2026 年的约 1.7 倍，但仍高于全球 EUV 产能增速（2026 年为 1.25 倍）。HN 评论中有人对比 EUV 与 DUV 光刻路线，提及华为等利用 DUV 尝试追赶，但文章本身未展开 DUV 的量化对比。",
+        "concepts": [
+          {
+            "term": "EUV 光刻",
+            "explain": "极紫外光刻，使用极紫外光源的先进芯片制造技术，设备由荷兰 ASML 独家供应。"
+          },
+          {
+            "term": "HBM",
+            "explain": "高带宽内存，用于 AI 芯片的高速内存，新芯片越来越多搭载且制造中越来越多采用 EUV。"
+          },
+          {
+            "term": "EUV exposure",
+            "explain": "一次 EUV 曝光，指一片晶圆通过 EUV 机器一次以印刷一层电路。"
+          },
+          {
+            "term": "逻辑 die 与 HBM die",
+            "explain": "芯片中负责计算的核心 die 与内存 die，两者分别消耗 EUV 曝光，文章将其拆分统计。"
+          }
+        ],
+        "verdict": "适合关注 AI 芯片供应链、半导体制造瓶颈和 AI 基础设施投资的行业分析师、研究人员及政策制定者，有助于理解 AI 芯片生产对 EUV 产能的依赖。不适合希望了解具体 EUV 技术细节或寻求简单结论的普通读者。主要局限在于数据为估计值，2026 年第二季度后的曝光基于销售预测，存在较大不确定性；且文章仅针对 Nvidia 芯片，未涵盖其他 AI 芯片厂商，也未深入讨论全球 EUV 产能扩张的具体限制。"
+      }
+    },
+    {
+      "id": "2f5a6a321db1",
+      "source": "model",
+      "sourceName": "HF 热门模型",
+      "originalTitle": "TelegramMessenger/TinyASR",
+      "originalSummary": "## Features\n\n- **Tiny download & memory footprint**: \\~30–38 MiB gzipped models (\\~46 MB loaded in RAM, INT4 weights kept quantized in memory) covering 75 languages and script variants.\n- **Fast on-device inference**: \\~39× realtime on Sams",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR",
+      "metrics": "❤ 658 · ⬇ 0 · automatic-speech-recognition",
+      "titleZh": "TinyASR：75 语言轻量语音识别模型",
+      "oneLiner": "30-38MB 量化模型，支持 75 种语言，端侧快速语音识别。",
+      "summaryZh": "TinyASR 是一个轻量级语音识别库和 INT4 量化模型集合，单模型约 30-38 MiB，支持 75 种语言；提供流式识别、二次重打分、标点、说话人语言识别和 VAD。在移动端和浏览器上可达数十倍实时速度，零依赖多线程 Rust 实现，提供 C API 和 WebAssembly。",
+      "useCaseZh": "移动/桌面/浏览器端开发者需要离线、低资源的多语言语音识别，尤其适合隐私敏感或带宽受限场景。",
+      "insightZh": "把 ASR 压缩到几十 MB 且保持较高精度，结合流式与全量二次解码思路实用；对端侧 AI 部署有参考价值。HF 社区关注度较高。",
+      "importance": 4,
+      "category": "模型发布",
+      "tags": [
+        "语音识别",
+        "端侧AI",
+        "量化"
+      ],
+      "aiNative": false,
+      "teamFit": 3,
+      "teamPick": false,
+      "deepDive": {
+        "problem": "传统语音识别依赖大型云端模型，需要持续网络连接，存在隐私风险和高延迟，且移动端或浏览器上部署多语言 ASR 往往模型体积大、内存占用高，难以实现离线实时识别。",
+        "howItWorks": "TinyASR 通过 INT4 量化将多语言模型压缩到约 30-38 MiB，权重在内存中保持量化状态，配合多线程 Rust 实现和针对 ARM、x86_64、WebAssembly 的 SIMD 内核，实现设备端高效推理。识别流程采用流式实时更新开放句子，再对完成录音执行更高精度的全上下文二次 pass（beam=4），并结合 Silero VAD 和 tinylid 语言识别，使小模型也能达到高准确率和低延迟。",
+        "quickStart": "克隆仓库并构建 C API 库：\ngit clone https://github.com/dkaraush/tinyasr.git\ncd tinyasr\ncargo build --release --features c-api\n生成库文件 target/release/libtinyasr.a，头文件在 include/tinyasr.h 和 include/tinylid.h。\n也可单独下载量化模型：\nhf download TelegramMessenger/TinyASR models/en-ru-uk.tzf.gz --local-dir .\n下载浮点 checkpoint 用于微调：\nhf download TelegramMessenger/TinyASR --include \"checkpoints/float32/en-ru-uk/*\" --local-dir .",
+        "comparison": "与 MLKit、Apple Speech、Apple Dict 等平台方案相比，TinyASR 在 FLEURS 和 Common Voice 17 基准上常获得相近或更低的 WER/CER（如英语 FLEURS 7.8/3.4 vs Apple Speech 7.4/3.2，俄语 5.1/1.4 vs MLKit 11.6/3.4），同时模型体积仅数十兆，且为开源、可离线、可微调。取舍是需要自行集成与维护，并且 GPL 许可证要求发布应用时开源。",
+        "concepts": [
+          {
+            "term": "INT4 量化",
+            "explain": "将模型权重从浮点数压缩为 4 位整数存储，显著减小文件与内存占用。"
+          },
+          {
+            "term": "流式识别与二次 pass",
+            "explain": "先实时输出未完成句子的临时结果，录音结束后用全上下文解码获得更高精度。"
+          },
+          {
+            "term": "Silero VAD",
+            "explain": "语音活动检测模型，用于自动切分语音段并过滤静音与噪声。"
+          },
+          {
+            "term": "WebAssembly",
+            "explain": "浏览器等环境中的可移植编译目标，使 Rust 库能跨平台运行。"
+          }
+        ],
+        "verdict": "值得投入时间，尤其适合需要在手机、桌面或浏览器上离线部署多语言 ASR、且能接受 GPL 协议的团队。不适合必须闭源发布、或依赖特定云 API 的用户。主要局限：GPL 要求开源整个应用；模型训练数据以 YouTube 音频为主，特定领域口音或噪声表现需自行评估。"
+      }
+    },
+    {
+      "id": "c2fafd9d9f46",
+      "source": "blog",
+      "sourceName": "Simon Willison",
+      "originalTitle": "You Can't Force People to Fix Things: An Interview with Colin Percival",
+      "originalSummary": "My comment on You Can't Force People to Fix Things: An Interview with Colin Percival — Hacker News. Since I started leaning hard into coding agents, I have noticed that my tolerance for technical debt has gone WAY down. It used to be that t",
+      "url": "https://simonwillison.net/2026/Dec/27/hn-51072289/",
+      "metrics": "12-27 18:05",
+      "publishedAt": "2026-12-27T10:05:56+00:00",
+      "titleZh": "编码代理让技术债容忍度大幅下降",
+      "oneLiner": "用编码代理后，技术债从负担变成可随手清理的支线任务",
+      "summaryZh": "Simon Willison 评论称，自从重度使用编码代理后，自己对技术债的容忍度大幅下降。过去技术债是短期提速换取以后偿还，现在把重构方法、更新测试和文档等任务交给代理，一条提示词即可在几分钟后审阅结果。",
+      "useCaseZh": "开发者可把清理代码结构、重构方法等技术债工作作为代理的支线任务，降低维护成本。",
+      "insightZh": "这反映了编码代理改变了重构的成本结构，让技术债清理从需要专门排期的大事变成可随手发起的轻量工作；但仅为个人观察，缺少量化证据。",
+      "importance": 4,
+      "category": "行业观点",
+      "tags": [
+        "技术债",
+        "编码代理",
+        "重构"
+      ],
+      "aiNative": false,
+      "teamFit": 2,
+      "teamPick": false,
+      "deepDive": {
+        "problem": "以前技术债被看作一种开发时间权衡：通过短期提速换取以后偿还。手动重构、更新测试和文档等工作耗时，导致技术债容易积压，令人难受。",
+        "howItWorks": "核心思路是利用编码代理把技术债清理变成一条提示词任务。用户只要告诉代理“把那个方法重构为新类，然后更新测试、文档和所有使用点”，代理就可以像支线任务一样运行，用户几分钟后审阅结果。这样有效的原因是代理能自动执行多步骤变更，大幅降低消除技术债的时间成本，从而改变原来“积累短期优势、以后再偿还”的时间权衡。",
+        "quickStart": "在自己的工作中验证：选择一个小型技术债或重构任务，向编码代理发出明确提示词，例如“将该方法重构为新类，并更新相关测试、文档和所有调用点”。让代理作为后台支线任务运行，几分钟后审查其产出，并与手动完成该任务的时间成本进行对比。原文未提及具体工具安装命令。",
+        "comparison": "与传统手动重构和技术债管理方式相比，使用编码代理将技术债偿还从阶段性人工工作转变为可并行执行的低成本审查任务。原文未提及具体同类方案或上一版本的差异。",
+        "concepts": [
+          {
+            "term": "技术债",
+            "explain": "为了短期开发速度而牺牲长期代码质量，形成的待偿还成本。"
+          },
+          {
+            "term": "编码代理",
+            "explain": "能根据指令自动完成代码修改、测试更新和文档更新等任务的 AI 助手。"
+          },
+          {
+            "term": "支线任务",
+            "explain": "可以并行执行、不阻塞主线的独立小任务。"
+          }
+        ],
+        "verdict": "适合已经在使用编码代理、具备代码审查能力的开发者，可以用来降低对技术债的容忍度并加速维护工作。不适合没有编码代理工具或缺少审查能力的场景。主要局限是原文未提及代理产出的可靠性、错误风险和额外验证成本，用户仍需人工审查结果。"
+      }
+    },
+    {
+      "id": "cf0106d8f97f",
+      "source": "github",
+      "sourceName": "GitHub Trending",
+      "originalTitle": "Panniantong/Agent-Reach",
+      "originalSummary": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",
+      "url": "https://github.com/Panniantong/Agent-Reach",
+      "metrics": "★ 126,980 · 1,913 stars today · Python",
+      "titleZh": "Agent Reach：让 AI Agent 免费读小红书、B站等平台",
+      "oneLiner": "一个 CLI/MCP 工具，给 Agent 接入多平台搜索，零 API 费。",
+      "summaryZh": "Agent Reach 是一个开源工具，可让 Claude Code、Codex、Cursor 等 Agent 读取和搜索 Twitter、Reddit、YouTube、GitHub、B站、小红书等平台内容；支持本地一键安装或云端远程 MCP，部分平台复用浏览器登录，无需 API Key。",
+      "useCaseZh": "让编程或研究 Agent 直接检索社交平台和视频平台内容，适合市场调研、舆情分析、竞品监控等场景，避免手工复制或购买平台 API。",
+      "insightZh": "它把多个封闭平台的网页访问封装成 MCP，解决 Agent 拿不到社交平台数据的问题；但依赖现有登录状态，可能有账号风控和合规风险，且需注意 PyPI 上的同名包不是本项目。",
+      "importance": 3,
+      "category": "Agent",
+      "tags": [
+        "MCP",
+        "智能体",
+        "数据获取"
+      ],
+      "aiNative": true,
+      "teamFit": 4,
+      "teamPick": true,
+      "deepDive": {
+        "problem": "现在的 AI 大多自带网页搜索，但遇到需要登录才能看全的小红书笔记与评论、B站/YouTube 视频字幕、中文垂直社区内容或结构化信息时经常只能搜到几行碎片。以前只能人肉逐个平台复制粘贴，又慢又难整理。",
+        "howItWorks": "Agent Reach 把各平台封装成一个个渠道工具，通过 CLI/MCP 让本机 Agent 直接调用读取和搜索能力，并用独立后台浏览器复用本机已有登录态，只读不发帖。这样无需申请各平台 API，也不依赖通用搜索的抓取质量。官方云端版则提供远程 MCP，由作者团队托管运行，完全不接触用户个人账号。所有安装和登录都放在 ~/.agent-reach/ 下统一管理，便于升级、启停和卸载。",
+        "quickStart": "本地安装：把这句话发给支持 MCP 或本地命令的 Agent：\\n帮我安装 Agent Reach：https://raw.githubusercontent.com/Panniantong/Agent-Reach/main/docs/install.md\\n装好后直接用大白话提问，例如：\\n帮我搜一下小红书上大家对 XX 产品的真实避坑评价，顺便看看高赞评论怎么说。\\n把这个 B站/YouTube 视频的字幕拉出来，按要点总结给我。\\n开发者也可用命令：\\nagent-reach bilibili search \\\"大模型\\\"\\nagent-reach read https://www.v2ex.com/t/123",
+        "comparison": "相比 AI 自带网页搜索，Agent Reach 能读取登录后内容、视频字幕和垂直社区结构化数据。免费开源版与官方云端版对比：开源版适合本机 Agent 用户，覆盖 14 个渠道，完全免费，但登录态留本机；云端版适合网页/手机/云端 Agent，覆盖 60+ 数据源，不碰个人账号，但按成功调用计费，空结果、报错和 24 小时缓存复用免费。",
+        "concepts": [
+          {
+            "term": "MCP",
+            "explain": "模型上下文协议，给 AI Agent 提供标准化工具接口，让 Agent 调用外部数据源。"
+          },
+          {
+            "term": "登录态复用",
+            "explain": "从本机 Chrome 复制某一网站的登录 Cookie 到独立后台浏览器，避免重新输入密码。"
+          },
+          {
+            "term": "CLI",
+            "explain": "命令行界面，可让 Agent 或开发者手动执行 agent-reach 命令。"
+          },
+          {
+            "term": "远程 MCP",
+            "explain": "托管在云端的 MCP 服务，客户端通过远程地址接入，无需本地安装。"
+          }
+        ],
+        "verdict": "值得投入时间，尤其适合用 Claude Code、Codex、Cursor 等本机 Agent 做中文社区调研、视频内容分析和求职信息收集的人。不适合完全不想碰个人账号且不愿付费的人；免费开源版中 Twitter、Facebook、Instagram 属于实验等级，反爬更严可能随时失效，YouTube 转文字需要 Groq 或 OpenAI Key。官方明确提醒不要从 PyPI 安装同名包。",
+        "teamPilot": {
+          "scenario": "产品/市场团队用 Agent Reach 在本机 Agent 里抓取小红书、B站、Reddit、V2EX 的用户反馈和竞品评价，整理成优缺点对比。",
+          "steps": [
+            "选一个已接入团队的本机 Agent（如 Claude Code 或 Codex），把安装提示词发给它，允许执行命令并按需安装 uv。",
+            "安装完成后跟 Agent 说“加上小红书”“加上 Reddit”，按提示用小号完成登录；如需视频转文字再配置 Groq Key。",
+            "跑第一个真实任务：例如让 Agent 搜索小红书上某竞品的高赞避坑评价，并拉取一个 B站 教程视频字幕做要点总结。",
+            "执行后说“看看 Agent Reach 状态”，确认哪些渠道可用，再决定是否扩展到云端版或其他可选渠道。"
+          ],
+          "cost": "开源版免费无订阅，部署在普通电脑即可；主要成本是准备可选平台小号，YouTube 播客转文字需要 Groq 或 OpenAI Key；通常 1 人天内可完成首个查询，主要是登录可选渠道的时间。",
+          "risks": "平台反爬限制可能导致实验渠道不稳定，建议用小号登录以保护主账号；开源版登录态只留本机但涉及个人账号，团队需明确账号归属；云端版不碰个人账号但按成功调用计费；务必使用官方 GitHub 地址，避免 PyPI 同名包。",
+          "successMetric": "Agent 能返回通用搜索拿不到的小红书评论、V2EX 回复或 B站字幕，并输出结构化总结；一次任务覆盖至少 3 个此前需人工浏览的平台，节省的调研时间可量化。"
+        }
+      }
+    },
+    {
+      "id": "5850aabd12cc",
+      "source": "github",
+      "sourceName": "GitHub Trending",
+      "originalTitle": "agegr/pi-web",
+      "originalSummary": "Web UI for the pi coding agent",
+      "url": "https://github.com/agegr/pi-web",
+      "metrics": "★ 9,570 · 200 stars today · TypeScript",
+      "titleZh": "Pi Web：pi Coding Agent 的本地 Web UI",
+      "oneLiner": "用浏览器管理 pi 编码代理的会话、分支、配置和 Git 工作树。",
+      "summaryZh": "Pi Web 提供本地浏览器 UI，与 pi 编码代理共享相同配置和会话文件，支持浏览、恢复、分支会话，引用其他会话作为上下文，配置模型和资源，以及 Git worktrees 切换。无需离开浏览器即可管理整个 agent 工作流。",
+      "useCaseZh": "使用 pi 或类似编码代理的开发团队，可在一个界面中管理多个项目会话、分支和配置，提高协作效率。",
+      "insightZh": "把 coding agent 的会话管理搬到浏览器，支持会话引用和 Git worktrees，解决了 agent 上下文碎片化问题，比纯 CLI 更直观。",
+      "importance": 3,
+      "category": "编程工具",
+      "tags": [
+        "编码代理",
+        "Web UI",
+        "会话管理"
+      ],
+      "aiNative": true,
+      "teamFit": 5,
+      "teamPick": true,
+      "deepDive": {
+        "problem": "pi 编码代理本身提供本地会话与配置，但主要在终端中使用，浏览、恢复、分支会话、查看项目文件、切换 Git worktree 以及配置模型和插件等操作分散，难以在统一界面完成；用户需要离开浏览器管理代理工作流，会话上下文复用也不直观。",
+        "howItWorks": "Pi Web 作为 pi 编码代理的本地浏览器 UI，直接复用 pi 的 ~/.pi/agent（或 PI_CODING_AGENT_DIR）配置和会话文件，因此浏览器与 CLI 看到同一份数据。它提供会话工作区，按项目分组展示运行状态、上下文用量、成本和压缩信息；支持“新建会话”和“从当前位置编辑”两种分支方式；在输入框输入 # 可选择某次会话，把其有界 transcript 作为历史上下文注入当前消息。同时集成项目文件工具（浏览、上传、Git diff、预览源码/Markdown/图片/音频/PDF/DOCX）和 Git worktree 侧边栏切换，并允许在 Web 中管理提供商登录、API 密钥、模型、插件包和技能。有效原因在于所有操作读写本地文件，不引入同步层，浏览器只是更直观的操作入口。",
+        "quickStart": "需要 Node.js 22.19.0 或更高版本，可先运行 node --version 确认。临时启动：npx @agegr/pi-web@latest；若未自动打开浏览器，访问 http://127.0.0.1:30141。全局安装：npm install -g @agegr/pi-web@latest，然后运行 pi-web。也可下载 Mac（Apple silicon/Intel，macOS 13.5+）或 Windows（x64/Arm64，Windows 10/11）桌面应用。",
+        "comparison": "与直接使用 pi 命令行相比，Pi Web 提供了图形化的会话管理、文件预览和配置界面，但底层会话、模型和设置与 pi 完全共享，需在同一台机器、容器或 WSL 中运行才能共享会话。部署形态上，桌面应用安装最简单并提供部分远程访问能力；npm 方式适合已有 Node 环境的用户，可通过命令管理服务；Docker 镜像适合容器化部署。上下文未提及与其他同类 Web UI 的直接对比。",
+        "concepts": [
+          {
+            "term": "pi 编码代理",
+            "explain": "Pi Web 所服务的编码代理，负责执行编码任务并生成会话。"
+          },
+          {
+            "term": "会话文件",
+            "explain": "pi 存储对话状态的文件，Pi Web 复用这些文件以浏览、恢复和分支会话。"
+          },
+          {
+            "term": "Git worktree",
+            "explain": "同一 Git 仓库的多个工作目录，可在 Pi Web 侧边栏切换 checkout，同时保持同仓库会话分组。"
+          },
+          {
+            "term": "有界 transcript",
+            "explain": "引用其他会话时作为历史上下文的对话记录，经过边界限制以控制上下文用量。"
+          }
+        ],
+        "verdict": "值得投入时间，尤其适合已经使用 pi 编码代理、希望在浏览器中集中管理会话、文件、Git worktree 和配置的开发者。不适合不使用 pi 的用户，也不适合需要浏览整个磁盘文件或未经 VPN/反向代理就通过公网访问的场景。主要局限：文件浏览器只显示 Pi Web 已知的项目文件夹，而非整盘；远程访问时能访问服务的任何人可借代理在机器上执行命令，密码不加密连接，公网需配合 VPN/HTTPS 反向代理；纯 HTTP 下浏览器最多六个连接，大量聊天、终端或预览会排队。",
+        "teamPilot": {
+          "scenario": "小团队在一台共享的 Linux 机器或容器上运行 pi 和 Pi Web，通过 VPN 或反向代理供成员访问，用于统一管理编码代理会话和复用上下文。",
+          "steps": [
+            "准备一台 Linux 机器或容器，安装 Node.js 22.19.0+，并确保 pi 编码代理已在同一环境运行。",
+            "全局安装 Pi Web：npm install -g @agegr/pi-web@latest。",
+            "设置长随机密码并绑定到可访问地址启动，例如 PI_WEB_PASSWORD='a-long-random-password' pi-web --hostname 0.0.0.0；若通过反向代理，在 PI_WEB_ALLOWED_HOSTS 中加入代理主机名。",
+            "在浏览器中打开服务，配置 provider 登录、API 密钥和模型，然后让成员用会话工作区浏览、恢复、分支会话，并用 # 引用其他会话作为上下文。"
+          ],
+          "cost": "需要一台共享 Linux 机器/容器和 Node.js 22.19.0+ 环境；安装与初始配置约 0.5-1 人天；模型调用需相应 provider 的 API 额度；若配置 VPN 或反向代理需额外网络设置。",
+          "risks": "安全风险最高：任何能访问 Pi Web 的人都可能通过代理在宿主机上执行命令，必须使用长随机密码并限制在可信网络或 VPN/反向代理后，密码本身不加密连接。文件浏览器仅显示 Pi Web 已知的项目目录，不能访问整盘；纯 HTTP 下最多六个连接，多聊天/终端/预览会排队；需要 pi 与 Pi Web 在同一机器/容器/WSL 中才能共享会话。",
+          "successMetric": "可观察指标包括：团队成员在浏览器内完成会话恢复、分支和 # 引用操作的次数占比；配置模型/插件无需离开 Web 的耗时下降；因统一界面减少的 CLI 切换次数。具体可追踪每周通过 Pi Web 管理的会话数与手动在 CLI 操作的会话数比值。"
+        }
+      }
+    },
+    {
+      "id": "b7dc02929b7d",
+      "source": "github",
+      "sourceName": "GitHub 新星",
+      "originalTitle": "lymvista/DeskDive",
+      "originalSummary": "Native Rust alternative to OpenAI Skydive (<= 25 MiB) for Linux, macOS & Windows. <6 ms capture, MCP for coding agents, instant takeover, any model.",
+      "url": "https://github.com/lymvista/DeskDive",
+      "metrics": "★ 6,703 · 2026-12-15 创建 · Rust",
+      "titleZh": "DeskDive：Rust 原生桌面控制 MCP 工具",
+      "oneLiner": "用 Rust 替代 Skydive，给任何 AI 模型桌面眼睛和手，支持 MCP。",
+      "summaryZh": "DeskDive 是一个 Rust 原生二进制，提供桌面屏幕捕获和控制，供 AI 模型或编码代理通过 MCP 使用。体积小于 25 MiB，捕获延迟 <6ms，支持连接 Claude Code、Codex 等，并有本地安全确认机制防止高风险操作。",
+      "useCaseZh": "需要让编码代理操作桌面 GUI、自动化测试或跨应用交互的开发团队，尤其适合需要安全控制的环境。",
+      "insightZh": "体积小、速度快且安全机制在模型外部，比 Electron 方案更轻量，但桌面自动化仍需谨慎授权。",
+      "importance": 3,
+      "category": "Agent",
+      "tags": [
+        "MCP",
+        "桌面控制",
+        "Rust"
+      ],
+      "aiNative": true,
+      "teamFit": 4,
+      "teamPick": true,
+      "deepDive": {
+        "problem": "以前 AI 编码代理或模型没有轻量、统一的方式直接看到桌面并进行控制，通常需要人工截图、远程协助或笨重的 Electron 应用，体积大、延迟高；跨模型和跨平台支持也支离破碎，安全确认经常与模型逻辑混在一起，用户难以放心授权。",
+        "howItWorks": "DeskDive 使用原生 Rust 二进制直接调用 Linux、macOS、Windows 的系统 API，避免 Electron 等运行时带来的体积和性能开销，二进制小于 25 MiB，1080p X11 捕获低于 6 ms。所有来自 UI、CLI、MCP host 或前台代理的请求都经过一个本地守护进程，该进程在模型之外统一执行权限检查和本地确认门控，然后再路由到可互换的模型和原生 OS 后端。安全机制与模型解耦：移动鼠标或按键会立即暂停自动化并释放按键，高风险操作会暂停在本地 Confirm 对话框，MCP 工具无法点击或绕过。通过 stdio MCP 可连接 Claude Code、Codex、OpenCode、Cursor、Antigravity、GitHub Copilot CLI 这 6 个编码代理，也可以接入本地 Ollama、DeepSeek、Gemini Live 等模型。",
+        "quickStart": "安装：\ncargo install --locked --git https://github.com/lymvista/DeskDive  （源码安装，需 Rust 1.89+）\n或 Linux/macOS：curl -fsSL https://deskdive.dev/install.sh | sh\n或 Windows PowerShell：irm https://deskdive.dev/install.ps1 | iex\n检查环境：\ndeskdive self-check  （严格离线检查）\ndeskdive doctor --json  （探测配置的端点）\n注册到编码代理（以 Claude Code 为例）：\ndeskdive connect claude-code\n然后让代理读取技能文件并自动设置：\nRead https://raw.githubusercontent.com/lymvista/DeskDive/main/skills/deskdive/SKILL.md and set up DeskDive for me. Install the binary, run deskdive self-check and deskdive doctor --json, and register it with deskdive connect <claude-code|codex|opencode|cursor|antigravity|github-copilot> without changing existing providers or environment variables.",
+        "comparison": "作为 OpenAI Skydive 的原生 Rust 替代品，DeskDive 强调单二进制小于 25 MiB、零 Electron 臃肿，1080p X11 捕获 <6 ms，Stop 确认约 11 ms，无需 GPU；相比 Skydive，它更注重任何模型和多种编码代理的 stdio MCP 接入，并把安全确认放在模型之外。与上一版本 v0.4 相比，v0.5.0 有架构调整和升级说明，但具体差异原文未提及。与一般桌面自动化工具相比，DeskDive 的取舍在于部分平台能力尚未完整：Linux Wayland 仅捕获（原生输入待硬件验证）、macOS USB HID 待定、Windows 硬件细节只列了部分。",
+        "concepts": [
+          {
+            "term": "MCP (Model Context Protocol)",
+            "explain": "一种标准协议，让 AI 编码代理通过 stdio 等传输获得外部工具能力。"
+          },
+          {
+            "term": "原生二进制",
+            "explain": "直接用 Rust 编译并调用操作系统 API 的可执行文件，没有 Electron 等运行时开销。"
+          },
+          {
+            "term": "本地守护进程",
+            "explain": "独立于模型运行的进程，对所有桌面操作请求统一执行权限检查和确认门控。"
+          },
+          {
+            "term": "编码代理",
+            "explain": "运行在终端或 IDE 中的 AI 助手，如 Claude Code、Codex，可通过 MCP 注册工具执行任务。"
+          }
+        ],
+        "verdict": "适合需要让编码代理或本地模型直接获得桌面视觉和操作能力、同时在意延迟、体积和安全边界的个人开发者或小团队，尤其适合 Linux X11/macOS/Windows 基础捕获输入以及 Claude Code 等代理的用户。不适合需要全平台完整硬件输入（如 Wayland 原生输入、macOS USB HID）或完全无人值守自动化的场景；项目处于早期阶段，部分平台功能尚未完成。主要局限：Wayland 仅捕获、macOS USB HID 待定、Windows 硬件细节不完整；高风险操作需要人工确认，可能阻碍完全自主流程。",
+        "teamPilot": {
+          "scenario": "让团队中一名开发者用 DeskDive 连接 Claude Code，观察浏览器标签页中侧边栏在窄屏下重叠的问题，并让代理自动分析并修复 CSS。",
+          "steps": [
+            "在开发者机器上安装 DeskDive：使用源码安装 cargo install --locked --git https://github.com/lymvista/DeskDive 或对应平台脚本安装。",
+            "运行 deskdive self-check 和 deskdive doctor --json 验证本地环境和端点就绪。",
+            "执行 deskdive connect claude-code 注册 MCP，并让 Claude Code 读取 https://raw.githubusercontent.com/lymvista/DeskDive/main/skills/deskdive/SKILL.md 完成设置，不改变现有 providers 或环境变量。",
+            "向代理下达具体任务：“Look at the open browser tab, check why the sidebar overlaps on narrow screens, and fix the CSS.” 观察代理截图分析并修改，同时验证高风险操作会弹本地确认。"
+          ],
+          "cost": "部署方式：本地二进制安装，无需额外账号；若用云端模型需配置 provider API 额度，本地 Ollama 路由到 http://127.0.0.1:11434 可无需云额度。原文未提及具体人天，按安装步骤估计 1 名开发者约 1 人天可完成首个任务验证。",
+          "risks": "代码/数据安全：云端 API 会发送 HUD 排除的帧、提示词和可选麦克风音频，需确认屏幕内容不包含敏感信息；对现有流程侵入：注册 MCP 可能修改代理配置，但命令设计为不改变现有 providers 和环境变量，仍需备份配置；项目成熟度：版本 v0.5.2，Wayland 仅捕获、macOS USB HID 待定，目标平台需提前验证支持范围。",
+          "successMetric": "代理能在无人干预下完成一次真实的桌面观察和代码修复；X11 截图捕获延迟低于 6 ms，Stop 命令确认约 11 ms；所有高风险操作均触发本地确认对话框；开发者确认没有发生未授权的点击或按键。"
+        }
+      }
+    },
+    {
+      "id": "9e6307a3e42d",
+      "source": "hackernews",
+      "sourceName": "Hacker News",
+      "originalTitle": "Is buffer overflow detection already clean in Qwen3-32B?",
+      "originalSummary": "Following the \"already clean\" debate, I wanted to check how code security concepts are represented in models. Is there a neuron for each vulnerabilit… Following the \" already clean \" debate , I wanted to check how code security concepts are",
+      "url": "https://www.lesswrong.com/posts/iq55dAWX7m2EYP6SZ/is-buffer-overflow-detection-already-clean-in-qwen3-32b",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51066798",
+      "metrics": "▲ 196 · 💬 44",
+      "titleZh": "Qwen3-32B 缓冲区溢出检测神经元研究",
+      "oneLiner": "在 Qwen3-32B 中找到 56 个神经元集群，负责 C 程序缓冲区溢出检测。",
+      "summaryZh": "研究者用成对 C 程序探索 Qwen3-32B 内部表征，发现 56 个神经元组成的集群承载大部分缓冲区溢出检测信号，关闭它们可显著降低判断。其中单个神经元激活差异能区分 95% 的漏洞/修复样本，且该集群影响编程任务中的防御性编程倾向。",
+      "useCaseZh": "安全研究者想了解大模型如何表征漏洞概念，或希望编辑模型权重提升安全性时参考。",
+      "insightZh": "说明大模型内部可能存在可定位的脆弱性概念表征，单神经元可解释性强；但样本限于小 C 程序，泛化到真实复杂代码还需验证。原文强调理解模型安全分析机制的重要性。",
+      "importance": 3,
+      "category": "研究论文",
+      "tags": [
+        "可解释性",
+        "安全",
+        "神经元"
+      ],
+      "aiNative": false,
+      "teamFit": 1,
+      "teamPick": false
+    },
+    {
+      "id": "f0c58e9d0947",
+      "source": "cn",
+      "sourceName": "量子位",
+      "originalTitle": "237行纯代码干翻神经网络！OpenAI翁家翌颠覆AI圈「常识」",
+      "originalSummary": "神经网络只是通向AGI的「脚手架」吗？",
+      "url": "https://www.qbitai.com/2026/12/519778.html",
+      "metrics": "12-27 12:32",
+      "publishedAt": "2026-12-27T04:32:38+00:00",
+      "titleZh": "OpenAI翁家翌：纯代码视觉分类超越AlexNet",
+      "oneLiner": "237行纯代码在ImageNet上超过AlexNet，接近ResNet-18",
+      "summaryZh": "OpenAI研究员翁家翌让GPT-6.3 Astra生成不使用神经网络和梯度下降的纯代码程序，用Fisher向量提取特征加岭回归，在ImageNet上拿到66.0% Top-1，超过AlexNet的56.5%，接近ResNet-18的69.8%。整个推理程序仅237行Python，权重62.18MiB，单图延迟与ResNet-18相当。",
+      "useCaseZh": "适合研究者探索非神经网络路线，或在需要极简可解释分类器的场景中作为参照；实际生产仍难以替代主流CNN。",
+      "insightZh": "实验说明纯代码配合传统特征在某些视觉任务上可能追近早期神经网络，但它在Fashion-MNIST等任务上仍低于CNN，且未与更强的现代模型比较；价值在于重新审视代码搜索的潜力，而非推翻神经网络。",
+      "importance": 3,
+      "category": "研究论文",
+      "tags": [
+        "纯代码",
+        "ImageNet",
+        "OpenAI"
+      ],
+      "aiNative": false,
+      "teamFit": 1,
+      "teamPick": false
+    },
+    {
+      "id": "0b941593009c",
+      "source": "cn",
+      "sourceName": "量子位",
+      "originalTitle": "原来OpenAI找到了数学猜想的万能钥匙！",
+      "originalSummary": "张量的欧几里得几何",
+      "url": "https://www.qbitai.com/2026/12/519757.html",
+      "metrics": "12-27 10:15",
+      "publishedAt": "2026-12-27T02:15:14+00:00",
+      "titleZh": "OpenAI用张量几何证明矩阵乘法指数9/4",
+      "oneLiner": "一套张量欧几里得几何理论，号称统一多个数学猜想",
+      "summaryZh": "OpenAI更新数学研究仓库，用“张量的欧几里得几何”框架证明矩阵乘法指数等于9/4，并声称可应用于abc猜想、黎曼猜想等难题。核心是把矩阵乘法表示为三阶张量，给索引安排空间位置并引入“价格”来推导下界；数论学家Joshua Zelinsky公开怀疑这套框架强得可疑，需检查隐藏漏洞或Lean一致性问题。",
+      "useCaseZh": "数学与理论计算机研究者可关注其证明与形式化验证，但普通工程团队难以直接应用。",
+      "insightZh": "若证明成立，这是重要的理论突破，但其“万能”特性引发社区警惕；结合张量渐近谱理论，仍需同行评审和形式化验证，不宜过早下结论。",
+      "importance": 3,
+      "category": "研究论文",
+      "tags": [
+        "数学证明",
+        "矩阵乘法",
+        "张量几何"
+      ],
+      "aiNative": false,
+      "teamFit": 1,
+      "teamPick": false
+    },
+    {
+      "id": "53f84326fc54",
+      "source": "github",
+      "sourceName": "GitHub Trending",
+      "originalTitle": "openai/whisper",
+      "originalSummary": "Robust Speech Recognition via Large-Scale Weak Supervision",
+      "url": "https://github.com/openai/whisper",
+      "metrics": "★ 116,379 · 204 stars today · Python",
+      "titleZh": "OpenAI Whisper 通用语音识别模型",
+      "oneLiner": "开源多语言语音识别与翻译模型，支持命令行和 Python 调用。",
+      "summaryZh": "Whisper 是 OpenAI 训练的通用语音识别模型，基于大规模弱监督数据，能执行多语言语音识别、语音翻译和语言识别。提供命令行和 Python API，默认 turbo 模型适合英文转写，但翻译需用多语言模型。",
+      "useCaseZh": "开发者或内容团队需要批量转录音频、视频字幕生成，或跨语言语音翻译时可直接调用。",
+      "insightZh": "作为语音识别事实标准之一，Whisper 开源降低了语音转写门槛，但 turbo 模型不擅长翻译，选型时需注意。",
+      "importance": 3,
+      "category": "模型发布",
+      "tags": [
+        "语音识别",
+        "多语言",
+        "开源"
+      ],
+      "aiNative": false,
+      "teamFit": 2,
+      "teamPick": false
+    },
+    {
+      "id": "8732f072dd6c",
+      "source": "github",
+      "sourceName": "GitHub Trending",
+      "originalTitle": "yushui2022/Moltskin-Browser",
+      "originalSummary": "Open-source anti-detect fingerprint browser built on patched Chromium — isolated profiles, proxies & local runtime for AI agents (Claude, GPT/Codex, Antigravity & MCP).",
+      "url": "https://github.com/yushui2022/Moltskin-Browser",
+      "metrics": "★ 1,251 · 227 stars today · Python",
+      "titleZh": "Moltskin 开源反检测指纹浏览器",
+      "oneLiner": "为 AI Agent 和多人多账号场景设计的本地优先反检测浏览器。",
+      "summaryZh": "Moltskin 是基于 patch 的 Chromium 构建的开源反检测指纹浏览器，提供隔离 profiles、代理池和本地运行时，专门为 AI agents（Claude、GPT/Codex 等）设计。内置 C++ 内核指纹隔离、智能代理池、批量操作和 MCP 控制。",
+      "useCaseZh": "需要多账号管理、防关联或让 AI agents 操作浏览器完成自动化任务的团队或个人。",
+      "insightZh": "与商业反检测浏览器相比，MIT 开源且本地优先，适合对数据隐私敏感的团队；但反检测浏览器本身处于灰色地带，需注意合规。",
+      "importance": 3,
+      "category": "Agent",
+      "tags": [
+        "反检测",
+        "浏览器",
+        "Agent"
+      ],
+      "aiNative": true,
+      "teamFit": 2,
+      "teamPick": false
+    },
+    {
+      "id": "bc4ac2d25a98",
+      "source": "hackernews",
+      "sourceName": "Hacker News",
+      "originalTitle": "Japan's word of the year is 'gyurareru', a term for losing your job to AI",
+      "originalSummary": "Amid great strides in artificial intelligence, the Japanese dictionary publisher Sanseidō chose gyurareru as its word of the year, which is a verb describing being bested or overtaken by AI. Author: Nippon.com Staff + Published: Dec 17, 202",
+      "url": "https://www.nippon.com/en/articles/-/58275",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51072023",
+      "metrics": "▲ 526 · 💬 258",
+      "titleZh": "日本年度词 gyurareru：被 AI 取代",
+      "oneLiner": "日本词典选出年度词 gyurareru，描述人被 AI 超越或淘汰。",
+      "summaryZh": "日本三省堂将 gyurareru 选为 2026 年度词，该词由 singularity 的 gyu 音和日语被动后缀 rareru 组成，意为被 AI 超越或取代。文章提到 AI 已在信息检索、编程等场景展现替代人类的能力，甚至威胁词典编辑自身。",
+      "useCaseZh": "关注 AI 对就业与社会影响的读者，可借此理解公众对 AI 替代的焦虑与语言层面的反映。",
+      "insightZh": "这个词的流行说明 AI 取代人类工作的担忧已进入日常语言，从编程到词典编辑都感受到压力，反映技术冲击的普遍性。",
+      "importance": 3,
+      "category": "行业观点",
+      "tags": [
+        "AI 取代",
+        "社会影响",
+        "年度词"
+      ],
+      "aiNative": false,
+      "teamFit": 1,
+      "teamPick": false
+    },
+    {
+      "id": "bfd2dc057c89",
+      "source": "official",
+      "sourceName": "Google DeepMind",
+      "originalTitle": "Dedicated cryptanalysis safeguards for Gemini",
+      "originalSummary": "Preventing the use of Gemini for breaking widely used cryptographic schemes Preventing the use of Gemini for breaking widely used cryptographic schemes Modern cryptography underpins the security of the internet, protecting everything from p",
+      "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "metrics": "12-27 22:50",
+      "publishedAt": "2026-12-27T14:50:31+00:00",
+      "titleZh": "Gemini 推出密码分析安全防护",
+      "oneLiner": "Gemini 更新使用政策，禁止利用模型破解广泛使用的加密方案。",
+      "summaryZh": "Google DeepMind 宣布更新 Gemini 禁止使用政策，明确禁止使用模型降低广泛使用加密方案的安全性、削弱密码学硬度假设等。已在最新 Gemini 模型（Carbon 和 Neon）中推出相关安全防护，同时尽量减少对防御性研究的影响。",
+      "useCaseZh": "安全团队和密码学研究者需了解大模型使用边界，避免触碰合规风险。",
+      "insightZh": "AI 辅助密码分析风险上升，政策与模型层防护同步跟上，但实际防御效果和误拦截防御工作仍有待观察。",
+      "importance": 3,
+      "category": "安全政策",
+      "tags": [
+        "安全",
+        "密码学",
+        "政策"
+      ],
+      "aiNative": false,
+      "teamFit": 1,
+      "teamPick": false
+    }
+  ]
+}
