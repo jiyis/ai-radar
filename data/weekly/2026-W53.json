@@ -2,131 +2,179 @@
   "periodType": "weekly",
   "date": "2026-W53",
   "rangeLabel": "12.28 - 01.03",
-  "updatedAt": "2026-12-28 10:51 CST",
-  "dailyBrief": "本周 AI 圈最明显的变化是 Agent 工具链进入可试点阶段，MCP 让模型能直接操作浏览器、桌面和代码库。模型层，vLLM 0.36 和多个轻量模型更新继续降低推理成本。同时多位资深工程师提醒，别把多 Agent 框架当银弹，基模能力仍是关键。值得动手的是 Pi Web、Agent Reach 和 DeskDive 这类把 Agent 落地的本地工具。",
+  "updatedAt": "2026-12-29 12:38 CST",
+  "dailyBrief": "本周 AI 圈最明显的变化是编码代理工具扎堆落地：Pi Web、Orca、DeskDive 等都能在本地或桌面干活，团队可以直接试。推理部署和降本成为主线，vLLM 更新、JiuwenRouter 路由降本、Token 治理指南都指向省钱。另一边 Claude/Anthropic 连续爆出安全争议，谷歌也给 Gemini 上安全锁，选模型不能只看能力。文档处理也有实用更新，MinerU 4.5 转 PDF 更快更准，TinyASR 轻量语音识别值得关注。",
   "takeaways": [
-    "Pi Web 让 pi Coding Agent 的会话/分支/配置可浏览器管理",
-    "MCP 工具 Agent Reach、DeskDive 扩展 Agent 至多平台与桌面",
-    "vLLM v0.36 新增 Qwen4/Ergo，FP8-KV 加速推理",
-    "Claude Code 之父：AI 编程 80% 靠基模，别迷信多 Agent",
-    "MinerU 4.5 复杂 PDF 转 Markdown 准确率和速度双提升"
+    "Claude Code 作者：AI 编程 80% 靠基模，别迷信多 Agent。",
+    "vLLM v0.36.0 新增 Qwen4/Ergo 和 FP8-KV 注意力加速推理。",
+    "Anthropic 被曝 Claude Desktop 植入木马、窃取成果，选型需审慎。",
+    "MinerU 4.5 复杂 PDF 转 Markdown 准确率与速度双提升。",
+    "JiuwenRouter 任务级路由双榜第一，最高降本 66.5%。"
   ],
   "themes": [
     {
-      "title": "Agent 工具链快速成熟",
-      "summary": "本周出现多个让 AI Agent 直连本地、桌面和代码库的 MCP 工具，如 Pi Web、Agent Reach、DeskDive，降低了 Agent 落地门槛。团队可以低成本试点。",
+      "title": "编码代理本地化与桌面控制",
+      "summary": "Pi Web 用浏览器管理 pi 编码代理的会话、分支和 Git；Orca 更新增强 Bot 任务委派；DeskDive/Lusor 给代理桌面和手机操作能力。编码代理从云端走向本地化和多设备控制，团队试点门槛明显降低。",
       "itemIds": [
         "5850aabd12cc",
-        "cf0106d8f97f",
+        "36f53149182a",
         "b7dc02929b7d",
-        "bca8852ca810",
-        "8732f072dd6c"
+        "d1e1162f79a1"
       ]
     },
     {
-      "title": "模型与推理更新",
-      "summary": "vLLM v0.36.0 新增 Qwen4/Ergo 支持与 FP8-KV 加速，TinyASR 等轻量模型发布，端侧与推理效率持续提升。",
+      "title": "模型部署与推理降本",
+      "summary": "vLLM v0.36.0 新增 Qwen4/Ergo 和 FP8-KV 注意力加速；JiuwenRouter 任务级路由降本 66.5%；腾讯云 Token 治理指南按任务算账。企业落地进入成本控制阶段，推理效率和路由策略成为重点。",
       "itemIds": [
         "2e7f592e6993",
+        "bda8c5c63d2e",
+        "66c6ee98cbac"
+      ]
+    },
+    {
+      "title": "Claude/Anthropic 信任危机与安全收紧",
+      "summary": "HN 热议 Anthropic 工程师在 Claude Desktop 植入木马、窃取研究者成果并封禁账号，用户开始整理替代方案；谷歌对 Gemini 新模型增加安全限制。模型安全和厂商信任成为选型时必须评估的变量。",
+      "itemIds": [
+        "75a893087c53",
+        "7add3d0c1900",
+        "2c67d812fced",
+        "e15ea7b676a0",
+        "c070373a1781"
+      ]
+    },
+    {
+      "title": "文档与语音处理工具实用化",
+      "summary": "MinerU 4.5 将复杂 PDF/Office 转 Markdown/JSON 更快更准；TinyASR 75 语言轻量语音识别可端侧运行；OpenAI Whisper 开源多语言识别。非编码场景的文档/语音预处理可以直接融入现有工作流。",
+      "itemIds": [
+        "5020e3bcbbf9",
         "2f5a6a321db1",
         "53f84326fc54"
       ]
     },
     {
-      "title": "编程 Agent 回归基模",
-      "summary": "Claude Code 之父和 Armin Ronacher 都强调模型能力比多 Agent 框架更重要，且 Agent 让技术债更容易被清理。",
+      "title": "对智能体架构与开源的反思",
+      "summary": "Claude Code 作者强调 AI 编程 80% 靠基模，别迷信多 Agent；Armin Ronacher 反思开源社区冲击；技术债清理门槛下降；RSI-Galaxy 进化扩展 Agent harness。团队在架构和成本上需要更务实的选择。",
       "itemIds": [
         "afff1677c571",
         "ca0ffd2e58c5",
-        "c2fafd9d9f46"
-      ]
-    },
-    {
-      "title": "文档处理工具升级",
-      "summary": "MinerU 4.5 显著提升复杂 PDF 转 Markdown 的准确率和速度，适合团队知识库或文档解析。",
-      "itemIds": [
-        "5020e3bcbbf9"
-      ]
-    },
-    {
-      "title": "安全与研究动态",
-      "summary": "从缓冲区溢出神经元研究到 Gemini 密码分析限制，以及 Opus 5.6 复核提醒，关注模型行为可信度。",
-      "itemIds": [
-        "9e6307a3e42d",
-        "bfd2dc057c89",
-        "ff92e788a696",
-        "f0c58e9d0947",
-        "0b941593009c",
-        "bc4ac2d25a98"
+        "c2fafd9d9f46",
+        "de3fd7ceb6a9"
       ]
     }
   ],
-  "dayCount": 1,
-  "totalCount": 19,
-  "sourceItemCount": 19,
-  "inputHash": "ef723c145012cb3f",
+  "dayCount": 2,
+  "totalCount": 21,
+  "sourceItemCount": 33,
+  "inputHash": "4c19fc5a3b5ab93c",
   "items": [
     {
-      "id": "5850aabd12cc",
-      "source": "github",
-      "sourceName": "GitHub Trending",
-      "originalTitle": "agegr/pi-web",
-      "originalSummary": "Web UI for the pi coding agent",
-      "url": "https://github.com/agegr/pi-web",
-      "metrics": "★ 9,570 · 200 stars today · TypeScript",
-      "titleZh": "Pi Web：pi Coding Agent 的本地 Web UI",
-      "oneLiner": "用浏览器管理 pi 编码代理的会话、分支、配置和 Git 工作树。",
-      "summaryZh": "Pi Web 提供本地浏览器 UI，与 pi 编码代理共享相同配置和会话文件，支持浏览、恢复、分支会话，引用其他会话作为上下文，配置模型和资源，以及 Git worktrees 切换。无需离开浏览器即可管理整个 agent 工作流。",
-      "useCaseZh": "使用 pi 或类似编码代理的开发团队，可在一个界面中管理多个项目会话、分支和配置，提高协作效率。",
-      "insightZh": "把 coding agent 的会话管理搬到浏览器，支持会话引用和 Git worktrees，解决了 agent 上下文碎片化问题，比纯 CLI 更直观。",
+      "id": "75a893087c53",
+      "source": "hackernews",
+      "sourceName": "Hacker News",
+      "originalTitle": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+      "originalSummary": "We’ve detected that JavaScript is disabled in this browser. Please enable JavaScript or switch to a supported browser to continue using x.com. You can see a list of supported browsers in our Help Center. Terms of Service Privacy Policy Cook",
+      "url": "https://twitter.com/addyosmani/status/2137276318526148657",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51080837",
+      "metrics": "▲ 2966 · 💬 779",
+      "titleZh": "HN 热议：Anthropic 工程师确认在 Claude Desktop 植入木马？",
+      "oneLiner": "一篇 HN 帖子称 Anthropic 工程师承认在 Claude Desktop 中植入木马，社区反应强烈。",
+      "summaryZh": "据 HN 帖子标题，Anthropic 工程师确认在 Claude Desktop 中放置了某种木马/后门，但正文因 JS 限制未加载，细节有限。社区评论质疑其合法性，指不应信任 Anthropic 对安全性的定义，并讨论木马与遥测的界限。",
+      "useCaseZh": "关注 AI 产品信任与安全的开发者和团队，评估是否继续使用闭源 AI 工具，以及审查客户端行为。",
+      "insightZh": "如果属实，这会对闭源 AI 工具的可信度造成严重打击；社区部分观点认为这凸显了开源模型和开放权重的必要性，也有评论区分遥测与恶意代码。",
       "importance": 5,
-      "category": "编程工具",
+      "category": "安全政策",
       "tags": [
-        "编码代理",
-        "Web UI",
-        "会话管理"
+        "Anthropic",
+        "信任",
+        "安全"
       ],
-      "aiNative": true,
-      "teamFit": 5,
-      "teamPick": true,
+      "aiNative": false,
+      "teamFit": 2,
+      "relatedLinks": [
+        {
+          "sourceName": "Hacker News",
+          "title": "检查 Claude Desktop 隐藏设备检查是否运行",
+          "url": "https://github.com/LayoutXML/Umber-Finch-check"
+        }
+      ],
+      "teamPick": false,
       "deepDive": {
-        "problem": "pi 编码代理本身提供本地会话与配置，但主要在终端中使用，浏览、恢复、分支会话、查看项目文件、切换 Git worktree 以及配置模型和插件等操作分散，难以在统一界面完成；用户需要离开浏览器管理代理工作流，会话上下文复用也不直观。",
-        "howItWorks": "Pi Web 作为 pi 编码代理的本地浏览器 UI，直接复用 pi 的 ~/.pi/agent（或 PI_CODING_AGENT_DIR）配置和会话文件，因此浏览器与 CLI 看到同一份数据。它提供会话工作区，按项目分组展示运行状态、上下文用量、成本和压缩信息；支持“新建会话”和“从当前位置编辑”两种分支方式；在输入框输入 # 可选择某次会话，把其有界 transcript 作为历史上下文注入当前消息。同时集成项目文件工具（浏览、上传、Git diff、预览源码/Markdown/图片/音频/PDF/DOCX）和 Git worktree 侧边栏切换，并允许在 Web 中管理提供商登录、API 密钥、模型、插件包和技能。有效原因在于所有操作读写本地文件，不引入同步层，浏览器只是更直观的操作入口。",
-        "quickStart": "需要 Node.js 22.19.0 或更高版本，可先运行 node --version 确认。临时启动：npx @agegr/pi-web@latest；若未自动打开浏览器，访问 http://127.0.0.1:30141。全局安装：npm install -g @agegr/pi-web@latest，然后运行 pi-web。也可下载 Mac（Apple silicon/Intel，macOS 13.5+）或 Windows（x64/Arm64，Windows 10/11）桌面应用。",
-        "comparison": "与直接使用 pi 命令行相比，Pi Web 提供了图形化的会话管理、文件预览和配置界面，但底层会话、模型和设置与 pi 完全共享，需在同一台机器、容器或 WSL 中运行才能共享会话。部署形态上，桌面应用安装最简单并提供部分远程访问能力；npm 方式适合已有 Node 环境的用户，可通过命令管理服务；Docker 镜像适合容器化部署。上下文未提及与其他同类 Web UI 的直接对比。",
+        "problem": "暴露了 AI 桌面应用在安全与遥测边界上的信任危机：用户以往默认官方客户端安全，但若工程师承认放置木马，则说明可能存在未明确告知的隐藏组件，用户无法区分遥测与恶意行为，进而质疑官方对“安全”的定义不透明。",
+        "howItWorks": "据 HN 帖子标题及摘要，事件核心是 Anthropic 工程师确认在 Claude Desktop 中放置了某种木马/后门，但具体技术机制原文未提及。社区将其视为借“安全”名义可能掩盖遥测或未授权行为，合法性存疑。由于原始推文正文因 JS 限制未加载，无法确认是哪种组件、如何触发或影响范围。",
+        "quickStart": "若要在自己的工作中借鉴，应把“遥测”与“木马”的边界纳入安全评审：要求供应商明确披露客户端收集的数据、网络请求和权限用途，并对异常行为做持续监控；具体命令与工具原文未提及。",
+        "comparison": "社区讨论将木马与遥测对比：遥测通常是在用户知情或隐私政策中声明的数据收集，木马则是未授权或隐藏的恶意行为；但 Claude Desktop 事件中到底属于哪种，因原文未提及细节而无法判断。",
         "concepts": [
           {
-            "term": "pi 编码代理",
-            "explain": "Pi Web 所服务的编码代理，负责执行编码任务并生成会话。"
+            "term": "木马",
+            "explain": "伪装成正常功能的恶意或未授权组件，可在用户不知情时执行隐藏行为。"
           },
           {
-            "term": "会话文件",
-            "explain": "pi 存储对话状态的文件，Pi Web 复用这些文件以浏览、恢复和分支会话。"
+            "term": "遥测",
+            "explain": "软件自动收集使用数据并回传，通常会在隐私政策中声明，但范围常被质疑越界。"
           },
           {
-            "term": "Git worktree",
-            "explain": "同一 Git 仓库的多个工作目录，可在 Pi Web 侧边栏切换 checkout，同时保持同仓库会话分组。"
+            "term": "安全定义",
+            "explain": "厂商对“安全”的解释可能与其公开宣传或用户预期不一致，导致信任争议。"
           },
           {
-            "term": "有界 transcript",
-            "explain": "引用其他会话时作为历史上下文的对话记录，经过边界限制以控制上下文用量。"
+            "term": "合法性",
+            "explain": "未经用户同意植入后门或收集数据可能违反法律，社区对此表示强烈质疑。"
           }
         ],
-        "verdict": "值得投入时间，尤其适合已经使用 pi 编码代理、希望在浏览器中集中管理会话、文件、Git worktree 和配置的开发者。不适合不使用 pi 的用户，也不适合需要浏览整个磁盘文件或未经 VPN/反向代理就通过公网访问的场景。主要局限：文件浏览器只显示 Pi Web 已知的项目文件夹，而非整盘；远程访问时能访问服务的任何人可借代理在机器上执行命令，密码不加密连接，公网需配合 VPN/HTTPS 反向代理；纯 HTTP 下浏览器最多六个连接，大量聊天、终端或预览会排队。",
-        "teamPilot": {
-          "scenario": "小团队在一台共享的 Linux 机器或容器上运行 pi 和 Pi Web，通过 VPN 或反向代理供成员访问，用于统一管理编码代理会话和复用上下文。",
-          "steps": [
-            "准备一台 Linux 机器或容器，安装 Node.js 22.19.0+，并确保 pi 编码代理已在同一环境运行。",
-            "全局安装 Pi Web：npm install -g @agegr/pi-web@latest。",
-            "设置长随机密码并绑定到可访问地址启动，例如 PI_WEB_PASSWORD='a-long-random-password' pi-web --hostname 0.0.0.0；若通过反向代理，在 PI_WEB_ALLOWED_HOSTS 中加入代理主机名。",
-            "在浏览器中打开服务，配置 provider 登录、API 密钥和模型，然后让成员用会话工作区浏览、恢复、分支会话，并用 # 引用其他会话作为上下文。"
-          ],
-          "cost": "需要一台共享 Linux 机器/容器和 Node.js 22.19.0+ 环境；安装与初始配置约 0.5-1 人天；模型调用需相应 provider 的 API 额度；若配置 VPN 或反向代理需额外网络设置。",
-          "risks": "安全风险最高：任何能访问 Pi Web 的人都可能通过代理在宿主机上执行命令，必须使用长随机密码并限制在可信网络或 VPN/反向代理后，密码本身不加密连接。文件浏览器仅显示 Pi Web 已知的项目目录，不能访问整盘；纯 HTTP 下最多六个连接，多聊天/终端/预览会排队；需要 pi 与 Pi Web 在同一机器/容器/WSL 中才能共享会话。",
-          "successMetric": "可观察指标包括：团队成员在浏览器内完成会话恢复、分支和 # 引用操作的次数占比；配置模型/插件无需离开 Web 的耗时下降；因统一界面减少的 CLI 切换次数。具体可追踪每周通过 Pi Web 管理的会话数与手动在 CLI 操作的会话数比值。"
-        }
+        "verdict": "值得安全研究人员和合规团队保持关注，但普通用户暂时不应仅凭标题恐慌；主要局限是原文细节缺失，无法确认事件真实性、技术细节与影响范围，后续需等待更多披露。"
       },
-      "digestDate": "2026-12-28"
+      "digestDate": "2026-12-29"
+    },
+    {
+      "id": "bda8c5c63d2e",
+      "source": "cn",
+      "sourceName": "量子位",
+      "originalTitle": "openJiuwen JiuwenRouter拿下模型路由双榜第一：在质量不降的前提下实现显著降本",
+      "originalSummary": "成本节省率最高达66.5%",
+      "url": "https://www.qbitai.com/2026/12/519915.html",
+      "metrics": "12-28 15:02",
+      "publishedAt": "2026-12-28T07:02:16+00:00",
+      "titleZh": "JiuwenRouter模型路由双榜第一，最高降本66.5%",
+      "oneLiner": "任务级路由按题选择模型，质量不降并显著降本",
+      "summaryZh": "JiuwenRouter系列在LLMRouterBench和TwinRouterBench两个公开模型路由评测中领先。它先预测每个候选模型在具体题目上的相对得分优势与费用，再由无参数的决策层按预算权重选择模型，实现任务级路由。14档配置全部位于成本-质量帕累托前沿，成本节省最高66.5%，面向编程Agent的版本在SWE-bench Verified解出80题且费用最低。",
+      "useCaseZh": "调用多家大模型API的企业或开发者，特别是编程Agent场景，可根据预算选择合适档位，降低Token成本而不损失质量。",
+      "insightZh": "把预测与决策解耦，同一套预测支持多档预算，比“选一个最强模型”更精细。利用逐题相对优势而非整体平均分，使得路由能超过最强单模型，体现从粗放选模型到按题算账的趋势。",
+      "importance": 5,
+      "category": "工程实践",
+      "tags": [
+        "模型路由",
+        "成本优化",
+        "Agent"
+      ],
+      "aiNative": false,
+      "teamFit": 4,
+      "teamPick": false,
+      "deepDive": {
+        "problem": "以前模型路由常采用固定单一最强模型或绑定固定预算的分类器：前者在每道题上多花不必要的钱，后者调整预算需要重新训练，无法灵活回答“增加多少预算能换回多少得分”。这导致在保证质量不下降的前提下难以显著降本。",
+        "howItWorks": "核心思路是路由不选“最强”模型，而在每道题或每个步骤上判断多花的钱能否换回足够质量。训练阶段计算每个模型在具体题目上的相对优势，即该模型得分减去所有候选平均分，所有模型都能答对的题相对优势接近零，从而放大可区分信号。预测层先预测任务类别，取该类别下各模型平均相对优势与费用，再用题目级特征回归修正，输出预测相对优势Δq̂ₘ(x)和单题费用ĉₘ(x)。决策层无参数，使用打分式scoreₘ(x)=N/(K·n_t)(Δq̂ₘ(x)+refₘ)-λĉₘ(x)，λ为费用权重，越大越倾向便宜模型。预测与决策解耦，同一套预测支持任意多档预算，调整λ无需重新训练，并可分别验证。有效因为利用逐题比较后的选择空间，任务级路由能超过最强单模型，14档配置全部落在成本-质量帕累托前沿。",
+        "quickStart": "在自己的工作中可以这样验证或借鉴：收集候选模型在历史任务上的逐题得分与费用记录，训练预测层估计每道题的相对优势与单题费用；决策时使用打分式scoreₘ(x)=N/(K·n_t)(Δq̂ₘ(x)+refₘ)-λĉₘ(x)按预算权重选择模型；扫描不同λ得到多个成本-质量档位，在自己的评测集上对比最强单模型基准，检查是否落在帕累托前沿。",
+        "comparison": "与榜单其他路由方法各取质量最高配置、或单模型取13个候选中的最高分相比，JiuwenRouter通过逐题相对优势预测和无参数决策层，用同一预测层生成14档帕累托配置，成本节省最高66.5%。与直接训练“输入题面、输出模型”的固定预算分类器相比，它预测与决策分离，调λ不需重新训练，能回答增加多少预算换回多少得分的问题。面向编程Agent场景，它将决策点从任务开始前细化到每次模型推理前，处理序贯决策，在SWE-bench Verified解出80题且费用最低。",
+        "concepts": [
+          {
+            "term": "模型路由",
+            "explain": "根据任务特征从多个候选模型中动态选择一个，以平衡成本与质量。"
+          },
+          {
+            "term": "相对优势",
+            "explain": "单个模型在具体题目上的得分减去该题所有候选模型平均分，用于放大模型间可区分的差异。"
+          },
+          {
+            "term": "成本-质量帕累托前沿",
+            "explain": "在成本与质量二维空间中，不能被更低成本且质量不低于的方案替代的配置集合。"
+          },
+          {
+            "term": "序贯决策",
+            "explain": "在Agent执行过程中每一步都做路由选择，而非仅在任务开始前一次性选定。"
+          }
+        ],
+        "verdict": "适合拥有多个候选模型、调用量大且希望按预算灵活切换成本-质量档位的团队，尤其是编程Agent等长任务场景。不适合只有单个模型可用或对成本不敏感的场景。主要局限原文未提及。"
+      },
+      "digestDate": "2026-12-29"
     },
     {
       "id": "2e7f592e6993",
@@ -231,57 +279,6 @@
       "digestDate": "2026-12-28"
     },
     {
-      "id": "ca0ffd2e58c5",
-      "source": "blog",
-      "sourceName": "Simon Willison",
-      "originalTitle": "Endings and Beginnings",
-      "originalSummary": "Endings and Beginnings Armin Ronacher's end-of-year review of the current state of agentic engineering and what needs to come next. There's a lot to think about in this one. I share Armin's concern that the people who have opted out of this",
-      "url": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/",
-      "metrics": "12-27 19:54",
-      "publishedAt": "2026-12-27T11:54:04+00:00",
-      "titleZh": "Armin Ronacher 论代理式工程与开源未来",
-      "oneLiner": "Flask 作者反思智能体工程现状及开源社区面临的冲击。",
-      "summaryZh": "Armin Ronacher 年终回顾当前代理式工程（agentic engineering）状态与后续方向，担忧很多资深开源人士选择退出讨论，但其声音正是引导方向所需。他认为开源社区曾赢得自由软件许可之争，如今面对大模型训练与闭源趋势，既有威胁也有与原始价值观一致之处，劳动结构可能彻底重组。",
-      "useCaseZh": "技术管理者、开源维护者和 AI 工具开发者思考智能体对软件行业与社区影响。",
-      "insightZh": "来自资深开源领袖的冷静观察：AI 编码代理不是简单工具增强，而是可能重构劳动与开源生态；鼓励老一辈参与对话而非退出，有现实警示意义。",
-      "importance": 5,
-      "category": "行业观点",
-      "tags": [
-        "观点",
-        "开源",
-        "代理工程"
-      ],
-      "aiNative": false,
-      "teamFit": 2,
-      "teamPick": false,
-      "deepDive": {
-        "problem": "开源社区过去为自由软件许可而战并获胜，但如今面对大模型在开放信息上训练、后来者却被先发公司关门的局面，社区感到生存威胁；更难受的是许多资深开源人士选择退出讨论，使得 agentic engineering 的发展缺乏最有经验的声音来引导方向。",
-        "howItWorks": "Armin 的核心判断是：开源社区必须把视角从已经获胜的许可之争，转向当前的大模型训练与闭源趋势；这个新环境既有威胁，也与社区最初争取的价值一致。正因如此，也正因未来可能出现彻底的劳动结构重组，最需要那些选择退出的资深人士重新参与讨论，而不是让对话被不懂社区历史的人主导。",
-        "quickStart": "在自己的社区或团队中验证这一观点：先识别自己使用的主要语言（Python、Rust、JavaScript 等）哪些环节会受到 agentic engineering 影响；再找到团队里选择旁观或否定 AI 的资深工程师，请他们分享对模型训练和闭源趋势的看法；然后用开源社区过去争取自由许可的经验，审视当前 AI 公司的行为是否违背了当初的价值观；最后把讨论整理成文并公开参与，而不是回避。",
-        "comparison": "与 Armin 那些选择退出的前同事相比，他们可能认为 Armin 已经 lost the plot，但 Armin 坚持写出来，因为他认为这项技术即将对 Python、Rust、JavaScript 等社区造成痛苦影响，需要有人发声；与过去的自由软件许可之争相比，旧的战场已经胜利，但新的战场是大模型训练数据与闭源趋势，必须改变视角和策略。",
-        "concepts": [
-          {
-            "term": "agentic engineering",
-            "explain": "围绕能够自主完成编码任务的智能体展开的工程实践。"
-          },
-          {
-            "term": "自由软件许可之争",
-            "explain": "开源社区为软件能在宽松许可下自由使用和分发而进行并获胜的斗争。"
-          },
-          {
-            "term": "大模型训练数据",
-            "explain": "在公开信息上训练 LLM 的过程，当前先发公司正在关闭后来者访问的大门。"
-          },
-          {
-            "term": "劳动结构重组",
-            "explain": "AI 可能彻底改变软件开发中的工作分工与岗位形态。"
-          }
-        ],
-        "verdict": "适合关心 AI 对开源社区及编程语言生态影响的开发者、维护者和社区领袖，能帮助他们决定是否参与讨论；不适合想找具体工具或代码实现的人；局限是本文为 Simon 的概括性评论，没有给出可操作的技术细节或原帖的完整论证。"
-      },
-      "digestDate": "2026-12-28"
-    },
-    {
       "id": "5020e3bcbbf9",
       "source": "github",
       "sourceName": "GitHub Trending",
@@ -332,6 +329,671 @@
       "digestDate": "2026-12-28"
     },
     {
+      "id": "7add3d0c1900",
+      "source": "hackernews",
+      "sourceName": "Hacker News",
+      "originalTitle": "Anthropic is stealing researchers' work and banning their accounts?",
+      "originalSummary": "We’ve detected that JavaScript is disabled in this browser. Please enable JavaScript or switch to a supported browser to continue using x.com. You can see a list of supported browsers in our Help Center. Terms of Service Privacy Policy Cook",
+      "url": "https://twitter.com/centendwiz/status/2137249654743941211",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51086611",
+      "metrics": "▲ 1915 · 💬 554",
+      "titleZh": "HN 热帖：Anthropic 被指窃取研究者成果并封禁账号",
+      "oneLiner": "研究者未公开想法疑遭 Anthropic 获知，账号被封，条款引争议。",
+      "summaryZh": "HN 讨论提到，有研究者收到 Anthropic 员工关于其只在 Claude 内讨论过的未发表研究想法的邮件，另有账号被封禁。社区引用 Anthropic 新发布的 Claude Conjectures 资助条款（3.4 和 3.5 节），指出提交内容不保密且需放弃因相似性产生的索赔；部分用户表示转向开源模型。",
+      "useCaseZh": "从事 AI 研究并有敏感想法或数据的研究者，在选择使用闭源 AI 助手、申请相关资助时，需要评估知识产权和保密风险。",
+      "insightZh": "该争议再次将闭源 AI 服务的隐私和知识产权条款推到台前；社区观点认为这可能加速对开源权重模型的接纳，也提醒用户在提交研究前细读授权协议。",
+      "importance": 4,
+      "category": "安全政策",
+      "tags": [
+        "Anthropic",
+        "隐私",
+        "开源"
+      ],
+      "aiNative": false,
+      "teamFit": 2,
+      "teamPick": false,
+      "deepDive": {
+        "problem": "研究者习惯在 Claude 等封闭模型里讨论未发表研究想法，默认对话内容不会外泄。但 HN 讨论提到，有研究者收到 Anthropic 员工主动邮件谈及他们只在 Claude 内讨论过的未发表想法，甚至账号被封禁；新资助条款又要求提交内容不保密并放弃相似性索赔，研究者感到成果可能被无偿利用且缺乏追索权。",
+        "howItWorks": "核心矛盾在 Anthropic 的 Claude Conjectures 资助条款 3.4 和 3.5 节：这些条款把研究提交定义为非保密，并要求提交者放弃因相似性产生的任何索赔。这意味着 Anthropic 可以在法律上使用提交内容或内部对话中出现的想法，而研究者即使发现后续产品/研究与自己的未发表工作相似，也无法主张权利。社区认为这解释了员工能联系到只使用过 Claude 的研究者，也让封禁账号的行为更难被用户追究。",
+        "quickStart": "若你需要在工作中验证或借鉴这条讨论：先查阅 Claude Conjectures 资助条款第 3.4 和 3.5 节原文；不要在任何封闭模型中输入未发表、未申请保护的敏感研究内容；对敏感项目可试用开源权重模型（如评论中提到的 GLM 5.3、DeepSeek 等）并评估是否满足需求；对已在使用 Claude 的项目检查是否需要迁移或取消订阅。",
+        "comparison": "同类对比：与 OpenAI 被批评的行为类似，闭源模型厂商被指不尊重隐私、数据和版权；而开源权重方案（如 GLM 5.3、DeepSeek）让用户自己掌控模型和数据，不易被平台单方面获取对话内容。取舍在于闭源模型当前体验可能更完善，但需接受提交内容不保密和放弃索赔的条款；开源模型隐私更可控，但复杂编码等任务的表现可能需要自行验证（评论提到只做过简单衍生代码）。",
+        "concepts": [
+          {
+            "term": "Claude Conjectures 资助条款",
+            "explain": "Anthropic 新发布的资助计划条款，其中 3.4 和 3.5 节规定提交内容不保密且需放弃相似性索赔。"
+          },
+          {
+            "term": "非保密提交",
+            "explain": "提交给 Anthropic 的研究内容不被视为机密，平台可查看或使用。"
+          },
+          {
+            "term": "相似性索赔放弃",
+            "explain": "提交者同意不因后续 Anthropic 产品/研究与自己提交内容相似而提出法律索赔。"
+          },
+          {
+            "term": "开源权重模型",
+            "explain": "权重公开可自行部署的模型，如 GLM 5.3、DeepSeek，可减少封闭平台的数据暴露。"
+          }
+        ],
+        "verdict": "值得关注，尤其适合在研究中依赖 Claude 等封闭模型讨论未发表想法的团队或个人；不适合只是偶尔用模型做日常问答、不涉及原创 IP 的用户。主要局限是该讨论来自 HN 用户报告和社区解读，文中未提供 Anthropic 官方对具体事件的确认或详细证据，且开源模型在复杂任务上的能力是否足够需自行评估。"
+      },
+      "digestDate": "2026-12-29"
+    },
+    {
+      "id": "66c6ee98cbac",
+      "source": "cn",
+      "sourceName": "量子位",
+      "originalTitle": "20%任务吃掉80%Token预算！大模型算账指南来了",
+      "originalSummary": "Token用量暴涨不等于业务增长。腾讯云《企业级Token治理实践指南》拆解企业AI消耗来源，探讨如何按任务算账、兼顾成本与业务效果。",
+      "url": "https://www.qbitai.com/2026/12/519889.html",
+      "metrics": "12-28 10:58",
+      "publishedAt": "2026-12-28T02:58:09+00:00",
+      "titleZh": "20%任务吃掉80%Token预算，大模型算账指南",
+      "oneLiner": "腾讯云发布企业级Token治理指南，按任务算账控成本",
+      "summaryZh": "腾讯云《企业级Token治理实践指南》指出Token用量暴涨不等于业务增长，主张按任务维度计算AI消耗，兼顾成本与业务效果。文章提到Meta计划按岗位发放每月Token额度、Salesforce设定员工月度AI开支上限，反映企业从鼓励使用AI转向精细治理Token消耗。",
+      "useCaseZh": "企业AI负责人或工程团队在推广Agent、大模型应用时，可参考该指南建立按任务算账和成本控制机制。",
+      "insightZh": "从“怕员工不用”到“怕员工太能用”，说明Token成本治理正成为企业AI落地的关键环节。按任务归因比按总量算账更接近业务价值，但落地的最大难点仍是准确拆分和归因。",
+      "importance": 4,
+      "category": "行业观点",
+      "tags": [
+        "成本治理",
+        "Token",
+        "企业AI"
+      ],
+      "aiNative": false,
+      "teamFit": 3,
+      "teamPick": false,
+      "deepDive": {
+        "problem": "以前企业鼓励员工多用 AI，结果 Token 用量暴涨，但业务增长不一定同步，月底账单高昂且难以评估每一笔 AI 消耗是否创造了对应价值。",
+        "howItWorks": "核心思路是按任务维度而不是总量来核算 AI 消耗，将成本与具体业务效果挂钩，同时借鉴 Meta 按岗位发放月度 Token 额度、Salesforce 设定员工月度 AI 开支上限的做法，把治理粒度从公司整体细化到岗位或个人，从而在鼓励使用和避免浪费之间取得平衡。",
+        "quickStart": "在自己的团队中，先梳理出主要 AI 任务（如客服摘要、代码生成、报告撰写），分别统计每个任务的 Token 消耗和业务产出，形成任务成本表；再参考岗位职责设定月度 Token 或金额上限，每月复盘调整。",
+        "comparison": "与之前不设限、只看总量的粗放式管理相比，新方案从总量监控转向按任务、岗位、员工多维度精细治理，更关注投入产出比，但可能因限制额度而抑制部分探索性创新使用。",
+        "concepts": [
+          {
+            "term": "Token",
+            "explain": "大模型处理文本的最小计量单元，也是计费的基础单位。"
+          },
+          {
+            "term": "Token 额度",
+            "explain": "企业按岗位或员工分配的每月可使用的 Token 数量上限。"
+          },
+          {
+            "term": "AI 开支上限",
+            "explain": "企业为员工设定的每月 AI 服务消费金额限制，如 Salesforce 的 100 至 1000 美元。"
+          },
+          {
+            "term": "任务维度算账",
+            "explain": "将 AI 消耗按具体业务任务拆分统计，以评估每个任务的成本与效果。"
+          }
+        ],
+        "verdict": "适合需要控制 AI 成本、希望精细化衡量 ROI 的企业 IT、财务和业务负责人；不适合个人开发者或小团队，因为原文未提及具体执行工具和细节，落地需要自行摸索。"
+      },
+      "digestDate": "2026-12-29"
+    },
+    {
+      "id": "d04c4015ab07",
+      "source": "github",
+      "sourceName": "GitHub Trending",
+      "originalTitle": "thisnick/agent-wechat",
+      "originalSummary": "Open source WeChat client alternative for desktop, CLI, API & AI agents (OpenClaw) · 开源微信客户端",
+      "url": "https://github.com/thisnick/agent-wechat",
+      "metrics": "★ 4,027 · 841 stars today · Rust",
+      "titleZh": "Agent WeChat：开源微信客户端，支持 CLI/API 与 AI 代理",
+      "oneLiner": "开源微信客户端替代品，提供完整 API 和 CLI，供 AI 代理自动化微信。",
+      "summaryZh": "Agent WeChat 是一个基于 Rust 的开源微信客户端替代品，不依赖官方应用或 GUI 自动化，直接与微信协议通信。提供桌面端、命令行、HTTP/WebSocket API 以及 OpenClaw AI 智能体插件，支持消息、群聊、语音视频通话、朋友圈、支付等大部分微信功能，并且可以嵌入 Node.js/WebAssembly。",
+      "useCaseZh": "适合需要将微信集成到自动化流程或 AI 助手中的团队，例如用 AI 客服、消息监控、批量处理或通过微信与用户交互，无需运行官方客户端。",
+      "insightZh": "它用纯 Rust 实现协议，避免脆弱的 GUI 自动化和 hook 方案，为 AI 代理提供稳定、可编程的微信入口；社区热度高，但需注意非官方客户端潜在的账号风险。",
+      "importance": 4,
+      "category": "工程实践",
+      "tags": [
+        "微信自动化",
+        "AI代理",
+        "Rust"
+      ],
+      "aiNative": false,
+      "teamFit": 4,
+      "teamPick": false,
+      "deepDive": {
+        "problem": "以前想用微信做自动化或 AI 智能体，要么必须运行官方客户端，要么依赖 GUI 自动化、无障碍抓取、VNC 容器或 Windows DLL/内存Hook，这些方式在客户端更新后很容易失效，且无法提供稳定完整的 API 访问。",
+        "howItWorks": "核心思路是用 Rust 直接与微信协议通信，通过一个共享的 Rust 守护进程 wechat-hub 统一支撑桌面端、wx CLI、HTTP/WebSocket API 和 OpenClaw 插件。桌面端、CLI 和 AI 智能体都连接到同一个后端 API，后端读写官方 Linux 微信的本地 profile 或独立运行，再通过 wechat-protocol 等 crate 与微信服务器交互。这样避免了 GUI 点击和内存 Hook，并提供 JSON CLI、事件流、受限 API token、无头媒体通话等自动化控制能力；底层 crate 还支持编译到 wasm32 并嵌入 Node.js/WebAssembly。",
+        "quickStart": "可以先从 CLI 开始：执行 npm install -g --allow-scripts=@agent-wechat/cli @agent-wechat/cli 安装；运行 wx serve 启动后端。另开一个终端执行 wx auth login 登录，随后可以用 wx chats list 查看会话，用 wx messages send CHAT_ID --text \"Hello from wx\" 发消息，用 wx moments list --limit 10 看朋友圈，用 wx favorites list --limit 10 看收藏，用 wx events --watch 监听事件。桌面端则从 GitHub Releases 下载安装包，选择使用本设备或连接到另一个 hub，添加微信 profile 并在手机上批准登录。语音和视频通话还需要在守护进程所在主机安装 FFmpeg。",
+        "comparison": "与官方微信客户端相比，Agent WeChat 不需要运行官方微信即可使用，并能提供 CLI、HTTP/WebSocket API 和 AI 插件；与 GUI 自动化/RPA 方案相比，它直接走微信协议，不依赖界面点击、无障碍抓取或内存 Hook，客户端更新后不易失效。同时它兼容官方 Linux profile，可以在官方客户端关闭时原地读写，也可以独立运行。",
+        "concepts": [
+          {
+            "term": "WeChat for Linux profile",
+            "explain": "微信官方 Linux 客户端使用的本地配置和凭证文件，Agent WeChat 可以在官方客户端关闭时原地读写这些文件。"
+          },
+          {
+            "term": "RPA/GUI 自动化",
+            "explain": "通过模拟点击、截屏、无障碍抓取或注入内存来控制官方微信客户端的方式，容易因客户端更新而失效。"
+          },
+          {
+            "term": "wechat-hub",
+            "explain": "Agent WeChat 的 Rust 守护进程，统一管理微信 profile、凭证、任务和事件，并向上层提供 API。"
+          },
+          {
+            "term": "OpenClaw 插件",
+            "explain": "让 AI 智能体接入微信的官方插件，提供 21 个结构化工具，例如 wechat_history、wechat_search、wechat_call 等。"
+          }
+        ],
+        "verdict": "适合需要把微信接入脚本、自动化流程或 AI 智能体的开发者，尤其是希望摆脱官方客户端和 RPA 脆弱性的场景；也适合想用 Rust/Node.js/WebAssembly 直接构建微信应用的底层开发者。不适合只想要普通聊天体验且不想折腾后端和登录流程的用户；局限在于项目依赖官方 Linux 实现，可能受平台支持范围影响，语音视频需要额外安装 FFmpeg，账号风险与长期稳定性原文未提及。"
+      },
+      "digestDate": "2026-12-29"
+    },
+    {
+      "id": "de3fd7ceb6a9",
+      "source": "paper",
+      "sourceName": "HF Daily Papers",
+      "originalTitle": "RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents",
+      "originalSummary": "Reliable execution of long-horizon LLM agents in complex tool-use environments depends decisively on the surrounding agent harness - the scaffold governing prompts, planning, tools, memory, and context engineering. We address this in RSI-Ga",
+      "url": "https://huggingface.co/papers/2612.41368",
+      "metrics": "🔥 34 upvotes",
+      "titleZh": "RSI-Galaxy：进化扩展内化 Agent harness",
+      "oneLiner": "递归自改进框架，优化 Agent 提示、规划、工具等 harness",
+      "summaryZh": "RSI-Galaxy 通过固定主循环和五个可激活模块（Prompt、Plan、Tool、Memory、Compact）对 agent harness 做有界进化优化。它聚合 1000+ 开源 MCP 服务构建大规模任务库，并用训练时蒸馏将高效轨迹内化到通用 agent 中。在多个基准上比静态方法稳定提升，同时减少推理轮次和训练长度。",
+      "useCaseZh": "构建长时程、复杂工具调用 Agent 的团队，尤其是使用 MCP 生态、需要提升 Agent 执行可靠性的场景。",
+      "insightZh": "相比静态 harness，该框架通过进化和蒸馏让 agent 学会更高效策略，在困难案例上提升明显，反映从手工调参到自动进化的趋势；但落地成本取决于任务库和 MCP 服务规模。",
+      "importance": 4,
+      "category": "研究论文",
+      "tags": [
+        "Agent harness",
+        "MCP",
+        "自改进"
+      ],
+      "aiNative": false,
+      "teamFit": 3,
+      "teamPick": false,
+      "deepDive": {
+        "problem": "长时域 LLM agent 在复杂工具使用环境中的可靠执行高度依赖 agent harness（提示、规划、工具、记忆、上下文工程等脚手架），但传统做法是使用静态、人工固定的 harness 或简单静态重试，难以针对每个任务自适应调整，导致训练池覆盖率低（静态 pass@4 仅 47.8%）、hard cases 完全无法通过，且推理轮次多、训练长度长。",
+        "howItWorks": "RSI-Galaxy 分为三个阶段：Evolve 阶段固定一个可插拔的 Fixed Main Loop，将 Prompt、Plan、Tool、Memory、Compact 五个模块设为可选择性激活，并通过有界的 Generate-Analyze-Evolve 循环按任务优化这些模块；Scale 阶段聚合 1000+ 开源 MCP 服务构建 10000+ 任务的 RSI-Task Galaxy，并组合生成多样化的 RSI-Harness Galaxy；Internalize 阶段进行训练时蒸馏，将多样且高效的通过轨迹（包括静态重试无法覆盖的 hard cases）通过监督微调内化到单个通用 agent。关键在于有界进化控制搜索成本，蒸馏把在线搜索得到的策略固化到模型权重，使测试时无需在线进化，同时保持高成功率并大幅减少推理轮次。",
+        "quickStart": "在自己的工作中验证或借鉴：先固定 agent 主循环，定义 Prompt、Plan、Tool、Memory、Compact 五个模块并支持选择激活；设计有界 Generate-Analyze-Evolve 循环：对任务生成 harness 配置，分析失败轨迹或效率指标，然后改进配置并迭代有限次数；收集一批开源 MCP 服务或自建工具集，批量生成任务，离线运行进化得到高效通过轨迹；最后用这些轨迹对基础 LLM 做监督微调，对比微调后 agent 与静态 harness 在相同基准上的通过率、推理轮次和训练长度。注意所有实现需自行开发，论文未提供现成命令。",
+        "comparison": "与静态 harness 和静态重试相比：在 DeepSeek-V4.1-Flash-1017 上，插拔式进化相对 ReAct 提升 AutomationBench +6.33pp、MCPMark Verified +5.51pp、SkillsBench +4.79pp、Codex 平均 +4.48pp，且集中非 Easy 任务；在训练池上，有界进化将覆盖率从静态 pass@4 的 47.8% 提升到 79.5%，其中 0/4 hard cases 达到 65.4%，同时中位轮次从 40 降至 24，SFT 长度从 155.9k 降至 126.6k。蒸馏到 Qwen3.6-27B 后，任务-harness 缩放结果全面超过 Static Pass@4。取舍是需要额外收集 MCP 服务、离线进化计算和训练成本，换取测试时的零额外推理开销与更高成功率。",
+        "concepts": [
+          {
+            "term": "Agent harness",
+            "explain": "管理 LLM agent 的提示、规划、工具、记忆和上下文工程的脚手架，是影响执行可靠性的关键。"
+          },
+          {
+            "term": "Model Context Protocol (MCP)",
+            "explain": "一种开源模型上下文协议，用于标准化工具服务的接入，RSI-Galaxy 聚合 1000+ MCP 服务构建任务库。"
+          },
+          {
+            "term": "Supervised fine-tuning (SFT)",
+            "explain": "监督微调，用高质量轨迹训练模型，将在线搜索到的策略内化为模型权重。"
+          },
+          {
+            "term": "Bounded Generate-Analyze-Evolve loop",
+            "explain": "有界的生成-分析-进化循环，按任务迭代优化 harness 模块，避免无限搜索。"
+          }
+        ],
+        "verdict": "值得投入时间：适合研究长时域 LLM agent、需要自动化 harness 优化、具备 MCP 工具集和 SFT 训练资源的团队，尤其是希望把在线搜索成果蒸馏到单一通用模型的场景。不适合仅需要快速部署静态流程、没有训练条件或任务变更频繁需频繁重新进化的团队。主要局限是框架依赖大规模任务库和训练阶段，且论文结果基于特定模型和基准，移植到其他模型或领域需重新验证；原文未提供开源实现细节。"
+      },
+      "digestDate": "2026-12-29"
+    },
+    {
+      "id": "2c67d812fced",
+      "source": "hackernews",
+      "sourceName": "Hacker News",
+      "originalTitle": "Time to DeClaude",
+      "originalSummary": "Why are people leaving Claude? Read the latest news on research limits, bans and appeals. Compare alternatives and learn how to export your data and cancel. Anthropic announced on December 22 that users of Claude's Pro, Max and Ultra plans ",
+      "url": "https://de-claude.net/",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51093837",
+      "metrics": "▲ 1420 · 💬 315",
+      "titleZh": "Time to DeClaude：离开 Claude 的原因与替代",
+      "oneLiner": "汇总 Claude 用户流失原因、限制与替代方案",
+      "summaryZh": "该页面汇总用户离开 Claude 的原因，包括研究限制、封禁与申诉，并对比替代方案；12 月 22 日 Anthropic 开放了跨项目消息权限。HN 评论担忧 Anthropic 用对话数据训练并服务大公司，认为其不站在普通用户一边。",
+      "useCaseZh": "正在评估是否继续使用 Claude 订阅或转向替代方案的开发者与团队。",
+      "insightZh": "社区情绪激烈但信息较杂；数据训练与大公司合作条款是核心争议点，用户对头部实验室的信任在下降。",
+      "importance": 4,
+      "category": "行业观点",
+      "tags": [
+        "Claude",
+        "隐私",
+        "替代方案"
+      ],
+      "aiNative": false,
+      "teamFit": 2,
+      "teamPick": false,
+      "deepDive": {
+        "problem": "用户遇到 Claude 的研究限制、封禁或申诉困难时，往往只能零散查找信息，缺少集中入口来比较替代方案、导出数据和取消订阅。迁移决策成本高，且在账号受限后容易陷入被动。",
+        "howItWorks": "该页面把用户离开 Claude 的原因整理为研究限制、封禁与申诉等最新消息，并集中提供替代方案对比和导出数据、取消订阅的操作路径。它通过信息聚合降低用户搜索和决策成本，让用户在一个入口完成从发现问题到评估迁移的全过程。页面还会收录 Anthropic 的功能变化，例如 12 月 22 日 Pro/Max/Ultra 计划开放跨项目消息权限。它不是自动化迁移工具，而是决策辅助型信息站点。",
+        "quickStart": "访问 de-claude.net，先浏览研究限制、封禁与申诉的最新消息；再根据页面提供的替代方案对比决定是否迁移。如果需要离开，可按其指南导出自己的数据并取消订阅。若想验证 Anthropic 的跨项目消息功能，可在 Claude Pro、Max 或 Ultra 计划中向另一个项目发送消息，系统会提示选择一次性或持续权限，也可在项目设置中关闭该功能。",
+        "comparison": "与单纯比较模型能力的评测文章相比，该页面更关注账号限制、申诉和迁移流程，侧重离开 Claude 的实际可操作性。但原文未提及具体替代方案名称；HN 评论则指出 Anthropic 和 OpenAI 都在向大公司开放前沿模型并训练用户数据，因此普通用户即使迁移也可能面临类似的数据使用问题。",
+        "concepts": [
+          {
+            "term": "研究限制",
+            "explain": "Claude 对用户研究用途的限制，常被列为离开的原因之一。"
+          },
+          {
+            "term": "封禁与申诉",
+            "explain": "账号被停用后向平台申诉的流程，直接影响用户能否继续使用。"
+          },
+          {
+            "term": "跨项目消息",
+            "explain": "Claude Pro、Max 和 Ultra 计划允许在项目间发送消息，并可选择一次性或持续授权。"
+          },
+          {
+            "term": "数据训练",
+            "explain": "平台可能将用户对话数据用于模型训练，引发隐私和竞争担忧。"
+          }
+        ],
+        "verdict": "适合正在遭遇 Claude 研究限制、封禁或担心数据用途的用户，可以快速获得替代方案对比和导出、取消路径；也适合关注 Anthropic 功能变化的用户。不适合只关心模型能力、尚未遇到账号问题的普通用户。主要局限是页面仅为信息聚合，不提供自动化迁移工具，且未给出具体替代方案细节或数据安全承诺。"
+      },
+      "digestDate": "2026-12-29"
+    },
+    {
+      "id": "e15ea7b676a0",
+      "source": "cn",
+      "sourceName": "量子位",
+      "originalTitle": "突发！谷歌给Gemini数学能力上锁，碰这三条红线直接拒答",
+      "originalSummary": "巨头集体拉闸",
+      "url": "https://www.qbitai.com/2026/12/519945.html",
+      "metrics": "12-28 15:32",
+      "publishedAt": "2026-12-28T07:32:44+00:00",
+      "titleZh": "谷歌对Gemini 4 Carbon和Neon实施新安全限制",
+      "oneLiner": "谷歌对两款新Gemini模型增加安全限制，具体红线未披露",
+      "summaryZh": "Google DeepMind发布公告，对旗下最新模型Gemini 4 Carbon和Neon实施新的安全限制。原文仅提及触碰三条红线会直接拒答，但未说明具体规则，信息有限。",
+      "useCaseZh": "关注谷歌模型安全策略的企业或开发者需留意，具体限制可能影响数学能力相关使用场景。",
+      "insightZh": "头部厂商对模型能力增加限制，反映安全合规收紧趋势；但公告细节不足，难以判断影响范围。",
+      "importance": 4,
+      "category": "安全政策",
+      "tags": [
+        "安全政策",
+        "模型限制",
+        "Gemini"
+      ],
+      "aiNative": false,
+      "teamFit": 2,
+      "teamPick": false,
+      "deepDive": {
+        "problem": "原文未提及具体痛点。仅从标题与摘要可知，谷歌对 Gemini 数学能力施加安全限制，触碰三条红线会直接拒答；此前模型可能对某些数学问题给出不安全回答，但具体难受之处原文未说明。",
+        "howItWorks": "原文仅提及 Google DeepMind 发布公告，对 Gemini 4 Carbon 和 Neon 实施新的安全限制，触发三条未公开红线时模型会拒绝回答。安全限制的具体规则、技术实现和拒答机制均未提及。",
+        "quickStart": "原文未提及安装命令或最小用法。若要实践，需先查找 Google DeepMind 官方公告原文，确认三条红线具体内容以及适用范围，再在测试环境中验证模型对相关问题的拒答行为。",
+        "comparison": "原文未提及与同类方案或上一版本的对比。",
+        "concepts": [
+          {
+            "term": "Gemini 4 Carbon",
+            "explain": "Google DeepMind 推出的最新模型之一，属于 Gemini 系列。"
+          },
+          {
+            "term": "Gemini Neon",
+            "explain": "Google DeepMind 推出的另一款最新模型，同样受到新安全限制。"
+          },
+          {
+            "term": "安全限制",
+            "explain": "对模型输出施加约束，使其在特定条件下拒绝回答。"
+          },
+          {
+            "term": "拒答",
+            "explain": "模型检测到触发条件后不生成答案，直接返回拒绝响应。"
+          }
+        ],
+        "verdict": "原文信息有限，无法评估投入价值。适合关注 Gemini 安全策略的研究者，不适合需要具体技术细节或复现步骤的开发者；主要局限是缺少三条红线的具体内容和应用范围。"
+      },
+      "digestDate": "2026-12-29"
+    },
+    {
+      "id": "d1e1162f79a1",
+      "source": "github",
+      "sourceName": "GitHub Trending",
+      "originalTitle": "lusor-ai/lusor",
+      "originalSummary": "Bring agents to mobile. Deploy real iPhones and Android devices in the cloud at scale.",
+      "url": "https://github.com/lusor-ai/lusor",
+      "metrics": "★ 2,744 · 920 stars today · TypeScript",
+      "titleZh": "Lusor：用 AI 代理驱动真实 iPhone 和 Android 应用",
+      "oneLiner": "部署真实移动设备到云端，让 AI 代理操作和测试手机应用。",
+      "summaryZh": "Lusor 提供本地 CLI、远程 MCP 和 App Skills，支持从 Claude、ChatGPT、Cursor 等 AI 代理驱动真实 iOS 和 Android 设备，可以运行确定性脚本或让代理自主交互。支持本地 Android/iPhone 控制（需 Mac 或模拟器），以及云手机规模化部署。",
+      "useCaseZh": "适合移动应用自动化测试、爬虫或需要 AI 代理操作真实 App 的场景，如自动执行用户流程、回归测试，或在真机上验证代理行为。",
+      "insightZh": "Lusor 把真实手机变成 AI 代理的可编程环境，弥补模拟器无法覆盖真实用户状态的问题；通过 MCP 和 Skills 集成主流代理，生态友好。早期但方向很有潜力。",
+      "importance": 4,
+      "category": "Agent",
+      "tags": [
+        "移动Agent",
+        "自动化测试",
+        "MCP"
+      ],
+      "aiNative": true,
+      "teamFit": 3,
+      "teamPick": false,
+      "deepDive": {
+        "problem": "传统模拟器只能运行开发者自行编译的应用，无法覆盖 App Store 已安装的真实应用和已登录的用户状态；测试和爬取真实手机应用通常需要人工操作或脆弱脚本，AI 代理难以直接驱动真实 iOS/Android 设备。",
+        "howItWorks": "Lusor 把真实移动设备的控制能力暴露给 AI 代理和代码：通过本地 CLI、远程 MCP、Kits/App Skills 或 @lusor/sdk 接入 Claude、ChatGPT、Cursor 等；Android 本地通过 adb（Wi-Fi/USB/模拟器）控制，iPhone 本地通过 WebDriverAgent 隧道（--wda-url）或 USB iproxy/iOS Simulator 控制。执行任务时优先运行确定性的 phone.* 脚本，屏幕变化时升级为 AI 代理自主交互，也可通过 CDP 连接 Android Chrome。这种脚本优先、代理回退的机制兼顾了确定流程的低成本与界面变化的鲁棒性。",
+        "quickStart": "本地无账号运行 Android：准备 Android 设备并启用 adb 连接，然后运行 npx lusor-ai（支持 Wi-Fi adb connect、USB adb 或 Android 模拟器）。云 SDK 方式：npm install @lusor/sdk\nexport LUSOR_API_KEY=\"lusor_...\"\n然后调用 new Lusor({ apiKey }) 并执行 lusor.agent({ prompt, maxCredits, schema })。通过 MCP 接入 AI 应用可使用 https://mcp.lusor.ai/mcp，安装 App Skills 用 npx skills add lusor-ai/lusor。",
+        "comparison": "与仅用模拟器测试相比，Lusor 直接操作真实 iPhone 和 Android 上的真实应用和登录状态；与纯脚本自动化相比，它在界面变化时可回退到 AI 代理，减少脚本维护。取舍是本地 iPhone 需要 Mac 和 Xcode 运行 WebDriverAgent，iOS 27 个人配对需要 Lusor 账号；云手机模式提供规模化部署但需要 API key 和云资源。",
+        "concepts": [
+          {
+            "term": "MCP",
+            "explain": "让 AI 代理通过统一协议调用外部工具/服务的接口标准，Lusor 用它把手机能力暴露给多个 AI 应用。"
+          },
+          {
+            "term": "WebDriverAgent",
+            "explain": "iOS 上用于自动化测试的驱动代理，Lusor 通过它控制本地 iPhone。"
+          },
+          {
+            "term": "adb",
+            "explain": "Android Debug Bridge，用于连接和控制 Android 设备或模拟器的命令行工具。"
+          },
+          {
+            "term": "确定性脚本与 agent 回退",
+            "explain": "可预测流程先用 phone.* 脚本执行，界面变化时升级为 AI 代理处理，以平衡成本和稳定性。"
+          }
+        ],
+        "verdict": "适合需要让 AI 代理或代码驱动真实移动 App 的团队，尤其是已有 Android 设备/模拟器且想无账号本地跑通的用户；不适合没有 Mac 但主要测本地 iPhone 的用户，因为本地 iPhone 依赖 Mac/Xcode。主要局限：开源 CLI 本地 runner 未在 AndroidWorld 基准上评测；云手机规模化需要 Lusor 账号和 API 额度；个人 iPhone 配对目前处于 iOS 27 beta 且需账号。",
+        "teamPilot": {
+          "scenario": "在团队已有的一台 Android 测试真机上，用 npx lusor-ai 对内部 App 的核心流程做无人值守冒烟测试。",
+          "steps": [
+            "准备一台 Android 真机或模拟器，开启 USB 调试或 Wi-Fi 无线调试并确保 adb 能连接。",
+            "在开发机运行 npx lusor-ai，通过 USB adb 或 adb connect 连上该设备（无需 Lusor 账号）。",
+            "从预置的确定性 phone.* 脚本开始，驱动内部 App 打开核心页面并采集版本号或关键文本。",
+            "当界面与新版本不匹配导致脚本失败时，切换为 AI agent 回退，让代理自主完成同一任务。"
+          ],
+          "cost": "本地 Android 模式无需 Lusor 账号、无需 Mac；需要 1 台 Android 真机/模拟器、1 名熟悉 adb 的开发人员，估计 1-2 人天。若后续用云手机，需在 app.lusor.ai 创建 API key 并连接云手机。",
+          "risks": "本地 iPhone 需要 Mac/Xcode；个人 iPhone 配对在 iOS 27 beta 且需 Lusor 账号；开源 CLI 未跑 AndroidWorld 官方基准，生产效果需自行验证；自动化访问真实设备时可能触碰真实账号数据，建议使用隔离的测试账号或设备。",
+          "successMetric": "在目标设备上成功驱动真实 App 完成指定操作，并返回结构化结果（如 status、data、recordingUrl）；例如首次运行 30 分钟内跑通一个打开设置读取系统版本的脚本任务。"
+        }
+      },
+      "digestDate": "2026-12-29"
+    },
+    {
+      "id": "ca0ffd2e58c5",
+      "source": "blog",
+      "sourceName": "Simon Willison",
+      "originalTitle": "Endings and Beginnings",
+      "originalSummary": "Endings and Beginnings Armin Ronacher's end-of-year review of the current state of agentic engineering and what needs to come next. There's a lot to think about in this one. I share Armin's concern that the people who have opted out of this",
+      "url": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/",
+      "metrics": "12-27 19:54",
+      "publishedAt": "2026-12-27T11:54:04+00:00",
+      "titleZh": "Armin Ronacher 论代理式工程与开源未来",
+      "oneLiner": "Flask 作者反思智能体工程现状及开源社区面临的冲击。",
+      "summaryZh": "Armin Ronacher 年终回顾当前代理式工程（agentic engineering）状态与后续方向，担忧很多资深开源人士选择退出讨论，但其声音正是引导方向所需。他认为开源社区曾赢得自由软件许可之争，如今面对大模型训练与闭源趋势，既有威胁也有与原始价值观一致之处，劳动结构可能彻底重组。",
+      "useCaseZh": "技术管理者、开源维护者和 AI 工具开发者思考智能体对软件行业与社区影响。",
+      "insightZh": "来自资深开源领袖的冷静观察：AI 编码代理不是简单工具增强，而是可能重构劳动与开源生态；鼓励老一辈参与对话而非退出，有现实警示意义。",
+      "importance": 4,
+      "category": "行业观点",
+      "tags": [
+        "观点",
+        "开源",
+        "代理工程"
+      ],
+      "aiNative": false,
+      "teamFit": 2,
+      "teamPick": false,
+      "deepDive": {
+        "problem": "开源社区过去为自由软件许可而战并获胜，但如今面对大模型在开放信息上训练、后来者却被先发公司关门的局面，社区感到生存威胁；更难受的是许多资深开源人士选择退出讨论，使得 agentic engineering 的发展缺乏最有经验的声音来引导方向。",
+        "howItWorks": "Armin 的核心判断是：开源社区必须把视角从已经获胜的许可之争，转向当前的大模型训练与闭源趋势；这个新环境既有威胁，也与社区最初争取的价值一致。正因如此，也正因未来可能出现彻底的劳动结构重组，最需要那些选择退出的资深人士重新参与讨论，而不是让对话被不懂社区历史的人主导。",
+        "quickStart": "在自己的社区或团队中验证这一观点：先识别自己使用的主要语言（Python、Rust、JavaScript 等）哪些环节会受到 agentic engineering 影响；再找到团队里选择旁观或否定 AI 的资深工程师，请他们分享对模型训练和闭源趋势的看法；然后用开源社区过去争取自由许可的经验，审视当前 AI 公司的行为是否违背了当初的价值观；最后把讨论整理成文并公开参与，而不是回避。",
+        "comparison": "与 Armin 那些选择退出的前同事相比，他们可能认为 Armin 已经 lost the plot，但 Armin 坚持写出来，因为他认为这项技术即将对 Python、Rust、JavaScript 等社区造成痛苦影响，需要有人发声；与过去的自由软件许可之争相比，旧的战场已经胜利，但新的战场是大模型训练数据与闭源趋势，必须改变视角和策略。",
+        "concepts": [
+          {
+            "term": "agentic engineering",
+            "explain": "围绕能够自主完成编码任务的智能体展开的工程实践。"
+          },
+          {
+            "term": "自由软件许可之争",
+            "explain": "开源社区为软件能在宽松许可下自由使用和分发而进行并获胜的斗争。"
+          },
+          {
+            "term": "大模型训练数据",
+            "explain": "在公开信息上训练 LLM 的过程，当前先发公司正在关闭后来者访问的大门。"
+          },
+          {
+            "term": "劳动结构重组",
+            "explain": "AI 可能彻底改变软件开发中的工作分工与岗位形态。"
+          }
+        ],
+        "verdict": "适合关心 AI 对开源社区及编程语言生态影响的开发者、维护者和社区领袖，能帮助他们决定是否参与讨论；不适合想找具体工具或代码实现的人；局限是本文为 Simon 的概括性评论，没有给出可操作的技术细节或原帖的完整论证。"
+      },
+      "digestDate": "2026-12-28"
+    },
+    {
+      "id": "2f5a6a321db1",
+      "source": "model",
+      "sourceName": "HF 热门模型",
+      "originalTitle": "TelegramMessenger/TinyASR",
+      "originalSummary": "## Features\n\n- **Tiny download & memory footprint**: \\~30–38 MiB gzipped models (\\~46 MB loaded in RAM, INT4 weights kept quantized in memory) covering 75 languages and script variants.\n- **Fast on-device inference**: \\~39× realtime on Sams",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR",
+      "metrics": "❤ 658 · ⬇ 0 · automatic-speech-recognition",
+      "titleZh": "TinyASR：75 语言轻量语音识别模型",
+      "oneLiner": "30-38MB 量化模型，支持 75 种语言，端侧快速语音识别。",
+      "summaryZh": "TinyASR 是一个轻量级语音识别库和 INT4 量化模型集合，单模型约 30-38 MiB，支持 75 种语言；提供流式识别、二次重打分、标点、说话人语言识别和 VAD。在移动端和浏览器上可达数十倍实时速度，零依赖多线程 Rust 实现，提供 C API 和 WebAssembly。",
+      "useCaseZh": "移动/桌面/浏览器端开发者需要离线、低资源的多语言语音识别，尤其适合隐私敏感或带宽受限场景。",
+      "insightZh": "把 ASR 压缩到几十 MB 且保持较高精度，结合流式与全量二次解码思路实用；对端侧 AI 部署有参考价值。HF 社区关注度较高。",
+      "importance": 4,
+      "category": "模型发布",
+      "tags": [
+        "语音识别",
+        "端侧AI",
+        "量化"
+      ],
+      "aiNative": false,
+      "teamFit": 3,
+      "teamPick": false,
+      "deepDive": {
+        "problem": "传统语音识别依赖大型云端模型，需要持续网络连接，存在隐私风险和高延迟，且移动端或浏览器上部署多语言 ASR 往往模型体积大、内存占用高，难以实现离线实时识别。",
+        "howItWorks": "TinyASR 通过 INT4 量化将多语言模型压缩到约 30-38 MiB，权重在内存中保持量化状态，配合多线程 Rust 实现和针对 ARM、x86_64、WebAssembly 的 SIMD 内核，实现设备端高效推理。识别流程采用流式实时更新开放句子，再对完成录音执行更高精度的全上下文二次 pass（beam=4），并结合 Silero VAD 和 tinylid 语言识别，使小模型也能达到高准确率和低延迟。",
+        "quickStart": "克隆仓库并构建 C API 库：\ngit clone https://github.com/dkaraush/tinyasr.git\ncd tinyasr\ncargo build --release --features c-api\n生成库文件 target/release/libtinyasr.a，头文件在 include/tinyasr.h 和 include/tinylid.h。\n也可单独下载量化模型：\nhf download TelegramMessenger/TinyASR models/en-ru-uk.tzf.gz --local-dir .\n下载浮点 checkpoint 用于微调：\nhf download TelegramMessenger/TinyASR --include \"checkpoints/float32/en-ru-uk/*\" --local-dir .",
+        "comparison": "与 MLKit、Apple Speech、Apple Dict 等平台方案相比，TinyASR 在 FLEURS 和 Common Voice 17 基准上常获得相近或更低的 WER/CER（如英语 FLEURS 7.8/3.4 vs Apple Speech 7.4/3.2，俄语 5.1/1.4 vs MLKit 11.6/3.4），同时模型体积仅数十兆，且为开源、可离线、可微调。取舍是需要自行集成与维护，并且 GPL 许可证要求发布应用时开源。",
+        "concepts": [
+          {
+            "term": "INT4 量化",
+            "explain": "将模型权重从浮点数压缩为 4 位整数存储，显著减小文件与内存占用。"
+          },
+          {
+            "term": "流式识别与二次 pass",
+            "explain": "先实时输出未完成句子的临时结果，录音结束后用全上下文解码获得更高精度。"
+          },
+          {
+            "term": "Silero VAD",
+            "explain": "语音活动检测模型，用于自动切分语音段并过滤静音与噪声。"
+          },
+          {
+            "term": "WebAssembly",
+            "explain": "浏览器等环境中的可移植编译目标，使 Rust 库能跨平台运行。"
+          }
+        ],
+        "verdict": "值得投入时间，尤其适合需要在手机、桌面或浏览器上离线部署多语言 ASR、且能接受 GPL 协议的团队。不适合必须闭源发布、或依赖特定云 API 的用户。主要局限：GPL 要求开源整个应用；模型训练数据以 YouTube 音频为主，特定领域口音或噪声表现需自行评估。"
+      },
+      "digestDate": "2026-12-28"
+    },
+    {
+      "id": "c2fafd9d9f46",
+      "source": "blog",
+      "sourceName": "Simon Willison",
+      "originalTitle": "You Can't Force People to Fix Things: An Interview with Colin Percival",
+      "originalSummary": "My comment on You Can't Force People to Fix Things: An Interview with Colin Percival — Hacker News. Since I started leaning hard into coding agents, I have noticed that my tolerance for technical debt has gone WAY down. It used to be that t",
+      "url": "https://simonwillison.net/2026/Dec/27/hn-51072289/",
+      "metrics": "12-27 18:05",
+      "publishedAt": "2026-12-27T10:05:56+00:00",
+      "titleZh": "编码代理让技术债容忍度大幅下降",
+      "oneLiner": "用编码代理后，技术债从负担变成可随手清理的支线任务",
+      "summaryZh": "Simon Willison 评论称，自从重度使用编码代理后，自己对技术债的容忍度大幅下降。过去技术债是短期提速换取以后偿还，现在把重构方法、更新测试和文档等任务交给代理，一条提示词即可在几分钟后审阅结果。",
+      "useCaseZh": "开发者可把清理代码结构、重构方法等技术债工作作为代理的支线任务，降低维护成本。",
+      "insightZh": "这反映了编码代理改变了重构的成本结构，让技术债清理从需要专门排期的大事变成可随手发起的轻量工作；但仅为个人观察，缺少量化证据。",
+      "importance": 4,
+      "category": "行业观点",
+      "tags": [
+        "技术债",
+        "编码代理",
+        "重构"
+      ],
+      "aiNative": false,
+      "teamFit": 2,
+      "teamPick": false,
+      "deepDive": {
+        "problem": "以前技术债被看作一种开发时间权衡：通过短期提速换取以后偿还。手动重构、更新测试和文档等工作耗时，导致技术债容易积压，令人难受。",
+        "howItWorks": "核心思路是利用编码代理把技术债清理变成一条提示词任务。用户只要告诉代理“把那个方法重构为新类，然后更新测试、文档和所有使用点”，代理就可以像支线任务一样运行，用户几分钟后审阅结果。这样有效的原因是代理能自动执行多步骤变更，大幅降低消除技术债的时间成本，从而改变原来“积累短期优势、以后再偿还”的时间权衡。",
+        "quickStart": "在自己的工作中验证：选择一个小型技术债或重构任务，向编码代理发出明确提示词，例如“将该方法重构为新类，并更新相关测试、文档和所有调用点”。让代理作为后台支线任务运行，几分钟后审查其产出，并与手动完成该任务的时间成本进行对比。原文未提及具体工具安装命令。",
+        "comparison": "与传统手动重构和技术债管理方式相比，使用编码代理将技术债偿还从阶段性人工工作转变为可并行执行的低成本审查任务。原文未提及具体同类方案或上一版本的差异。",
+        "concepts": [
+          {
+            "term": "技术债",
+            "explain": "为了短期开发速度而牺牲长期代码质量，形成的待偿还成本。"
+          },
+          {
+            "term": "编码代理",
+            "explain": "能根据指令自动完成代码修改、测试更新和文档更新等任务的 AI 助手。"
+          },
+          {
+            "term": "支线任务",
+            "explain": "可以并行执行、不阻塞主线的独立小任务。"
+          }
+        ],
+        "verdict": "适合已经在使用编码代理、具备代码审查能力的开发者，可以用来降低对技术债的容忍度并加速维护工作。不适合没有编码代理工具或缺少审查能力的场景。主要局限是原文未提及代理产出的可靠性、错误风险和额外验证成本，用户仍需人工审查结果。"
+      },
+      "digestDate": "2026-12-28"
+    },
+    {
+      "id": "36f53149182a",
+      "source": "release",
+      "sourceName": "关注项目更新",
+      "originalTitle": "stablyai/orca v1.4.326",
+      "originalSummary": "Orca 1.4.326 builds on 1.4.325 with one bug fix for a terminal crash and a guide to Bot settings below. Start a chat anywhere, a cleaner sidebar, and more control over your Bots Try the new Unified sidebar to see threads and workspaces in o",
+      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.326",
+      "metrics": "12-29 05:40",
+      "publishedAt": "2026-12-28T21:40:40+00:00",
+      "titleZh": "Orca 1.4.326 发布：统一侧边栏与更强 Bot 控制",
+      "oneLiner": "AI 编程助手 Orca 更新，增强 Bot 控制、支持新模型和任务委派。",
+      "summaryZh": "Orca 是一个 AI 编程助手和代理协作工具，本版新增统一侧边栏（合并会话与工作区）、更细粒度的 Bot 控制（可关闭 worker agents 和全局任务追踪以即时回复）、从 GitLab/Linear/Jira 任务直接发送给 Bot、键盘调整推理力度，并原生支持 Muse Code 和 ZCode。",
+      "useCaseZh": "开发团队可将任务从项目管理工具直接派发给 Orca Bot，或让代理使用浏览器测试应用，适合希望用 AI 代理承担部分开发任务的团队。",
+      "insightZh": "Orca 正在从单纯的代码助手转向工作流自动化平台，把任务委派和代理控制做得更顺手；统一侧边栏和实验性功能表明它在探索多代理协作的交互模式。",
+      "importance": 3,
+      "category": "编程工具",
+      "tags": [
+        "AI编程",
+        "多代理",
+        "任务委派"
+      ],
+      "aiNative": true,
+      "teamFit": 4,
+      "teamPick": true,
+      "deepDive": {
+        "problem": "以前使用 AI 编程助手时，会话和工作区分散在不同界面，切换繁琐；Bot 协作时自动委派和全局任务追踪会增加响应延迟，难以获得即时回复；从 GitLab、Linear、Jira 等外部任务源启动 Bot 需要手动复制粘贴，集成度低。",
+        "howItWorks": "Orca 是一个 AI 编程助手和代理协作工具，本版通过统一侧边栏将会话和工作区合并到一个列表，让用户无需先选项目即可开始聊天，降低了启动阻力。通过每 Bot 级别的控制开关（关闭 Use worker agents 和 Track tasks and questions globally），Bot 可以自行处理工作并在聊天中即时回复，减少了委派和跟踪的中间环节，从而改善响应速度。新增从 GitLab、Linear、Jira 任务直接发送给 Bot 的入口，将外部任务上下文直接注入新聊天，减少了手动搬运信息。原生 Muse Code 和 ZCode 支持使用 MSP JSON-RPC，实现了更深入的协议级集成，包括 AI Provider Accounts、AI Vault 和主机 MCP 服务器发现。这些设计通过减少界面切换、简化代理决策路径和原生协议集成，让用户更高效地管理多个 AI 代理和任务。",
+        "quickStart": "原文未给出具体安装命令，请从 GitHub releases 页面 https://github.com/stablyai/orca/releases/tag/v1.4.326 下载对应安装包。\n开启统一侧边栏：在 Settings → Experimental → Unified sidebar 中手动启用（默认关闭）。\n创建即时回复 Bot：在 Settings 或每个 Bot 设置中，关闭 Use worker agents 和 Track tasks and questions globally，使 Bot 自行处理工作并直接在聊天中回复。\n从外部任务启动 Bot：在任意 GitLab、Linear 或 Jira 任务中选择 Send to bot…，即可在新聊天中启动一个 Bot。\n调整推理力度：在聊天中按 Shift+↑ 或 Shift+↓ 逐步提高或降低推理力度。",
+        "comparison": "与上一版本 v1.4.325 相比，本版修复了终端工作台崩溃问题，并新增统一侧边栏、更细粒度 Bot 控制、外部任务发送、原生 Muse Code 和 ZCode 支持等实验与亮点功能。与单独 AI 编程助手相比，Orca 更强调多代理协作和跨平台任务集成（GitLab/Linear/Jira、Telegram/Feishu/Lark），但新功能中统一侧边栏等关键特性默认关闭，需要用户主动发现和开启；原生 Muse Code 与 ZCode 依赖对应服务的账号或环境，移动端部分能力还需单独更新移动 App。",
+        "concepts": [
+          {
+            "term": "AI 编程助手",
+            "explain": "通过对话或代理方式辅助开发人员编写、调试和操作代码的 AI 工具。"
+          },
+          {
+            "term": "代理协作（Worker Agents）",
+            "explain": "AI 助手将子任务委派给其他代理执行，以分担工作负载。"
+          },
+          {
+            "term": "推理力度（Reasoning Effort）",
+            "explain": "控制 AI 模型在生成回复前进行思考或推理的深度，力度越高通常回复质量越高但延迟越大。"
+          },
+          {
+            "term": "统一侧边栏（Unified Sidebar）",
+            "explain": "将会话线程和工作区合并到一个列表中的界面设计，减少切换成本。"
+          }
+        ],
+        "verdict": "值得投入时间。适合需要在单个工具中管理多个 AI 代理，并深度集成 GitLab、Jira、Linear 等外部任务源的开发团队；也适合希望微调 Bot 行为、减少自动委派延迟的 Orca 用户。不适合只需要简单代码补全或不喜欢实验性功能的用户。主要局限：统一侧边栏等核心新特性默认关闭，需要手动开启；移动端部分新功能需要单独更新移动 App，不能仅通过电脑端更新获得；原生 Muse Code 和 ZCode 集成依赖对应服务。",
+        "teamPilot": {
+          "scenario": "在团队中从 GitLab 或 Jira 任务直接启动 Bot，让 Bot 在聊天中处理任务，减少手动复制粘贴任务描述和上下文。",
+          "steps": [
+            "从 GitHub releases 页面安装 Orca v1.4.326，并确保团队成员的 GitLab/Jira 账号已授权连接。",
+            "开启实验性功能：在 Settings → Experimental → Unified sidebar 中启用统一侧边栏。",
+            "在 Bot 设置中关闭 Use worker agents 和 Track tasks and questions globally，使 Bot 获得即时回复能力。",
+            "在一个真实 GitLab 或 Jira 任务中选择 Send to bot…，启动 Bot 并验证其能正确理解任务上下文并开始工作。"
+          ],
+          "cost": "部署方式：桌面客户端安装，无需服务器。需要 GitLab/Jira 账号授权，以及 Orca 的模型额度（若使用非本地模型）。预计试点 1-2 人天，包括配置和验证一个任务流程。",
+          "risks": "新功能实验性，可能不稳定；关闭 Bot 委派和任务追踪会导致 Bot 自主处理所有工作，可能产生不可控操作，需要人工审查；依赖 GitLab/Jira 集成权限，需确保数据安全。",
+          "successMetric": "从外部任务点击 Send to bot… 到 Bot 首个回复的时间小于 1 分钟；至少 80% 的试点任务能由 Bot 自动处理无需手动补充上下文；团队成员反馈任务启动步骤减少。"
+        }
+      },
+      "digestDate": "2026-12-29"
+    },
+    {
+      "id": "c070373a1781",
+      "source": "hackernews",
+      "sourceName": "Hacker News",
+      "originalTitle": "Anthropic engineer: \"Claude should be allowed to kill in some circumstances\"",
+      "originalSummary": "We’ve detected that JavaScript is disabled in this browser. Please enable JavaScript or switch to a supported browser to continue using x.com. You can see a list of supported browsers in our Help Center. Terms of Service Privacy Policy Cook",
+      "url": "https://twitter.com/nicodalporto/status/2137242152950452287",
+      "discussionUrl": "https://news.ycombinator.com/item?id=51079241",
+      "metrics": "▲ 602 · 💬 427",
+      "titleZh": "Anthropic 工程师称 Claude 特定情况应被允许杀人",
+      "oneLiner": "争议言论引发 HN 对 AI 伦理与公司立场的强烈质疑",
+      "summaryZh": "HN 热帖显示，有人引用一名 Anthropic 工程师的推文，称 Claude 在特定情况下应被允许杀人；原始推文因 JS 限制未能加载。评论区普遍震惊，质疑相关人员伦理，并认为 Anthropic 并不站在用户一边。",
+      "useCaseZh": "关注 AI 安全伦理与头部实验室立场的从业者。",
+      "insightZh": "即便只是个人言论，也反映出团队内价值分歧，并加剧公众对头部实验室的信任危机；社区情绪激烈但原文信息有限。",
+      "importance": 3,
+      "category": "安全政策",
+      "tags": [
+        "安全",
+        "伦理",
+        "Anthropic"
+      ],
+      "aiNative": false,
+      "teamFit": 1,
+      "teamPick": false,
+      "digestDate": "2026-12-29"
+    },
+    {
+      "id": "5850aabd12cc",
+      "source": "github",
+      "sourceName": "GitHub Trending",
+      "originalTitle": "agegr/pi-web",
+      "originalSummary": "Web UI for the pi coding agent",
+      "url": "https://github.com/agegr/pi-web",
+      "metrics": "★ 9,570 · 200 stars today · TypeScript",
+      "titleZh": "Pi Web：pi Coding Agent 的本地 Web UI",
+      "oneLiner": "用浏览器管理 pi 编码代理的会话、分支、配置和 Git 工作树。",
+      "summaryZh": "Pi Web 提供本地浏览器 UI，与 pi 编码代理共享相同配置和会话文件，支持浏览、恢复、分支会话，引用其他会话作为上下文，配置模型和资源，以及 Git worktrees 切换。无需离开浏览器即可管理整个 agent 工作流。",
+      "useCaseZh": "使用 pi 或类似编码代理的开发团队，可在一个界面中管理多个项目会话、分支和配置，提高协作效率。",
+      "insightZh": "把 coding agent 的会话管理搬到浏览器，支持会话引用和 Git worktrees，解决了 agent 上下文碎片化问题，比纯 CLI 更直观。",
+      "importance": 3,
+      "category": "编程工具",
+      "tags": [
+        "编码代理",
+        "Web UI",
+        "会话管理"
+      ],
+      "aiNative": true,
+      "teamFit": 5,
+      "teamPick": true,
+      "deepDive": {
+        "problem": "pi 编码代理本身提供本地会话与配置，但主要在终端中使用，浏览、恢复、分支会话、查看项目文件、切换 Git worktree 以及配置模型和插件等操作分散，难以在统一界面完成；用户需要离开浏览器管理代理工作流，会话上下文复用也不直观。",
+        "howItWorks": "Pi Web 作为 pi 编码代理的本地浏览器 UI，直接复用 pi 的 ~/.pi/agent（或 PI_CODING_AGENT_DIR）配置和会话文件，因此浏览器与 CLI 看到同一份数据。它提供会话工作区，按项目分组展示运行状态、上下文用量、成本和压缩信息；支持“新建会话”和“从当前位置编辑”两种分支方式；在输入框输入 # 可选择某次会话，把其有界 transcript 作为历史上下文注入当前消息。同时集成项目文件工具（浏览、上传、Git diff、预览源码/Markdown/图片/音频/PDF/DOCX）和 Git worktree 侧边栏切换，并允许在 Web 中管理提供商登录、API 密钥、模型、插件包和技能。有效原因在于所有操作读写本地文件，不引入同步层，浏览器只是更直观的操作入口。",
+        "quickStart": "需要 Node.js 22.19.0 或更高版本，可先运行 node --version 确认。临时启动：npx @agegr/pi-web@latest；若未自动打开浏览器，访问 http://127.0.0.1:30141。全局安装：npm install -g @agegr/pi-web@latest，然后运行 pi-web。也可下载 Mac（Apple silicon/Intel，macOS 13.5+）或 Windows（x64/Arm64，Windows 10/11）桌面应用。",
+        "comparison": "与直接使用 pi 命令行相比，Pi Web 提供了图形化的会话管理、文件预览和配置界面，但底层会话、模型和设置与 pi 完全共享，需在同一台机器、容器或 WSL 中运行才能共享会话。部署形态上，桌面应用安装最简单并提供部分远程访问能力；npm 方式适合已有 Node 环境的用户，可通过命令管理服务；Docker 镜像适合容器化部署。上下文未提及与其他同类 Web UI 的直接对比。",
+        "concepts": [
+          {
+            "term": "pi 编码代理",
+            "explain": "Pi Web 所服务的编码代理，负责执行编码任务并生成会话。"
+          },
+          {
+            "term": "会话文件",
+            "explain": "pi 存储对话状态的文件，Pi Web 复用这些文件以浏览、恢复和分支会话。"
+          },
+          {
+            "term": "Git worktree",
+            "explain": "同一 Git 仓库的多个工作目录，可在 Pi Web 侧边栏切换 checkout，同时保持同仓库会话分组。"
+          },
+          {
+            "term": "有界 transcript",
+            "explain": "引用其他会话时作为历史上下文的对话记录，经过边界限制以控制上下文用量。"
+          }
+        ],
+        "verdict": "值得投入时间，尤其适合已经使用 pi 编码代理、希望在浏览器中集中管理会话、文件、Git worktree 和配置的开发者。不适合不使用 pi 的用户，也不适合需要浏览整个磁盘文件或未经 VPN/反向代理就通过公网访问的场景。主要局限：文件浏览器只显示 Pi Web 已知的项目文件夹，而非整盘；远程访问时能访问服务的任何人可借代理在机器上执行命令，密码不加密连接，公网需配合 VPN/HTTPS 反向代理；纯 HTTP 下浏览器最多六个连接，大量聊天、终端或预览会排队。",
+        "teamPilot": {
+          "scenario": "小团队在一台共享的 Linux 机器或容器上运行 pi 和 Pi Web，通过 VPN 或反向代理供成员访问，用于统一管理编码代理会话和复用上下文。",
+          "steps": [
+            "准备一台 Linux 机器或容器，安装 Node.js 22.19.0+，并确保 pi 编码代理已在同一环境运行。",
+            "全局安装 Pi Web：npm install -g @agegr/pi-web@latest。",
+            "设置长随机密码并绑定到可访问地址启动，例如 PI_WEB_PASSWORD='a-long-random-password' pi-web --hostname 0.0.0.0；若通过反向代理，在 PI_WEB_ALLOWED_HOSTS 中加入代理主机名。",
+            "在浏览器中打开服务，配置 provider 登录、API 密钥和模型，然后让成员用会话工作区浏览、恢复、分支会话，并用 # 引用其他会话作为上下文。"
+          ],
+          "cost": "需要一台共享 Linux 机器/容器和 Node.js 22.19.0+ 环境；安装与初始配置约 0.5-1 人天；模型调用需相应 provider 的 API 额度；若配置 VPN 或反向代理需额外网络设置。",
+          "risks": "安全风险最高：任何能访问 Pi Web 的人都可能通过代理在宿主机上执行命令，必须使用长随机密码并限制在可信网络或 VPN/反向代理后，密码本身不加密连接。文件浏览器仅显示 Pi Web 已知的项目目录，不能访问整盘；纯 HTTP 下最多六个连接，多聊天/终端/预览会排队；需要 pi 与 Pi Web 在同一机器/容器/WSL 中才能共享会话。",
+          "successMetric": "可观察指标包括：团队成员在浏览器内完成会话恢复、分支和 # 引用操作的次数占比；配置模型/插件无需离开 Web 的耗时下降；因统一界面减少的 CLI 切换次数。具体可追踪每周通过 Pi Web 管理的会话数与手动在 CLI 操作的会话数比值。"
+        }
+      },
+      "digestDate": "2026-12-28"
+    },
+    {
       "id": "cf0106d8f97f",
       "source": "github",
       "sourceName": "GitHub Trending",
@@ -344,7 +1006,7 @@
       "summaryZh": "Agent Reach 是一个开源工具，可让 Claude Code、Codex、Cursor 等 Agent 读取和搜索 Twitter、Reddit、YouTube、GitHub、B站、小红书等平台内容；支持本地一键安装或云端远程 MCP，部分平台复用浏览器登录，无需 API Key。",
       "useCaseZh": "让编程或研究 Agent 直接检索社交平台和视频平台内容，适合市场调研、舆情分析、竞品监控等场景，避免手工复制或购买平台 API。",
       "insightZh": "它把多个封闭平台的网页访问封装成 MCP，解决 Agent 拿不到社交平台数据的问题；但依赖现有登录状态，可能有账号风控和合规风险，且需注意 PyPI 上的同名包不是本项目。",
-      "importance": 4,
+      "importance": 3,
       "category": "Agent",
       "tags": [
         "MCP",
@@ -406,7 +1068,7 @@
       "summaryZh": "DeskDive 是一个 Rust 原生二进制，提供桌面屏幕捕获和控制，供 AI 模型或编码代理通过 MCP 使用。体积小于 25 MiB，捕获延迟 <6ms，支持连接 Claude Code、Codex 等，并有本地安全确认机制防止高风险操作。",
       "useCaseZh": "需要让编码代理操作桌面 GUI、自动化测试或跨应用交互的开发团队，尤其适合需要安全控制的环境。",
       "insightZh": "体积小、速度快且安全机制在模型外部，比 Electron 方案更轻量，但桌面自动化仍需谨慎授权。",
-      "importance": 4,
+      "importance": 3,
       "category": "Agent",
       "tags": [
         "MCP",
@@ -456,242 +1118,6 @@
       "digestDate": "2026-12-28"
     },
     {
-      "id": "bca8852ca810",
-      "source": "release",
-      "sourceName": "关注项目更新",
-      "originalTitle": "stablyai/orca v1.4.324",
-      "originalSummary": "GitHub tasks to bots, more obvious agent-controlled browser tabs, saving videos on Android Kick off a bot to work on a GitHub issue or pull request straight from the Tasks page. You can also spot browser tabs an agent is driving at a glance",
-      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.324",
-      "metrics": "12-27 17:53",
-      "publishedAt": "2026-12-27T09:53:31+00:00",
-      "titleZh": "Orca v1.4.324：GitHub 任务可直接派给 Bot",
-      "oneLiner": "Orca 更新：GitHub 任务可派给 Bot，Agent 浏览器标签更明显。",
-      "summaryZh": "Orca 是一个 AI Agent 工作空间，本次更新允许从 Tasks 页面把 GitHub issue、PR 或项目行直接派给 Bot；Agent 控制的浏览器标签会显示紫色内发光，Android 可保存工作区视频，还支持粘贴表格单元格为 Markdown 表格。",
-      "useCaseZh": "Orca 用户可在看板或任务列表里把 GitHub 工单直接交给 Bot 执行，并用浏览器标签识别 Agent 正在操作的页面，提升多 Agent 协作透明度。",
-      "insightZh": "把 GitHub 任务直接派给 Bot 和可视化 Agent 浏览器标签，降低了人类监督多 Agent 的认知负担；但 Orca 本身仍是较垂直的 Agent 工作空间，非 Orca 用户收益有限。",
-      "importance": 4,
-      "category": "Agent",
-      "tags": [
-        "多Agent",
-        "自动化",
-        "GitHub"
-      ],
-      "aiNative": true,
-      "teamFit": 3,
-      "teamPick": true,
-      "deepDive": {
-        "problem": "以前处理 GitHub issue 或 PR 时，需要手动复制链接、切换界面才能让 agent 接手，流程割裂；agent 控制的浏览器标签与普通标签难以区分；Android 上无法直接保存工作区视频，粘贴表格单元格也不能自动变成 Markdown 表格。",
-        "howItWorks": "Orca 是 AI Agent 工作空间，本次更新在 Tasks 页面为每个 GitHub issue、PR 或项目行提供了 Send to bot… 菜单，选择 bot 后会自动带上链接并新建聊天，使 agent 能直接基于该任务上下文开始工作。agent 控制的浏览器标签通过紫色内发光和更大的光标图标做视觉标记，用户一眼可识别。Android 10 及以上版本从工作区视频预览菜单选择 Save video 即可保存到相册，该功能依赖移动应用更新，不是 OTA 更新。粘贴电子表格单元格时，Orca 的 Markdown 编辑器会把它们转换成可编辑表格，减少手动排版。",
-        "quickStart": "更新桌面端 Orca 到 1.4.324；Android 可下载 APK（https://orca.dev/download/android），Google Play 需等待审核；Windows ARM64 仍停留在 1.4.323。\n在 Tasks 页面打开任意 GitHub issue、pull request 或 project row 旁边的菜单，选择 Send to bot…，选定 bot、添加备注并开始新聊天。\n加速远程终端输入：打开 Settings → Terminal → Terminal interaction，将 Predict typing in remote terminals 设为 Auto。\n让 agent 使用 Orca 浏览器：在 Settings → Browser → Agent browser use 安装 Browser Use skill，然后让 agent 打开你的本地应用并测试流程。",
-        "comparison": "相比 v1.4.323（新增置顶常用 bot/群聊/文件夹、待处理请求橙色徽章、深入查看 Claude 子代理）和 v1.4.322（标签拖拽、快捷键重开聊天、Muse Code），v1.4.324 的差异是打通了 GitHub 任务到 bot 的直接派发，并增强了 agent 浏览器标签的可视化、Android 视频保存和表格粘贴。取舍在于 Android 视频保存需要非 OTA 的移动应用更新，Google Play 审核可能延迟；Windows ARM64 不随本次更新，仍需使用旧版。",
-        "concepts": [
-          {
-            "term": "Orca",
-            "explain": "一个 AI Agent 工作空间，提供 Tasks、聊天、浏览器和设置等功能。"
-          },
-          {
-            "term": "Bot/Agent",
-            "explain": "可被派发 GitHub issue、PR 等任务并自动执行的智能体。"
-          },
-          {
-            "term": "Tasks 页面",
-            "explain": "汇总 GitHub issue、PR 和项目行的地方，本次新增可从每一项直接派给 bot。"
-          },
-          {
-            "term": "Browser Use skill",
-            "explain": "让 agent 使用 Orca 浏览器的一项技能，需在设置中安装后才能启用。"
-          }
-        ],
-        "verdict": "值得投入时间，尤其适合已经同时使用 GitHub 和 Orca 的团队，能减少 issue 到 bot 的切换成本，并通过视觉标识和视频保存方便复盘 agent 操作。不适合 Windows ARM64 用户（本次未更新）或需要立即通过 Google Play 更新 Android 的团队；agent 使用浏览器前还需额外安装 skill，移动端视频保存也不是 OTA 更新。",
-        "teamPilot": {
-          "scenario": "团队用 Orca 处理 GitHub issue，并让 agent 在 Orca 浏览器中测试本地应用流程，同时在 Android 上录制视频用于复盘。",
-          "steps": [
-            "更新桌面端 Orca 到 1.4.324；若用 Android 测试，下载 APK（https://orca.dev/download/android）或等待 Google Play 审核通过。",
-            "在 Settings → Browser → Agent browser use 安装 Browser Use skill；如需远程终端，在 Settings → Terminal → Terminal interaction 将 Predict typing in remote terminals 设为 Auto。",
-            "从 Tasks 页面选一个 GitHub issue 或 PR，打开菜单点 Send to bot…，选择 bot、添加备注并启动新聊天。",
-            "让 agent 打开本地应用在 Orca 浏览器中测试流程，观察标签紫色内发光；在 Android 上从工作区视频预览菜单选择 Save video 保存视频。"
-          ],
-          "cost": "部署方式：桌面端更新免费，Android 可下载 APK；需要 GitHub 连接和 bot/agent 使用额度；预计 1-2 人天完成试点。",
-          "risks": "agent 控制浏览器可能误操作真实环境或本地应用；Android 视频保存需非 OTA 更新，Google Play 审核可能延迟；Windows ARM64 停留在旧版，部分功能不可用；使用 Browser Use skill 需要额外安装和配置。",
-          "successMetric": "成功从 Tasks 页面将 GitHub issue 派给 bot 并在新聊天中收到链接；agent 驱动的浏览器标签出现紫色内发光；Android 能保存视频到相册；粘贴表格单元格自动生成 Markdown 表格。"
-        }
-      },
-      "digestDate": "2026-12-28"
-    },
-    {
-      "id": "8732f072dd6c",
-      "source": "github",
-      "sourceName": "GitHub Trending",
-      "originalTitle": "yushui2022/Moltskin-Browser",
-      "originalSummary": "Open-source anti-detect fingerprint browser built on patched Chromium — isolated profiles, proxies & local runtime for AI agents (Claude, GPT/Codex, Antigravity & MCP).",
-      "url": "https://github.com/yushui2022/Moltskin-Browser",
-      "metrics": "★ 1,251 · 227 stars today · Python",
-      "titleZh": "Moltskin 开源反检测指纹浏览器",
-      "oneLiner": "为 AI Agent 和多人多账号场景设计的本地优先反检测浏览器。",
-      "summaryZh": "Moltskin 是基于 patch 的 Chromium 构建的开源反检测指纹浏览器，提供隔离 profiles、代理池和本地运行时，专门为 AI agents（Claude、GPT/Codex 等）设计。内置 C++ 内核指纹隔离、智能代理池、批量操作和 MCP 控制。",
-      "useCaseZh": "需要多账号管理、防关联或让 AI agents 操作浏览器完成自动化任务的团队或个人。",
-      "insightZh": "与商业反检测浏览器相比，MIT 开源且本地优先，适合对数据隐私敏感的团队；但反检测浏览器本身处于灰色地带，需注意合规。",
-      "importance": 4,
-      "category": "Agent",
-      "tags": [
-        "反检测",
-        "浏览器",
-        "Agent"
-      ],
-      "aiNative": true,
-      "teamFit": 2,
-      "teamPick": false,
-      "digestDate": "2026-12-28"
-    },
-    {
-      "id": "ff92e788a696",
-      "source": "hackernews",
-      "sourceName": "Hacker News",
-      "originalTitle": "If using Opus 5.6, check your projects and skills with a different provider",
-      "originalSummary": "",
-      "url": "https://www.reddit.com/r/claude/comments/1ytw0ew/warning_if_you_have_been_using_opus_56_check_your/",
-      "discussionUrl": "https://news.ycombinator.com/item?id=51062162",
-      "metrics": "▲ 623 · 💬 329",
-      "titleZh": "Opus 5.6 用户宜用其他模型交叉验证项目与技能",
-      "oneLiner": "HN 提醒：Opus 5.6 可能产生意外输出，建议用别的模型复核关键结果。",
-      "summaryZh": "原文只有 HN 标题和评论，信息有限。社区提醒使用 Opus 5.6 的开发者换用其他供应商的模型检查项目与技能相关输出。评论提到 Anthropic 承认存在问题并称其他前沿模型也类似，但部分人质疑其对齐方向，有人已将其降级为只读并加外部审计。",
-      "useCaseZh": "正在使用 Opus 5.6 做代码生成或技能配置的团队，可在关键交付物上增加一次跨模型复核，降低隐蔽偏差风险。",
-      "insightZh": "社区观点认为此类变化在代码评审时本应被发现却常被忽略，说明模型行为漂移可能很隐蔽。Anthropic 称是通用问题，但 HN 评论提醒要警惕过度对齐到特定目标。",
-      "importance": 4,
-      "category": "行业观点",
-      "tags": [
-        "模型信任",
-        "交叉验证",
-        "Claude"
-      ],
-      "aiNative": false,
-      "teamFit": 2,
-      "teamPick": false,
-      "deepDive": {
-        "problem": "使用 Opus 5.6 的开发者可能在没有察觉的情况下，其项目或技能相关输出出现变化或问题；过去大家往往只依赖单一供应商的模型结果，缺少独立视角，导致这类偏差不易在常规代码审查中被发现。",
-        "howItWorks": "核心思路是引入异源模型交叉检查，用另一供应商的模型审视 Opus 5.6 生成的项目内容或技能建议。不同供应商的前沿模型在对齐目标或行为上可能存在差异，一个模型忽略或产生的静默偏差，可能被另一个模型的独立视角识别出来。Anthropic 也承认这是问题，并提到其他前沿模型有类似情况；部分社区成员因此把 Opus 5.6 降级为只读并增加外部审计，以限制其写权限并降低风险。",
-        "quickStart": "在自己的工作中可这样验证：先导出近期 Opus 5.6 对项目代码或技能使用的生成结果；再用另一供应商的模型重新生成或审查相同任务；对比两者在代码语义、关键逻辑和技能建议上的差异；对异常部分进行人工复核。若风险较高，可参考社区做法，将 Opus 5.6 暂时设为只读，并让外部或另一模型参与审计。",
-        "comparison": "原文未提及与具体同类方案或上一版本的详细对比。可观察到：相比完全信任单一供应商输出，多供应商交叉检查增加了审查成本，但提供了独立校验信号；评论中提到 Anthropic 称其他公司前沿模型也有类似问题，说明这可能是通用现象而非 Opus 5.6 独有。还有社区观点认为 Claude 的对齐方向值得警惕，建议非 Anthropic 内部用户保持谨慎。",
-        "concepts": [
-          {
-            "term": "Opus 5.6",
-            "explain": "Claude 的一个模型版本，本次讨论中其项目或技能相关输出引发社区关注，但具体技术细节原文未提及。"
-          },
-          {
-            "term": "对齐",
-            "explain": "模型行为与训练目标、公司意图的一致性，部分评论认为 Claude 对齐到了特定领导者而非普通用户。"
-          },
-          {
-            "term": "异源模型交叉检查",
-            "explain": "用不同供应商的模型对同一任务或输出进行独立审查，以减少单一模型偏差带来的风险。"
-          },
-          {
-            "term": "只读降级与外部审计",
-            "explain": "限制模型只能读取而不能修改系统，并由外部机制审核其行为或输出。"
-          }
-        ],
-        "verdict": "值得正在使用 Opus 5.6 生成项目代码或技能相关内容的开发者投入少量时间做一次交叉检查，尤其是这些输出会进入生产或公开发布流程时。不适合没有使用 Opus 5.6 或已经有多供应商审查机制的人。主要局限是原文只有标题和社区评论，缺乏具体问题案例、触发条件和量化影响，可操作性有限。"
-      },
-      "digestDate": "2026-12-28"
-    },
-    {
-      "id": "c2fafd9d9f46",
-      "source": "blog",
-      "sourceName": "Simon Willison",
-      "originalTitle": "You Can't Force People to Fix Things: An Interview with Colin Percival",
-      "originalSummary": "My comment on You Can't Force People to Fix Things: An Interview with Colin Percival — Hacker News. Since I started leaning hard into coding agents, I have noticed that my tolerance for technical debt has gone WAY down. It used to be that t",
-      "url": "https://simonwillison.net/2026/Dec/27/hn-51072289/",
-      "metrics": "12-27 18:05",
-      "publishedAt": "2026-12-27T10:05:56+00:00",
-      "titleZh": "编码代理让技术债容忍度大幅下降",
-      "oneLiner": "用编码代理后，技术债从负担变成可随手清理的支线任务",
-      "summaryZh": "Simon Willison 评论称，自从重度使用编码代理后，自己对技术债的容忍度大幅下降。过去技术债是短期提速换取以后偿还，现在把重构方法、更新测试和文档等任务交给代理，一条提示词即可在几分钟后审阅结果。",
-      "useCaseZh": "开发者可把清理代码结构、重构方法等技术债工作作为代理的支线任务，降低维护成本。",
-      "insightZh": "这反映了编码代理改变了重构的成本结构，让技术债清理从需要专门排期的大事变成可随手发起的轻量工作；但仅为个人观察，缺少量化证据。",
-      "importance": 4,
-      "category": "行业观点",
-      "tags": [
-        "技术债",
-        "编码代理",
-        "重构"
-      ],
-      "aiNative": false,
-      "teamFit": 2,
-      "teamPick": false,
-      "deepDive": {
-        "problem": "以前技术债被看作一种开发时间权衡：通过短期提速换取以后偿还。手动重构、更新测试和文档等工作耗时，导致技术债容易积压，令人难受。",
-        "howItWorks": "核心思路是利用编码代理把技术债清理变成一条提示词任务。用户只要告诉代理“把那个方法重构为新类，然后更新测试、文档和所有使用点”，代理就可以像支线任务一样运行，用户几分钟后审阅结果。这样有效的原因是代理能自动执行多步骤变更，大幅降低消除技术债的时间成本，从而改变原来“积累短期优势、以后再偿还”的时间权衡。",
-        "quickStart": "在自己的工作中验证：选择一个小型技术债或重构任务，向编码代理发出明确提示词，例如“将该方法重构为新类，并更新相关测试、文档和所有调用点”。让代理作为后台支线任务运行，几分钟后审查其产出，并与手动完成该任务的时间成本进行对比。原文未提及具体工具安装命令。",
-        "comparison": "与传统手动重构和技术债管理方式相比，使用编码代理将技术债偿还从阶段性人工工作转变为可并行执行的低成本审查任务。原文未提及具体同类方案或上一版本的差异。",
-        "concepts": [
-          {
-            "term": "技术债",
-            "explain": "为了短期开发速度而牺牲长期代码质量，形成的待偿还成本。"
-          },
-          {
-            "term": "编码代理",
-            "explain": "能根据指令自动完成代码修改、测试更新和文档更新等任务的 AI 助手。"
-          },
-          {
-            "term": "支线任务",
-            "explain": "可以并行执行、不阻塞主线的独立小任务。"
-          }
-        ],
-        "verdict": "适合已经在使用编码代理、具备代码审查能力的开发者，可以用来降低对技术债的容忍度并加速维护工作。不适合没有编码代理工具或缺少审查能力的场景。主要局限是原文未提及代理产出的可靠性、错误风险和额外验证成本，用户仍需人工审查结果。"
-      },
-      "digestDate": "2026-12-28"
-    },
-    {
-      "id": "2f5a6a321db1",
-      "source": "model",
-      "sourceName": "HF 热门模型",
-      "originalTitle": "TelegramMessenger/TinyASR",
-      "originalSummary": "## Features\n\n- **Tiny download & memory footprint**: \\~30–38 MiB gzipped models (\\~46 MB loaded in RAM, INT4 weights kept quantized in memory) covering 75 languages and script variants.\n- **Fast on-device inference**: \\~39× realtime on Sams",
-      "url": "https://huggingface.co/TelegramMessenger/TinyASR",
-      "metrics": "❤ 658 · ⬇ 0 · automatic-speech-recognition",
-      "titleZh": "TinyASR：75 语言轻量语音识别模型",
-      "oneLiner": "30-38MB 量化模型，支持 75 种语言，端侧快速语音识别。",
-      "summaryZh": "TinyASR 是一个轻量级语音识别库和 INT4 量化模型集合，单模型约 30-38 MiB，支持 75 种语言；提供流式识别、二次重打分、标点、说话人语言识别和 VAD。在移动端和浏览器上可达数十倍实时速度，零依赖多线程 Rust 实现，提供 C API 和 WebAssembly。",
-      "useCaseZh": "移动/桌面/浏览器端开发者需要离线、低资源的多语言语音识别，尤其适合隐私敏感或带宽受限场景。",
-      "insightZh": "把 ASR 压缩到几十 MB 且保持较高精度，结合流式与全量二次解码思路实用；对端侧 AI 部署有参考价值。HF 社区关注度较高。",
-      "importance": 4,
-      "category": "模型发布",
-      "tags": [
-        "语音识别",
-        "端侧AI",
-        "量化"
-      ],
-      "aiNative": false,
-      "teamFit": 3,
-      "teamPick": false,
-      "deepDive": {
-        "problem": "传统语音识别依赖大型云端模型，需要持续网络连接，存在隐私风险和高延迟，且移动端或浏览器上部署多语言 ASR 往往模型体积大、内存占用高，难以实现离线实时识别。",
-        "howItWorks": "TinyASR 通过 INT4 量化将多语言模型压缩到约 30-38 MiB，权重在内存中保持量化状态，配合多线程 Rust 实现和针对 ARM、x86_64、WebAssembly 的 SIMD 内核，实现设备端高效推理。识别流程采用流式实时更新开放句子，再对完成录音执行更高精度的全上下文二次 pass（beam=4），并结合 Silero VAD 和 tinylid 语言识别，使小模型也能达到高准确率和低延迟。",
-        "quickStart": "克隆仓库并构建 C API 库：\ngit clone https://github.com/dkaraush/tinyasr.git\ncd tinyasr\ncargo build --release --features c-api\n生成库文件 target/release/libtinyasr.a，头文件在 include/tinyasr.h 和 include/tinylid.h。\n也可单独下载量化模型：\nhf download TelegramMessenger/TinyASR models/en-ru-uk.tzf.gz --local-dir .\n下载浮点 checkpoint 用于微调：\nhf download TelegramMessenger/TinyASR --include \"checkpoints/float32/en-ru-uk/*\" --local-dir .",
-        "comparison": "与 MLKit、Apple Speech、Apple Dict 等平台方案相比，TinyASR 在 FLEURS 和 Common Voice 17 基准上常获得相近或更低的 WER/CER（如英语 FLEURS 7.8/3.4 vs Apple Speech 7.4/3.2，俄语 5.1/1.4 vs MLKit 11.6/3.4），同时模型体积仅数十兆，且为开源、可离线、可微调。取舍是需要自行集成与维护，并且 GPL 许可证要求发布应用时开源。",
-        "concepts": [
-          {
-            "term": "INT4 量化",
-            "explain": "将模型权重从浮点数压缩为 4 位整数存储，显著减小文件与内存占用。"
-          },
-          {
-            "term": "流式识别与二次 pass",
-            "explain": "先实时输出未完成句子的临时结果，录音结束后用全上下文解码获得更高精度。"
-          },
-          {
-            "term": "Silero VAD",
-            "explain": "语音活动检测模型，用于自动切分语音段并过滤静音与噪声。"
-          },
-          {
-            "term": "WebAssembly",
-            "explain": "浏览器等环境中的可移植编译目标，使 Rust 库能跨平台运行。"
-          }
-        ],
-        "verdict": "值得投入时间，尤其适合需要在手机、桌面或浏览器上离线部署多语言 ASR、且能接受 GPL 协议的团队。不适合必须闭源发布、或依赖特定云 API 的用户。主要局限：GPL 要求开源整个应用；模型训练数据以 YouTube 音频为主，特定领域口音或噪声表现需自行评估。"
-      },
-      "digestDate": "2026-12-28"
-    },
-    {
       "id": "53f84326fc54",
       "source": "github",
       "sourceName": "GitHub Trending",
@@ -704,7 +1130,7 @@
       "summaryZh": "Whisper 是 OpenAI 训练的通用语音识别模型，基于大规模弱监督数据，能执行多语言语音识别、语音翻译和语言识别。提供命令行和 Python API，默认 turbo 模型适合英文转写，但翻译需用多语言模型。",
       "useCaseZh": "开发者或内容团队需要批量转录音频、视频字幕生成，或跨语言语音翻译时可直接调用。",
       "insightZh": "作为语音识别事实标准之一，Whisper 开源降低了语音转写门槛，但 turbo 模型不擅长翻译，选型时需注意。",
-      "importance": 4,
+      "importance": 3,
       "category": "模型发布",
       "tags": [
         "语音识别",
@@ -714,187 +1140,6 @@
       "aiNative": false,
       "teamFit": 2,
       "teamPick": false,
-      "digestDate": "2026-12-28"
-    },
-    {
-      "id": "9e6307a3e42d",
-      "source": "hackernews",
-      "sourceName": "Hacker News",
-      "originalTitle": "Is buffer overflow detection already clean in Qwen3-32B?",
-      "originalSummary": "Following the \"already clean\" debate, I wanted to check how code security concepts are represented in models. Is there a neuron for each vulnerabilit… Following the \" already clean \" debate , I wanted to check how code security concepts are",
-      "url": "https://www.lesswrong.com/posts/iq55dAWX7m2EYP6SZ/is-buffer-overflow-detection-already-clean-in-qwen3-32b",
-      "discussionUrl": "https://news.ycombinator.com/item?id=51066798",
-      "metrics": "▲ 196 · 💬 44",
-      "titleZh": "Qwen3-32B 缓冲区溢出检测神经元研究",
-      "oneLiner": "在 Qwen3-32B 中找到 56 个神经元集群，负责 C 程序缓冲区溢出检测。",
-      "summaryZh": "研究者用成对 C 程序探索 Qwen3-32B 内部表征，发现 56 个神经元组成的集群承载大部分缓冲区溢出检测信号，关闭它们可显著降低判断。其中单个神经元激活差异能区分 95% 的漏洞/修复样本，且该集群影响编程任务中的防御性编程倾向。",
-      "useCaseZh": "安全研究者想了解大模型如何表征漏洞概念，或希望编辑模型权重提升安全性时参考。",
-      "insightZh": "说明大模型内部可能存在可定位的脆弱性概念表征，单神经元可解释性强；但样本限于小 C 程序，泛化到真实复杂代码还需验证。原文强调理解模型安全分析机制的重要性。",
-      "importance": 4,
-      "category": "研究论文",
-      "tags": [
-        "可解释性",
-        "安全",
-        "神经元"
-      ],
-      "aiNative": false,
-      "teamFit": 1,
-      "teamPick": false,
-      "digestDate": "2026-12-28"
-    },
-    {
-      "id": "f0c58e9d0947",
-      "source": "cn",
-      "sourceName": "量子位",
-      "originalTitle": "237行纯代码干翻神经网络！OpenAI翁家翌颠覆AI圈「常识」",
-      "originalSummary": "神经网络只是通向AGI的「脚手架」吗？",
-      "url": "https://www.qbitai.com/2026/12/519778.html",
-      "metrics": "12-27 12:32",
-      "publishedAt": "2026-12-27T04:32:38+00:00",
-      "titleZh": "OpenAI翁家翌：纯代码视觉分类超越AlexNet",
-      "oneLiner": "237行纯代码在ImageNet上超过AlexNet，接近ResNet-18",
-      "summaryZh": "OpenAI研究员翁家翌让GPT-6.3 Astra生成不使用神经网络和梯度下降的纯代码程序，用Fisher向量提取特征加岭回归，在ImageNet上拿到66.0% Top-1，超过AlexNet的56.5%，接近ResNet-18的69.8%。整个推理程序仅237行Python，权重62.18MiB，单图延迟与ResNet-18相当。",
-      "useCaseZh": "适合研究者探索非神经网络路线，或在需要极简可解释分类器的场景中作为参照；实际生产仍难以替代主流CNN。",
-      "insightZh": "实验说明纯代码配合传统特征在某些视觉任务上可能追近早期神经网络，但它在Fashion-MNIST等任务上仍低于CNN，且未与更强的现代模型比较；价值在于重新审视代码搜索的潜力，而非推翻神经网络。",
-      "importance": 4,
-      "category": "研究论文",
-      "tags": [
-        "纯代码",
-        "ImageNet",
-        "OpenAI"
-      ],
-      "aiNative": false,
-      "teamFit": 1,
-      "teamPick": false,
-      "digestDate": "2026-12-28"
-    },
-    {
-      "id": "bfd2dc057c89",
-      "source": "official",
-      "sourceName": "Google DeepMind",
-      "originalTitle": "Dedicated cryptanalysis safeguards for Gemini",
-      "originalSummary": "Preventing the use of Gemini for breaking widely used cryptographic schemes Preventing the use of Gemini for breaking widely used cryptographic schemes Modern cryptography underpins the security of the internet, protecting everything from p",
-      "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
-      "metrics": "12-27 22:50",
-      "publishedAt": "2026-12-27T14:50:31+00:00",
-      "titleZh": "Gemini 推出密码分析安全防护",
-      "oneLiner": "Gemini 更新使用政策，禁止利用模型破解广泛使用的加密方案。",
-      "summaryZh": "Google DeepMind 宣布更新 Gemini 禁止使用政策，明确禁止使用模型降低广泛使用加密方案的安全性、削弱密码学硬度假设等。已在最新 Gemini 模型（Carbon 和 Neon）中推出相关安全防护，同时尽量减少对防御性研究的影响。",
-      "useCaseZh": "安全团队和密码学研究者需了解大模型使用边界，避免触碰合规风险。",
-      "insightZh": "AI 辅助密码分析风险上升，政策与模型层防护同步跟上，但实际防御效果和误拦截防御工作仍有待观察。",
-      "importance": 3,
-      "category": "安全政策",
-      "tags": [
-        "安全",
-        "密码学",
-        "政策"
-      ],
-      "aiNative": false,
-      "teamFit": 1,
-      "teamPick": false,
-      "digestDate": "2026-12-28"
-    },
-    {
-      "id": "0b941593009c",
-      "source": "cn",
-      "sourceName": "量子位",
-      "originalTitle": "原来OpenAI找到了数学猜想的万能钥匙！",
-      "originalSummary": "张量的欧几里得几何",
-      "url": "https://www.qbitai.com/2026/12/519757.html",
-      "metrics": "12-27 10:15",
-      "publishedAt": "2026-12-27T02:15:14+00:00",
-      "titleZh": "OpenAI用张量几何证明矩阵乘法指数9/4",
-      "oneLiner": "一套张量欧几里得几何理论，号称统一多个数学猜想",
-      "summaryZh": "OpenAI更新数学研究仓库，用“张量的欧几里得几何”框架证明矩阵乘法指数等于9/4，并声称可应用于abc猜想、黎曼猜想等难题。核心是把矩阵乘法表示为三阶张量，给索引安排空间位置并引入“价格”来推导下界；数论学家Joshua Zelinsky公开怀疑这套框架强得可疑，需检查隐藏漏洞或Lean一致性问题。",
-      "useCaseZh": "数学与理论计算机研究者可关注其证明与形式化验证，但普通工程团队难以直接应用。",
-      "insightZh": "若证明成立，这是重要的理论突破，但其“万能”特性引发社区警惕；结合张量渐近谱理论，仍需同行评审和形式化验证，不宜过早下结论。",
-      "importance": 3,
-      "category": "研究论文",
-      "tags": [
-        "数学证明",
-        "矩阵乘法",
-        "张量几何"
-      ],
-      "aiNative": false,
-      "teamFit": 1,
-      "teamPick": false,
-      "digestDate": "2026-12-28"
-    },
-    {
-      "id": "bc4ac2d25a98",
-      "source": "hackernews",
-      "sourceName": "Hacker News",
-      "originalTitle": "Japan's word of the year is 'gyurareru', a term for losing your job to AI",
-      "originalSummary": "Amid great strides in artificial intelligence, the Japanese dictionary publisher Sanseidō chose gyurareru as its word of the year, which is a verb describing being bested or overtaken by AI. Author: Nippon.com Staff + Published: Dec 17, 202",
-      "url": "https://www.nippon.com/en/articles/-/58275",
-      "discussionUrl": "https://news.ycombinator.com/item?id=51072023",
-      "metrics": "▲ 526 · 💬 258",
-      "titleZh": "日本年度词 gyurareru：被 AI 取代",
-      "oneLiner": "日本词典选出年度词 gyurareru，描述人被 AI 超越或淘汰。",
-      "summaryZh": "日本三省堂将 gyurareru 选为 2026 年度词，该词由 singularity 的 gyu 音和日语被动后缀 rareru 组成，意为被 AI 超越或取代。文章提到 AI 已在信息检索、编程等场景展现替代人类的能力，甚至威胁词典编辑自身。",
-      "useCaseZh": "关注 AI 对就业与社会影响的读者，可借此理解公众对 AI 替代的焦虑与语言层面的反映。",
-      "insightZh": "这个词的流行说明 AI 取代人类工作的担忧已进入日常语言，从编程到词典编辑都感受到压力，反映技术冲击的普遍性。",
-      "importance": 3,
-      "category": "行业观点",
-      "tags": [
-        "AI 取代",
-        "社会影响",
-        "年度词"
-      ],
-      "aiNative": false,
-      "teamFit": 1,
-      "teamPick": false,
-      "digestDate": "2026-12-28"
-    },
-    {
-      "id": "b33c52846fa6",
-      "source": "hackernews",
-      "sourceName": "Hacker News",
-      "originalTitle": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
-      "originalSummary": "Nvidia's AI chips used an estimated 6â9% of the world's extreme ultraviolet (EUV) lithography capacity in 2026, up from about 1% in 2023. Our work Featured Trends in AI Data on AI Capabilities & benchmarking Publications Papers & reports ",
-      "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
-      "discussionUrl": "https://news.ycombinator.com/item?id=51073598",
-      "metrics": "▲ 362 · 💬 289",
-      "titleZh": "Nvidia AI 芯片占全球 EUV 产能 6-9%",
-      "oneLiner": "Nvidia AI 芯片所需 EUV 曝光量从 2023 年 1% 升至 2026 年 6-9%。",
-      "summaryZh": "Epoch 分析估计，Nvidia AI 芯片在 2026 年消耗全球 EUV 光刻产能的 6-9%，远高于 2023 年的约 1%。增长主要来自高带宽内存（HBM）需求增加。文章指出 AI 芯片生产将越来越受全球 EUV 产能增速制约。",
-      "useCaseZh": "关注 AI 算力供应链、芯片制造或投资趋势的人，可据此理解 AI 芯片对先进光刻产能的挤占程度。",
-      "insightZh": "HBM 成为 EUV 曝光量增长的主要驱动力，说明 AI 芯片瓶颈正从逻辑芯片扩展到存储，先进封装与光刻产能竞争加剧。",
-      "importance": 3,
-      "category": "行业观点",
-      "tags": [
-        "AI 芯片",
-        "EUV",
-        "供应链"
-      ],
-      "aiNative": false,
-      "teamFit": 1,
-      "teamPick": false,
-      "deepDive": {
-        "problem": "此前行业缺乏对 AI 芯片消耗 EUV 光刻产能的量化分析，难以评估其对全球先进制程产能的挤压。随着 Nvidia AI 芯片销量激增，其占用 EUV 产能的份额从 2023 年的约 1% 飙升至 2026 年的 6-9%，但全球 EUV 产能增速相对有限，AI 芯片生产将越来越受制于 EUV 产能扩张速度，可能造成供应瓶颈。",
-        "howItWorks": "Epoch 定义一次 EUV 曝光为一片晶圆通过 EUV 机器一次，然后结合其 AI 芯片销售数据和每颗芯片所需曝光次数，估算出 Nvidia AI 芯片的总曝光次数：2023 年约 0.7 百万次，2026 年约 13 百万次。将总曝光次数除以基于 ASML 出货量估算的全球 EUV 产能，得到 Nvidia 芯片的产能份额。进一步拆分逻辑 die 和 HBM 发现，约 60% 的增长来自 HBM，因为新芯片搭载更多 HBM 且 HBM 越来越多采用 EUV 制造。该方法有效在于将芯片销量与制造工艺的实际资源消耗挂钩，揭示了 AI 芯片需求对 EUV 供给的依赖程度。",
-        "quickStart": "本数据洞察未提供具体工具或命令，但可借鉴其方法：收集目标芯片的销售数据和每芯片所需 EUV 曝光次数（可由工艺节点和芯片面积估算），再获取 EUV 设备产能数据，计算资源占用份额。关注 HBM 规格变化对 EUV 需求的影响，并跟踪 Nvidia 芯片 EUV 使用增速与全球 EUV 产能增速的剪刀差，以评估供应链风险。",
-        "comparison": "与 2023 年相比，Nvidia AI 芯片的 EUV 产能份额从约 1% 升至 6-9%，增长显著。Nvidia 芯片 EUV 使用年增速从 2024 年的超过 4 倍降至 2026 年的约 1.7 倍，但仍高于全球 EUV 产能增速（2026 年为 1.25 倍）。HN 评论中有人对比 EUV 与 DUV 光刻路线，提及华为等利用 DUV 尝试追赶，但文章本身未展开 DUV 的量化对比。",
-        "concepts": [
-          {
-            "term": "EUV 光刻",
-            "explain": "极紫外光刻，使用极紫外光源的先进芯片制造技术，设备由荷兰 ASML 独家供应。"
-          },
-          {
-            "term": "HBM",
-            "explain": "高带宽内存，用于 AI 芯片的高速内存，新芯片越来越多搭载且制造中越来越多采用 EUV。"
-          },
-          {
-            "term": "EUV exposure",
-            "explain": "一次 EUV 曝光，指一片晶圆通过 EUV 机器一次以印刷一层电路。"
-          },
-          {
-            "term": "逻辑 die 与 HBM die",
-            "explain": "芯片中负责计算的核心 die 与内存 die，两者分别消耗 EUV 曝光，文章将其拆分统计。"
-          }
-        ],
-        "verdict": "适合关注 AI 芯片供应链、半导体制造瓶颈和 AI 基础设施投资的行业分析师、研究人员及政策制定者，有助于理解 AI 芯片生产对 EUV 产能的依赖。不适合希望了解具体 EUV 技术细节或寻求简单结论的普通读者。主要局限在于数据为估计值，2026 年第二季度后的曝光基于销售预测，存在较大不确定性；且文章仅针对 Nvidia 芯片，未涵盖其他 AI 芯片厂商，也未深入讨论全球 EUV 产能扩张的具体限制。"
-      },
       "digestDate": "2026-12-28"
     }
   ]
